@@ -1,6 +1,6 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
-<!-- Last updated: 2026-10-30 @ 12:08 a.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-11-29 @ 2:40 p.m. (Mangawhai, NZ) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -631,6 +631,13 @@ body { height: 100vh; height: 100dvh; }
 
 .fs-btn { order: 1 !important; }
 @media (max-width: 700px) { .tools-bar { flex-wrap: nowrap !important; font-size: 2.45vw !important; gap: 0 !important; justify-content: center !important; } .tools-bar button, .tools-bar .reset-btn { font-size: 0.8em !important; } .tools-bar > * { padding-left: 3px !important; padding-right: 3px !important; } }
+</style>
+<style id="vl-phone-css">
+/* vl-phone (2026-11-29): pinch zoom, pull-a-word-out (as GTCV-PHONE-KIT v1) */
+.container, .container svg, .container svg text, .frame, .transition-frame { touch-action: pinch-zoom !important; }
+.container svg text { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.gt-ghost { position: fixed; z-index: 100000; left: 0; top: 0; background: #fff176; border: 1px solid #b8860b; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.45); font-family: Arial, sans-serif; font-weight: bold; color: #000; white-space: nowrap; padding: 2px 6px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform-origin: 50% 50%; }
+@media print { .gt-ghost { display: none !important; } }
 </style>
 
 <style id="gtcv-ui3-css">
@@ -2069,6 +2076,128 @@ body { height: 100vh; height: 100dvh; }
   document.addEventListener('fullscreenchange', relabel); document.addEventListener('webkitfullscreenchange', relabel);
   relabel(); setTimeout(relabel, 300);
 })();
+</script>
+<script>
+(function () {
+  if (window.__gtKit) return; window.__gtKit = true;
+  var de = document.documentElement, svg = document.querySelector('.container svg'); if (svg && !svg.id) svg.id = 'svgCanvas';
+  var USER_MANUAL_URL = 'https://sites.google.com/view/conceptionary/home/user-manual';
+  var EXERCISES_URL = 'https://sites.google.com/view/conceptionary/home/index-of-exercises';
+
+  /* 1. TOUCH: let the phone's pinch zoom work; the mouse events a phone makes after a touch are ignored */
+  var lastT = 0;
+  function endDrags() { ['touchend', 'mouseup'].forEach(function (t) { try { document.dispatchEvent(new Event(t, { bubbles: true })); } catch (e) {} }); }
+  document.addEventListener('touchstart', function (e) { lastT = Date.now(); e.preventDefault = function () {}; if (e.touches && e.touches.length > 1) endDrags(); }, { capture: true, passive: true });
+  document.addEventListener('touchmove', function (e) { lastT = Date.now(); if (e.touches && e.touches.length > 1) e.preventDefault = function () {}; }, { capture: true, passive: true });
+  document.addEventListener('touchend', function () { lastT = Date.now(); }, { capture: true, passive: true });
+  document.addEventListener('touchcancel', function () { lastT = Date.now(); endDrags(); }, { capture: true, passive: true });
+  ['mousedown', 'mousemove', 'mouseup'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.isTrusted && Date.now() - lastT < 700) e.stopImmediatePropagation(); }, true); });
+
+  /* 2. FULL SCREEN ZOOM: Chrome switches its own pinch zoom off in full screen, so two fingers zoom and pan the diagram here */
+  (function () {
+    if (!svg) return;
+    var zs = 1, tx = 0, ty = 0, g = null;
+    function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement || window.__kitForceFs); }
+    function apply() { svg.style.transformOrigin = '0 0'; svg.style.transform = (zs === 1 && !tx && !ty) ? '' : 'translate(' + tx + 'px,' + ty + 'px) scale(' + zs + ')'; window.__kitZoom = { s: zs, x: tx, y: ty }; }
+    function sync() { if (!fsOn()) { zs = 1; tx = ty = 0; apply(); } }
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { document.addEventListener(t, sync); });
+    function mid(t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 }; }
+    document.addEventListener('touchstart', function (e) {
+      if (!fsOn() || e.touches.length !== 2) return;
+      var m = mid(e.touches), r = svg.getBoundingClientRect(); g = { d: m.d, s: zs, tx: tx, ty: ty, bx: r.left - tx, by: r.top - ty, mx: m.x, my: m.y };
+    }, { capture: true, passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!g || e.touches.length !== 2) return;
+      var m = mid(e.touches), s = Math.min(4, Math.max(1, g.s * m.d / g.d));
+      var cx = ((g.mx - g.bx) - g.tx) / g.s, cy = ((g.my - g.by) - g.ty) / g.s;
+      var W = svg.clientWidth, H = svg.clientHeight, nx = (m.x - g.bx) - cx * s, ny = (m.y - g.by) - cy * s;
+      zs = s; tx = Math.min(0, Math.max(W * (1 - s), nx)); ty = Math.min(0, Math.max(H * (1 - s), ny));
+      if (s < 1.03) { zs = 1; tx = ty = 0; }
+      apply(); if (e.cancelable) e.preventDefault();
+    }, { capture: true, passive: false });
+    document.addEventListener('touchend', function (e) { if (!e.touches || e.touches.length < 2) g = null; }, { capture: true, passive: true });
+    document.addEventListener('touchcancel', function () { g = null; }, { capture: true, passive: true });
+  })();
+
+  /* 4. COLOUR: the White scheme is the printable one; whatever scheme is on screen, the printout is White (black lines and text on white) */
+  (function () {
+    var pb = document.getElementById('printBtn'), WHITE = { '--cx-scheme': 'white', '--mb-text': '#000000', '--mb-shadow': 'rgba(255,255,255,.85)', '--page-bg': '#ffffff', '--grad-edge': '#ffffff', '--grad-mid': '#ffffff', '--fill-op': '0', '--line': '#000000', '--line-w': '0.5', '--ext-line': '#000000', '--word': '#000000', '--ext-word': '#000000', '--slide': '#000000', '--learned': '#0a6b2a', '--ui': 'rgba(0,0,0,0.7)', '--wm': 'rgba(0,0,0,0.6)', '--wm-glow': '#ffffff', '--sa-tl': '#000000', '--sa-tlr': '#000000', '--sa-sl': '#000000' };
+    var keep = null;
+    function toWhite() { if (keep !== null) return; keep = de.style.cssText; Object.keys(WHITE).forEach(function (k) { de.style.setProperty(k, WHITE[k]); }); }
+    function back() { if (keep === null) return; de.style.cssText = keep; keep = null; }
+    if (pb) { pb.addEventListener('click', function () { toWhite(); setTimeout(back, 200); }, true); }
+    window.addEventListener('beforeprint', toWhite); window.addEventListener('afterprint', back);
+  })();
+
+  /* 5. PULL A WORD OUT: grab a word and drag; it follows the finger or mouse, grows (up to 300%) with a yellow highlight, STAYS 5 seconds after you let go, then snaps back */
+  (function () {
+    if (!svg) return;
+    var MAXS = 3, HOLD_MS = 5000, held = new Map(), g = null, swallow = false;
+    function tf(o) { return 'translate(calc(-50% + ' + o.x + 'px), calc(-50% + ' + o.y + 'px)) scale(' + o.s + ')'; }
+    function plain(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+    function makeGhost(box) {
+      var r = box.getBoundingClientRect(), k = svg.getScreenCTM().a, fs = parseFloat(getComputedStyle(box).fontSize) || 4;
+      var gh = document.createElement('div'); gh.className = 'gt-ghost'; gh.textContent = plain(box); gh.style.fontSize = Math.max(11, fs * k) + 'px';
+      document.body.appendChild(gh);
+      var w = gh.offsetWidth, h = gh.offsetHeight, hx = r.left + r.width / 2, hy = r.top + r.height / 2;
+      gh.style.left = hx + 'px'; gh.style.top = hy + 'px'; gh.style.display = 'none';
+      return { ghost: gh, box: box, hx: hx, hy: hy, w: w, h: h, x: 0, y: 0, s: 1, timer: null };
+    }
+    function snapBack(i) {
+      var o = held.get(i); if (!o) return; clearTimeout(o.timer); held.delete(i);
+      var gh = o.ghost; gh.style.transition = 'transform .3s cubic-bezier(.34,1.56,.64,1)'; gh.style.transform = 'translate(-50%, -50%) scale(1)';
+      setTimeout(function () { if (gh.parentNode) gh.parentNode.removeChild(gh); o.box.style.visibility = ''; }, 330);
+    }
+    function startHold(i) { var o = held.get(i); if (!o) return; clearTimeout(o.timer); o.timer = setTimeout(function () { snapBack(i); }, HOLD_MS); }
+    window.__gtReset = function () { held.forEach(function (o) { clearTimeout(o.timer); if (o.ghost.parentNode) o.ghost.parentNode.removeChild(o.ghost); o.box.style.visibility = ''; }); held.clear(); g = null; };
+    ['showAllBtn', 'modeToggle', 'resetBtn'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', window.__gtReset); });
+    window.addEventListener('resize', window.__gtReset);
+    function keyOf(box) { if (box.id === 'transitionText') return 'tt'; return (box.classList.contains('showall-word') ? 'sa' : 'tb') + '|' + box.getAttribute('data-index') + '|' + (box.getAttribute('data-extension-index') || ''); }
+    function usable(box) { var cs = getComputedStyle(box); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.05 && cs.pointerEvents !== 'none'; }
+
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var gh = e.target.closest && e.target.closest('.gt-ghost'), box = null, key = null;
+      if (gh) { held.forEach(function (o, k) { if (o.ghost === gh) { key = k; box = o.box; } }); }
+      else { box = e.target.closest && e.target.closest('.textBox, .showall-word, #transitionText'); if (!box || !usable(box)) return; key = keyOf(box); }
+      if (key == null) return;
+      var o = held.get(key), hadHold = !!o;
+      if (!o) { o = makeGhost(box); held.set(key, o); o.pending = true; } else clearTimeout(o.timer);
+      g = { key: key, box: box, o: o, id: e.pointerId, x0: e.clientX, y0: e.clientY, ox: o.x, oy: o.y, s0: o.s, hadHold: hadHold, drag: false };
+      if (gh) { try { gh.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); }
+    }, true);
+    document.addEventListener('pointermove', function (e) {
+      if (!g || e.pointerId !== g.id) return;
+      var dx = e.clientX - g.x0, dy = e.clientY - g.y0, d = Math.hypot(dx, dy), o = g.o;
+      if (!g.drag) {
+        if (d < 8) return;
+        g.drag = true; o.ghost.style.display = ''; o.ghost.style.transition = 'none'; g.box.style.visibility = 'hidden'; o.pending = false;
+        if (/^\d+$/.test(g.box.getAttribute('data-index') || '') && window.__cmpSpeak) { try { window.__cmpSpeak(parseInt(g.box.getAttribute('data-index')), true); } catch (_) {} }
+      }
+      var dmax = Math.max(120, Math.min(230, 0.30 * Math.min(window.innerWidth, window.innerHeight)));
+      var s = g.hadHold ? g.s0 : 1 + (MAXS - 1) * Math.min(1, d / dmax);
+      s = Math.min(s, (window.innerWidth - 8) / o.w, (window.innerHeight - 8) / o.h);
+      var hw = o.w * s / 2, hh = o.h * s / 2, tx = o.hx + g.ox + dx, ty = o.hy + g.oy + dy;
+      var cx = Math.min(Math.max(tx, hw + 2), window.innerWidth - hw - 2), cy = Math.min(Math.max(ty, hh + 2), window.innerHeight - hh - 2);
+      o.x = cx - o.hx; o.y = cy - o.hy; o.s = s; o.ghost.style.transform = tf(o);
+      e.preventDefault();
+    }, { passive: false });
+    function release(e) {
+      if (!g || e.pointerId !== g.id) return;
+      var cur = g; g = null;
+      if (cur.drag) { swallow = true; setTimeout(function () { swallow = false; }, 80); startHold(cur.key); return; }
+      if (cur.hadHold) {   /* a tap on a held word: it moves on to its next language and the 5 seconds start again */
+        cur.box.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        cur.o.ghost.textContent = plain(cur.box); startHold(cur.key);
+      } else { var o = held.get(cur.key); if (o && o.pending) { if (o.ghost.parentNode) o.ghost.parentNode.removeChild(o.ghost); held.delete(cur.key); } }
+    }
+    document.addEventListener('pointerup', release, true);
+    document.addEventListener('pointercancel', release, true);
+    document.addEventListener('click', function (e) { if (swallow && e.target.closest && e.target.closest('.textBox, .showall-word, #transitionText')) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+    document.addEventListener('contextmenu', function (e) { if (e.target.closest && (e.target.closest('.textBox, .showall-word, #transitionText') || e.target.closest('.gt-ghost'))) e.preventDefault(); });
+  })();
+
+  })();
 </script>
 
 <script>
