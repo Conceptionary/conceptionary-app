@@ -1,6 +1,6 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
-<!-- Last updated: 2026-11-29 @ 5:23 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-11-29 @ 6:11 p.m. (Mangawhai, NZ) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -652,6 +652,27 @@ body { height: 100vh; height: 100dvh; }
 @keyframes gtRing { from { outline-color: #ffe600; } to { outline-color: rgba(255,230,0,.2); } }
 @media (pointer: coarse) { #gtTip { font-size: 16px; } }
 .gt-slideghost { transform-origin: 50% 50%; }
+</style>
+<style id="dg-turn-css">
+/* dg-turn (2026-11-29): turn-your-phone-sideways notice */
+#dgTurn { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%); z-index: 100001; display: none; flex-direction: column; align-items: center; gap: 10px; padding: 16px 22px 14px; border-radius: 16px; background: rgba(20,20,20,.88); color: #fff; font: bold 17px/1.25 Arial, sans-serif; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.55); transition: opacity .8s ease; opacity: 1; max-width: 80vw; cursor: pointer; }
+#dgTurn.on { display: flex; }
+#dgTurn.fade { opacity: 0; }
+#dgTurn svg { width: 76px; height: 76px; overflow: visible; }
+#dgTurn .ph { transform-origin: 50% 50%; animation: dgTurnRot 2.4s ease-in-out infinite; }
+@keyframes dgTurnRot { 0%, 18% { transform: rotate(0deg); } 55%, 100% { transform: rotate(-90deg); } }
+#dgTurn .arc { animation: dgTurnArc 2.4s ease-in-out infinite; }
+@keyframes dgTurnArc { 0%, 18% { opacity: 0; } 40%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #dgTurn .ph { animation: none; transform: rotate(-90deg); } #dgTurn .arc { animation: none; opacity: 1; } }
+@media print { #dgTurn { display: none !important; } }
+</style>
+<style id="dg-move-css">
+/* dg-move (2026-11-29): movable Transitions arrays */
+.vocabulary-array { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.vocabulary-array.dg-moved { position: fixed !important; z-index: 50 !important; right: auto !important; bottom: auto !important; transform: none !important; box-sizing: border-box; }
+.vocabulary-array.dg-drag { cursor: grabbing; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.vocabulary-array.dg-scroll [id$="-items"] { touch-action: pan-y; }
+.vocabulary-array .toggle-visibility { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -2545,6 +2566,79 @@ body { height: 100vh; height: 100dvh; }
     ['showAllBtn', 'modeToggle', 'resetBtn'].forEach(function (id) { var b = $(id); if (b) b.addEventListener('click', function () { close(true); }); });
     addEventListener('resize', function () { close(true); });
   })();
+})();
+</script>
+<script>
+/* dg-turn (2026-11-29) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__dgTurn) return; window.__dgTurn = true;
+  var TXT = 'Turn your phone sideways';
+  if (window.CONCEPTIONARY_UI_LABELS && window.CONCEPTIONARY_UI_LABELS.turnPhone) TXT = window.CONCEPTIONARY_UI_LABELS.turnPhone;
+  var el = document.createElement('div'); el.id = 'dgTurn'; el.setAttribute('role', 'status');
+  el.innerHTML = '<svg viewBox="0 0 80 80" aria-hidden="true"><path class="arc" d="M62 22 A32 32 0 0 0 22 14" fill="none" stroke="#ffe600" stroke-width="3.5" stroke-linecap="round"/><path class="arc" d="M16 12 L22 14 L20 21" fill="none" stroke="#ffe600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g class="ph"><rect x="26" y="12" width="28" height="56" rx="5" fill="#111" stroke="#fff" stroke-width="3"/><rect x="31" y="19" width="18" height="38" rx="1.5" fill="#333"/><circle cx="40" cy="62.5" r="2.2" fill="#fff"/></g></svg><span></span>';
+  el.lastChild.textContent = TXT; document.body.appendChild(el);
+  var timers = [];
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function hide() { clear(); el.classList.remove('on'); el.classList.remove('fade'); }
+  function upright() { return window.matchMedia('(pointer: coarse) and (max-width: 700px) and (orientation: portrait)').matches; }
+  function show() {
+    if (!upright()) { hide(); return; }
+    clear(); el.classList.remove('fade'); el.classList.add('on');
+    timers.push(setTimeout(function () { el.classList.add('fade'); }, 5200), setTimeout(hide, 6100));
+  }
+  el.addEventListener('click', hide);
+  var was = upright();
+  function check() { var u = upright(); if (u && !was) show(); if (!u) hide(); was = u; }
+  window.addEventListener('resize', check); window.addEventListener('orientationchange', function () { setTimeout(check, 150); });
+  if (document.readyState === 'complete') setTimeout(show, 600); else window.addEventListener('load', function () { setTimeout(show, 600); });
+})();
+</script>
+<script>
+/* dg-move (2026-11-29) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__dgMove) return; window.__dgMove = true;
+  var arrays = Array.prototype.slice.call(document.querySelectorAll('.vocabulary-array'));
+  if (!arrays.length) return;
+  var swallow = false, d = null;
+  function clamp(a) {
+    var r = a.getBoundingClientRect(), x = Math.min(Math.max(r.left, 2), Math.max(2, innerWidth - r.width - 2)), y = Math.min(Math.max(r.top, 2), Math.max(2, innerHeight - r.height - 2));
+    a.style.left = x + 'px'; a.style.top = y + 'px';
+  }
+  function scrolls(a) { a.classList.toggle('dg-scroll', a.scrollHeight > a.clientHeight + 2); }
+  arrays.forEach(function (a) {
+    new MutationObserver(function () { scrolls(a); }).observe(a, { childList: true, subtree: true });
+    a.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType !== 'mouse' && a.classList.contains('dg-scroll') && e.target.closest && e.target.closest('[id$="-items"]')) return;   /* a long list scrolls with a finger */
+      var r = a.getBoundingClientRect();
+      d = { a: a, id: e.pointerId, x0: e.clientX, y0: e.clientY, l0: r.left, t0: r.top, moved: false };
+    });
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!d || e.pointerId !== d.id) return;
+    var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    if (!d.moved) {
+      if (Math.hypot(dx, dy) < 6) return;
+      d.moved = true; var a = d.a; var w0 = a.getBoundingClientRect().width; a.classList.add('dg-moved'); a.classList.add('dg-drag');
+      a.style.width = w0 + 'px';
+      try { a.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    var a2 = d.a, r = a2.getBoundingClientRect();
+    a2.style.left = Math.min(Math.max(d.l0 + dx, 2), Math.max(2, innerWidth - r.width - 2)) + 'px';
+    a2.style.top = Math.min(Math.max(d.t0 + dy, 2), Math.max(2, innerHeight - r.height - 2)) + 'px';
+    e.preventDefault();
+  }, { passive: false });
+  function up(e) {
+    if (!d || e.pointerId !== d.id) return;
+    var m = d.moved, a = d.a; d = null;
+    a.classList.remove('dg-drag');
+    if (m) { swallow = true; setTimeout(function () { swallow = false; }, 80); }
+  }
+  document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
+  document.addEventListener('click', function (e) { if (swallow && e.target.closest && e.target.closest('.vocabulary-array')) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+  function home() { arrays.forEach(function (a) { a.classList.remove('dg-moved'); a.classList.remove('dg-drag'); a.style.left = ''; a.style.top = ''; a.style.width = ''; }); }
+  ['resetBtn', 'modeToggle', 'modeButton', 'showAllBtn'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', home); });
+  addEventListener('resize', function () { arrays.forEach(function (a) { if (a.classList.contains('dg-moved')) clamp(a); }); });
 })();
 </script>
 </body>

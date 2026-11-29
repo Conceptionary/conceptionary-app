@@ -1,12 +1,12 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
-<!-- Last updated: 2026-11-29 @ 5:33 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-11-29 @ 6:11 p.m. (Mangawhai, NZ) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diagonal Line for Phonographic Languages - Generic</title>
+    <title>LOG-DU Generic</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -141,7 +141,7 @@
         .mode-toggle {
             position: absolute;
             bottom: 30px;
-            left: 75%;
+            left: 70%;
             transform: translateX(-50%);
             font-size: 0.8em;
             padding: 8px 16px;
@@ -156,7 +156,7 @@
         .concept-indicator {
             position: absolute;
             bottom: 30px;
-            left: 25%;
+            left: 40%;
             transform: translateX(-50%);
             font-size: 1em;
             padding: 5px 10px;
@@ -169,8 +169,8 @@
         /* Level indicator - TOP RIGHT */
         .level-indicator {
             position: absolute;
-            top: 5%;
-            left: 75%;
+            bottom: 30px;
+            left: 55%;
             transform: translateX(-50%);
             font-size: 0.8em;
             padding: 5px 10px;
@@ -233,7 +233,7 @@
         /* Vocabulary Arrays Styles */
         .vocabulary-array {
             position: absolute;
-            top: 12%;
+            top: 50%;
             width: 25%;
             max-height: 40vh;
             overflow-y: auto;
@@ -281,6 +281,14 @@
             background-color: #eaf2ff;
         }
 
+        .vocabulary-item .tlr {
+            font-weight: bold;
+            color: #ff6600;
+            cursor: pointer;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
         .vocabulary-item .tl {
             font-weight: bold;
             color: #0066cc;
@@ -296,6 +304,7 @@
             border-radius: 3px;
         }
         
+        .vocabulary-item .tlr.hidden,
         .vocabulary-item .tl.hidden,
         .vocabulary-item .sl.hidden {
             color: transparent;
@@ -666,12 +675,20 @@ body { height: 100vh; height: 100dvh; }
 @media (prefers-reduced-motion: reduce) { #dgTurn .ph { animation: none; transform: rotate(-90deg); } #dgTurn .arc { animation: none; opacity: 1; } }
 @media print { #dgTurn { display: none !important; } }
 </style>
+<style id="dg-move-css">
+/* dg-move (2026-11-29): movable Transitions arrays */
+.vocabulary-array { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.vocabulary-array.dg-moved { position: fixed !important; z-index: 50 !important; right: auto !important; bottom: auto !important; transform: none !important; box-sizing: border-box; }
+.vocabulary-array.dg-drag { cursor: grabbing; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.vocabulary-array.dg-scroll [id$="-items"] { touch-action: pan-y; }
+.vocabulary-array .toggle-visibility { cursor: pointer; }
+</style>
 </head>
 <body>
     <div class="a4-page">
-        <div id="title-box" class="title-box">TL_TITLE_STATES</div>
+        <div id="title-box" class="title-box"></div>
         <div id="concept-indicator" class="concept-indicator">Position</div>
-        <div id="level-indicator" class="level-indicator">Target Language</div>
+        <div id="level-indicator" class="level-indicator">TLR (Romanized)</div>
         <div id="drag-instruction" class="drag-instruction">💡 Drag the frame along the diagonal line to explore vocabulary!</div>
         
         <!-- Tools Menu -->
@@ -727,12 +744,12 @@ body { height: 100vh; height: 100dvh; }
             
             <!-- Transitions Mode Elements -->
             <rect id="transitionFrame" x="185" y="5" width="10" height="8" rx="2" style="fill: rgba(255,255,0,0.3); stroke: #DAA520; display: none;" class="yellow-frame"/>
-            <text id="transitionText" x="200" y="9" text-anchor="start" style="fill: blue; display: none; cursor: pointer;">TL increasing1</text>
+            <text id="transitionText" x="200" y="9" text-anchor="start" style="fill: blue; display: none; cursor: pointer;">TLR increasing1</text>
         </svg>
         
         
         <div class="watermark">
-            &copy; 2026 Alan William Preston - Diagonal Line for Phonographic Languages - Generic
+            &copy; 2026 Alan William Preston
         </div>
     </div>
 
@@ -752,40 +769,39 @@ body { height: 100vh; height: 100dvh; }
     </div>
 
     <div id="quizContainer" class="quiz-container">
-        <input type="text" id="quizInput" placeholder="Enter the TL word">
+        <input type="text" id="quizInput" placeholder="Enter the TLR (romanized) word">
         <button id="quizCheck">Check</button>
         <div id="quizFeedback"></div>
     </div>
 
     <script>
-        console.log("Diagonal Line for Phonographic Languages - Generic Starting");
         
         // States data (10 positions) - numbered from bottom-left to top-right
         const statesData = [
-            {t: 0.05, tl: "TL1", sl: "SL1", learned: false, level: 0},
-            {t: 0.15, tl: "TL2", sl: "SL2", learned: false, level: 0},
-            {t: 0.25, tl: "TL3", sl: "SL3", learned: false, level: 0},
-            {t: 0.35, tl: "TL4", sl: "SL4", learned: false, level: 0},
-            {t: 0.45, tl: "TL5", sl: "SL5", learned: false, level: 0},
-            {t: 0.55, tl: "TL6", sl: "SL6", learned: false, level: 0},
-            {t: 0.65, tl: "TL7", sl: "SL7", learned: false, level: 0},
-            {t: 0.75, tl: "TL8", sl: "SL8", learned: false, level: 0},
-            {t: 0.85, tl: "TL9", sl: "SL9", learned: false, level: 0},
-            {t: 0.95, tl: "TL10", sl: "SL10", learned: false, level: 0}
+            {t: 0.05, tlr: "TLR1", tl: "TL1", sl: "SL1", learned: false, level: 0},
+            {t: 0.15, tlr: "TLR2", tl: "TL2", sl: "SL2", learned: false, level: 0},
+            {t: 0.25, tlr: "TLR3", tl: "TL3", sl: "SL3", learned: false, level: 0},
+            {t: 0.35, tlr: "TLR4", tl: "TL4", sl: "SL4", learned: false, level: 0},
+            {t: 0.45, tlr: "TLR5", tl: "TL5", sl: "SL5", learned: false, level: 0},
+            {t: 0.55, tlr: "TLR6", tl: "TL6", sl: "SL6", learned: false, level: 0},
+            {t: 0.65, tlr: "TLR7", tl: "TL7", sl: "SL7", learned: false, level: 0},
+            {t: 0.75, tlr: "TLR8", tl: "TL8", sl: "SL8", learned: false, level: 0},
+            {t: 0.85, tlr: "TLR9", tl: "TL9", sl: "SL9", learned: false, level: 0},
+            {t: 0.95, tlr: "TLR10", tl: "TL10", sl: "SL10", learned: false, level: 0}
         ];
         
-        // Transitions data with two-level naming convention (no TLR)
+        // Transitions data with three-level naming convention
         const directionalVocab = {
             upward: [
-                {tl: "TL increasing1", sl: "SL increasing1", learned: false, addedToArray: false},
-                {tl: "TL increasing2", sl: "SL increasing2", learned: false, addedToArray: false}
+                {tlr: "TLR increasing1", tl: "TL increasing1", sl: "SL increasing1", learned: false, addedToArray: false},
+                {tlr: "TLR increasing2", tl: "TL increasing2", sl: "SL increasing2", learned: false, addedToArray: false}
             ],
             downward: [
-                {tl: "TL decreasing1", sl: "SL decreasing1", learned: false, addedToArray: false},
-                {tl: "TL decreasing2", sl: "SL decreasing2", learned: false, addedToArray: false}
+                {tlr: "TLR decreasing1", tl: "TL decreasing1", sl: "SL decreasing1", learned: false, addedToArray: false},
+                {tlr: "TLR decreasing2", tl: "TL decreasing2", sl: "SL decreasing2", learned: false, addedToArray: false}
             ],
             stationary: [
-                {tl: "TL stationary1", sl: "SL stationary1", learned: false, addedToArray: false}
+                {tlr: "TLR stationary1", tl: "TL stationary1", sl: "SL stationary1", learned: false, addedToArray: false}
             ]
         };
         
@@ -803,15 +819,14 @@ body { height: 100vh; height: 100dvh; }
         let addedDecreasingItems = [];
         
         // Title texts for cycling
+        // Title cycle: TLR (default) → TL → SL → TLR, per mode. See
+        // "Logographic UI Conventions" in Conceptionary_Template_Definitions.md.
         const titleTexts = {
-            states: ["TL_TITLE_STATES", "SL_TITLE_STATES"],
-            transitions: ["TL_TITLE_TRANSITIONS", "SL_TITLE_TRANSITIONS"]
+            states: ["TLR_TITLE_STATES", "TL_TITLE_STATES", "SL_TITLE_STATES"],
+            transitions: ["TLR_TITLE_TRANSITIONS", "TL_TITLE_TRANSITIONS", "SL_TITLE_TRANSITIONS"]
         };
         let currentTextIndex = 0;
         
-        function debugLog(message) {
-            console.log(`[DEBUG] ${message}`);
-        }
         
         // Calculate position along diagonal line
         function calculateDiagonalPosition(t) {
@@ -823,19 +838,19 @@ body { height: 100vh; height: 100dvh; }
         
         function getDisplayText(item) {
             if (item.learned) {
-                const texts = [item.tl, item.sl];
-                return texts[item.level % 2];
+                const texts = [item.tlr, item.tl, item.sl];
+                return texts[item.level % 3];
             } else {
                 switch(item.level) {
-                    case 0: return item.tl;
-                    case 1: return item.sl;
-                    default: return item.tl;
+                    case 0: return item.tlr;
+                    case 1: return item.tl;
+                    case 2: return item.sl;
+                    default: return item.tlr;
                 }
             }
         }
         
         function createTextElements() {
-            console.log("Creating text elements for", isStatesMode ? "States" : "Transitions");
             
             // Clear existing elements
             textElements.forEach(el => {
@@ -845,7 +860,6 @@ body { height: 100vh; height: 100dvh; }
             
             // Only create positioned textboxes for States Mode
             if (!isStatesMode) {
-                console.log("Transitions mode - no textboxes created, using moving text only");
                 return;
             }
             
@@ -877,20 +891,22 @@ body { height: 100vh; height: 100dvh; }
         }
         
         function handleTextClick(index) {
-            console.log("Text clicked, index:", index);
             const item = statesData[index];
             const textEl = textElements[index];
             
             if (item.learned) {
                 // Cycle through display modes for learned items
-                item.level = (item.level + 1) % 2;
+                item.level = (item.level + 1) % 3;
                 if (textEl) textEl.textContent = getDisplayText(item);
             } else {
                 // Progress through learning sequence for unlearned items
                 if (item.level === 0) {
-                    item.level = 1; // TL → SL
+                    item.level = 1; // TLR → TL
                     if (textEl) textEl.textContent = getDisplayText(item);
                 } else if (item.level === 1) {
+                    item.level = 2; // TL → SL
+                    if (textEl) textEl.textContent = getDisplayText(item);
+                } else if (item.level === 2) {
                     // SL → Quiz
                     showQuiz(index, 'states');
                 }
@@ -940,13 +956,11 @@ body { height: 100vh; height: 100dvh; }
             const tDifference = currentT - previousT;
             newDirection = dgDirection(currentT);
             
-            debugLog(`Current T: ${currentT}, Previous T: ${previousT}, T Diff: ${tDifference}, Direction: ${newDirection}`);
             
             // Reset vocabulary index when direction changes
             if (newDirection !== currentDirection) {
                 currentDirection = newDirection;
                 currentDirectionalIndex = 0;
-                debugLog(`DIRECTION CHANGED to: ${currentDirection}, resetting vocab index to 0`);
             }
             
             // Always update previousT for next comparison
@@ -965,18 +979,15 @@ body { height: 100vh; height: 100dvh; }
         }
         
         function updateTransitionTextDisplay() {
-            debugLog(`updateTransitionTextDisplay called - Direction: ${currentDirection}, Index: ${currentDirectionalIndex}`);
             
             const vocab = directionalVocab[currentDirection][currentDirectionalIndex];
             const text = document.getElementById('transitionText');
             
             if (!vocab) {
-                debugLog(`ERROR: No vocab found for direction ${currentDirection}, index ${currentDirectionalIndex}`);
                 return;
             }
             
             if (!text) {
-                debugLog(`ERROR: No text element found`);
                 return;
             }
             
@@ -985,33 +996,35 @@ body { height: 100vh; height: 100dvh; }
             if (vocab.learned) {
                 // For learned items, use their individual display mode
                 if (!vocab.hasOwnProperty('learnedDisplayMode')) {
-                    vocab.learnedDisplayMode = 0; // Default to TL
+                    vocab.learnedDisplayMode = 0; // Default to TLR
                 }
                 switch(vocab.learnedDisplayMode) {
-                    case 0: displayText = vocab.tl; break;
-                    case 1: displayText = vocab.sl; break;
-                    default: displayText = vocab.tl;
+                    case 0: displayText = vocab.tlr; break;
+                    case 1: displayText = vocab.tl; break;
+                    case 2: displayText = vocab.sl; break;
+                    default: displayText = vocab.tlr;
                 }
                 text.classList.add('learned');
             } else {
                 // For unlearned items, check their click progression level
                 if (!vocab.hasOwnProperty('clickLevel')) {
-                    vocab.clickLevel = 0; // Initialize to TL level
+                    vocab.clickLevel = 0; // Initialize to TLR level
                 }
                 
                 if (vocab.clickLevel === 0) {
-                    displayText = vocab.tl; // Show TL
+                    displayText = vocab.tlr; // Show TLR
                 } else if (vocab.clickLevel === 1) {
+                    displayText = vocab.tl; // Show TL (from previous click)
+                } else if (vocab.clickLevel === 2) {
                     displayText = vocab.sl; // Show SL (from previous click)
                 } else {
-                    // Shouldn't be at clickLevel 2 here (that would be quiz)
+                    // Shouldn't be at clickLevel 3 here (that would be quiz)
                     vocab.clickLevel = 0;
-                    displayText = vocab.tl; // Reset to TL
+                    displayText = vocab.tlr; // Reset to TLR
                 }
                 text.classList.remove('learned');
             }
             
-            debugLog(`Setting text to: "${displayText}" from vocab:`, vocab);
             text.textContent = displayText;
         }
         
@@ -1019,47 +1032,47 @@ body { height: 100vh; height: 100dvh; }
             const vocab = directionalVocab[currentDirection][currentDirectionalIndex];
             if (!vocab) return;
             
-            debugLog(`Transition text clicked - Direction: ${currentDirection}, Index: ${currentDirectionalIndex}, Learned: ${vocab.learned}`);
             
             if (vocab.learned) {
-                // For learned items, cycle through display modes (TL → SL)
+                // For learned items, cycle through display modes (TLR → TL → SL)
                 if (!vocab.hasOwnProperty('learnedDisplayMode')) {
-                    vocab.learnedDisplayMode = 0; // Initialize to TL
+                    vocab.learnedDisplayMode = 0; // Initialize to TLR
                 }
-                vocab.learnedDisplayMode = (vocab.learnedDisplayMode + 1) % 2;
+                vocab.learnedDisplayMode = (vocab.learnedDisplayMode + 1) % 3;
                 
                 const text = document.getElementById('transitionText');
                 if (text) {
                     switch(vocab.learnedDisplayMode) {
-                        case 0: text.textContent = vocab.tl; break;
-                        case 1: text.textContent = vocab.sl; break;
+                        case 0: text.textContent = vocab.tlr; break;
+                        case 1: text.textContent = vocab.tl; break;
+                        case 2: text.textContent = vocab.sl; break;
                     }
                 }
-                debugLog(`Learned item - cycled to display mode ${vocab.learnedDisplayMode}: ${text.textContent}`);
             } else {
-                // For unlearned items: implement proper TL → SL → Quiz progression
+                // For unlearned items: implement proper TLR → TL → SL → Quiz progression
                 if (!vocab.hasOwnProperty('clickLevel')) {
-                    vocab.clickLevel = 0; // Initialize: 0 = TL, 1 = SL, 2 = Quiz
+                    vocab.clickLevel = 0; // Initialize: 0 = TLR, 1 = TL, 2 = SL, 3 = Quiz
                 }
                 
                 const text = document.getElementById('transitionText');
                 
                 if (vocab.clickLevel === 0) {
-                    // Currently showing TL → Progress to SL
+                    // Currently showing TLR → Progress to TL
                     vocab.clickLevel = 1;
-                    if (text) text.textContent = vocab.sl;
-                    debugLog(`Progressed from TL to SL: ${vocab.sl}`);
+                    if (text) text.textContent = vocab.tl;
                 } else if (vocab.clickLevel === 1) {
-                    // Currently showing SL → Progress to Quiz
+                    // Currently showing TL → Progress to SL
                     vocab.clickLevel = 2;
-                    debugLog(`Progressing from SL to Quiz`);
+                    if (text) text.textContent = vocab.sl;
+                } else if (vocab.clickLevel === 2) {
+                    // Currently showing SL → Progress to Quiz
+                    vocab.clickLevel = 3;
                     showQuiz(currentDirectionalIndex, 'transitions');
                     return;
                 } else {
                     // Shouldn't reach here, but reset if needed
                     vocab.clickLevel = 0;
-                    if (text) text.textContent = vocab.tl;
-                    debugLog(`Reset to TL: ${vocab.tl}`);
+                    if (text) text.textContent = vocab.tlr;
                 }
             }
         }
@@ -1070,12 +1083,12 @@ body { height: 100vh; height: 100dvh; }
             let item, questionText;
             if (mode === 'states') {
                 item = statesData[index];
-                questionText = `Enter TL for '${item.sl}'`;
+                questionText = `Enter TLR for '${item.sl}'`;
             } else {
                 item = directionalVocab[currentDirection][currentDirectionalIndex];
-                // Extract the base term from the TL (remove "TL " prefix for the question)
-                const baseTerm = item.tl.replace('TL ', '');
-                questionText = `Enter TL for '${baseTerm}'`;
+                // Extract the base term from the TLR (remove "TLR " prefix for the question)
+                const baseTerm = item.tlr.replace('TLR ', '');
+                questionText = `Enter TLR for '${baseTerm}'`;
             }
             
             document.getElementById('quizInput').placeholder = questionText;
@@ -1100,17 +1113,16 @@ body { height: 100vh; height: 100dvh; }
             
             if (isStatesMode) {
                 item = statesData[currentQuizIndex];
-                correct = item.tl;
+                correct = item.tlr;
             } else {
                 item = directionalVocab[currentDirection][currentDirectionalIndex];
-                correct = item.tl;
+                correct = item.tlr;
             }
             
             // Normalize both the user's answer and the correct answer for comparison
             const normalizedAnswer = normalizeText(answer);
             const normalizedCorrect = normalizeText(correct);
             
-            debugLog(`Comparing normalized: "${normalizedAnswer}" vs "${normalizedCorrect}"`);
             
             if (normalizedAnswer === normalizedCorrect) {
                 document.getElementById('quizFeedback').textContent = 'Correct!';
@@ -1123,32 +1135,24 @@ body { height: 100vh; height: 100dvh; }
                     item.level = 0;
                     textElements[currentQuizIndex].classList.add('learned');
                     textElements[currentQuizIndex].textContent = getDisplayText(item);
-                    debugLog(`States mode: item ${currentQuizIndex} learned - NOT added to arrays`);
                 } else {
                     // Only Transitions Mode adds to arrays, and only upward/downward
                     updateTransitionTextDisplay();
                     
-                    debugLog(`Transitions mode quiz correct - Direction: ${currentDirection}, Index: ${currentDirectionalIndex}`);
                     
                     if (!item.addedToArray && (currentDirection === 'upward' || currentDirection === 'downward')) {
-                        debugLog(`Adding ${currentDirection} vocab to array...`);
                         addToArray(currentDirection, currentDirectionalIndex);
                         item.addedToArray = true;
-                        debugLog(`Successfully added ${currentDirection} vocab to array`);
                     } else if (currentDirection === 'stationary') {
-                        debugLog(`Stationary vocab - not adding to array`);
                     } else if (item.addedToArray) {
-                        debugLog(`Item already added to array`);
                     }
                     
                     // Advance to next vocabulary item in same direction
                     const maxIndex = directionalVocab[currentDirection].length - 1;
                     if (currentDirectionalIndex < maxIndex) {
                         currentDirectionalIndex++;
-                        debugLog(`Advanced to vocab index ${currentDirectionalIndex}`);
                         updateTransitionTextDisplay();
                     } else {
-                        debugLog(`Already at max vocab index for ${currentDirection}`);
                     }
                 }
                 
@@ -1171,6 +1175,7 @@ body { height: 100vh; height: 100dvh; }
             const div = document.createElement('div');
             div.className = 'vocabulary-item';
             div.innerHTML = `
+                <span class="tlr">${vocab.tlr}</span>
                 <span class="tl">${vocab.tl}</span>
                 <span class="sl">${vocab.sl}</span>
             `;
@@ -1201,8 +1206,12 @@ body { height: 100vh; height: 100dvh; }
         }
         
         function toggleMode() {
-            console.log("Toggling mode");
-            isStatesMode = !isStatesMode; currentTextIndex = 0;
+            isStatesMode = !isStatesMode;
+
+            // Reset to TLR default on mode switch — otherwise a learner who
+            // had cycled to SL/TL in the old mode lands on the same index
+            // in the new mode instead of starting fresh at TLR.
+            currentTextIndex = 0;
             
             const blueFrame = document.getElementById('draggableFrame');
             const redFrame = document.getElementById('transitionFrame');
@@ -1237,7 +1246,7 @@ body { height: 100vh; height: 100dvh; }
                 transitionText.style.display = 'block';
                 titleBox.textContent = titleTexts.transitions[currentTextIndex];
                 levelIndicator.style.display = 'block';
-                levelIndicator.textContent = 'Target Language';
+                levelIndicator.textContent = 'TLR (Romanized)';
                 
                 // Center title box at 25% for Transitions Mode
                 titleBox.style.left = '25%';
@@ -1276,7 +1285,7 @@ body { height: 100vh; height: 100dvh; }
             const titleBox = document.getElementById('title-box');
             titleBox.classList.add('hidden');
             setTimeout(() => {
-                currentTextIndex = (currentTextIndex + 1) % titleTexts[isStatesMode ? 'states' : 'transitions'].length;
+                currentTextIndex = (currentTextIndex + 1) % 3;
                 const modeKey = isStatesMode ? 'states' : 'transitions';
                 titleBox.textContent = titleTexts[modeKey][currentTextIndex];
                 titleBox.classList.remove('hidden');
@@ -1292,7 +1301,7 @@ body { height: 100vh; height: 100dvh; }
                     return;
                 }
                 
-                const spans = container.querySelectorAll('.vocabulary-item .tl, .vocabulary-item .sl');
+                const spans = container.querySelectorAll('.vocabulary-item .tlr, .vocabulary-item .tl, .vocabulary-item .sl');
                 
                 let visibleCount = 0;
                 spans.forEach(span => {
@@ -1345,7 +1354,6 @@ body { height: 100vh; height: 100dvh; }
         }
         
         document.addEventListener('DOMContentLoaded', function() {
-            console.log("DOM ready - initializing Diagonal Line Phonographic Template");
             
             const blueFrame = document.getElementById('draggableFrame');
             const redFrame = document.getElementById('transitionFrame');
@@ -1359,6 +1367,14 @@ body { height: 100vh; height: 100dvh; }
             
             // Initialize arrays
             statesLearnedItems = new Array(statesData.length).fill(false);
+
+            // Title box: TLR by default (matches the vocabulary-item
+            // convention — see Conceptionary_Template_Definitions.md). Was
+            // previously left showing a static HTML placeholder until the
+            // title was clicked; now genuinely defaults to real content
+            // from the moment the page loads.
+            titleBox.textContent = titleTexts.states[0];
+            currentTextIndex = 0;
             addedIncreasingItems = new Array(Object.values(directionalVocab).flat().length).fill(false);
             addedDecreasingItems = new Array(Object.values(directionalVocab).flat().length).fill(false);
             
@@ -1397,31 +1413,28 @@ body { height: 100vh; height: 100dvh; }
                     !textElements.includes(e.target) &&
                     e.target !== transitionText) {
                     
-                    debugLog("Closing quiz - clicked outside");
                     
                     // Reset vocabulary items to allow re-entry into learning loop
                     if (currentQuizIndex !== -1) {
                         if (isStatesMode) {
-                            // Reset States Mode item back to TL display
+                            // Reset States Mode item back to TLR display
                             const item = statesData[currentQuizIndex];
                             if (item && !item.learned) {
-                                item.level = 0; // Reset to TL level
+                                item.level = 0; // Reset to TLR level
                                 if (textElements[currentQuizIndex]) {
-                                    textElements[currentQuizIndex].textContent = item.tl;
+                                    textElements[currentQuizIndex].textContent = item.tlr;
                                 }
-                                debugLog(`Reset States item ${currentQuizIndex} back to TL`);
                             }
                         } else {
-                            // Reset Transitions Mode item back to TL display
+                            // Reset Transitions Mode item back to TLR display
                             const vocab = directionalVocab[currentDirection][currentDirectionalIndex];
                             if (vocab && !vocab.learned) {
-                                vocab.clickLevel = 0; // Reset to TL level
+                                vocab.clickLevel = 0; // Reset to TLR level
                                 delete vocab.learnedDisplayMode; // Reset display mode
                                 const text = document.getElementById('transitionText');
                                 if (text) {
-                                    text.textContent = vocab.tl; // Show TL
+                                    text.textContent = vocab.tlr; // Show TLR
                                 }
-                                debugLog(`Reset Transitions item back to TL`);
                             }
                         }
                     }
@@ -1433,7 +1446,6 @@ body { height: 100vh; height: 100dvh; }
             // Setup dragging for both frames
             function startDrag(frame) {
                 return function(e) {
-                    console.log("Starting drag on", frame.id);
                     isDragging = true;
                     currentFrame = frame;
                     frame.classList.add('dragging');
@@ -1492,7 +1504,6 @@ body { height: 100vh; height: 100dvh; }
             
             document.addEventListener('mouseup', function() {
                 if (isDragging && currentFrame) {
-                    console.log("Ending drag on", currentFrame.id);
                     currentFrame.classList.remove('dragging');
                     isDragging = false;
                     currentFrame = null;
@@ -1501,7 +1512,6 @@ body { height: 100vh; height: 100dvh; }
             
             document.addEventListener('touchend', function() {
                 if (isDragging && currentFrame) {
-                    console.log("Ending touch drag on", currentFrame.id);
                     currentFrame.classList.remove('dragging');
                     isDragging = false;
                     currentFrame = null;
@@ -1514,7 +1524,7 @@ body { height: 100vh; height: 100dvh; }
             levelIndicator.style.display = 'none'; // Hidden in States Mode initially
             conceptBackground.style.display = 'none'; // Hidden in States Mode initially
             
-            // Initialize frame position to TL1 (bottom-left of diagonal)
+            // Initialize frame position to TLR1 (bottom-left of diagonal)
             const initialPos = calculateDiagonalPosition(0.05);
             blueFrame.setAttribute('x', initialPos.x - 5);
             blueFrame.setAttribute('y', initialPos.y - 4);
@@ -1532,7 +1542,6 @@ body { height: 100vh; height: 100dvh; }
                 }
             }, (window.matchMedia('(pointer: coarse)').matches ? Math.max(3000, Math.round(5000 * 0.3)) : 5000));
             
-            console.log("Diagonal Line Phonographic Template Initialized Successfully");
         });
     </script>
     <script>
@@ -1548,7 +1557,7 @@ body { height: 100vh; height: 100dvh; }
         return p.matrixTransform(svg.getScreenCTM().inverse()).y;
     };
     (function () {
-        const ROM = true;
+        const ROM = false;
         const $ = function (id) { return document.getElementById(id); };
         const frame = document.querySelector('.a4-page');
         const SF = document.querySelector('#draggableFrame'), TF = document.querySelector('#transitionFrame');
@@ -2583,6 +2592,54 @@ body { height: 100vh; height: 100dvh; }
   function check() { var u = upright(); if (u && !was) show(); if (!u) hide(); was = u; }
   window.addEventListener('resize', check); window.addEventListener('orientationchange', function () { setTimeout(check, 150); });
   if (document.readyState === 'complete') setTimeout(show, 600); else window.addEventListener('load', function () { setTimeout(show, 600); });
+})();
+</script>
+<script>
+/* dg-move (2026-11-29) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__dgMove) return; window.__dgMove = true;
+  var arrays = Array.prototype.slice.call(document.querySelectorAll('.vocabulary-array'));
+  if (!arrays.length) return;
+  var swallow = false, d = null;
+  function clamp(a) {
+    var r = a.getBoundingClientRect(), x = Math.min(Math.max(r.left, 2), Math.max(2, innerWidth - r.width - 2)), y = Math.min(Math.max(r.top, 2), Math.max(2, innerHeight - r.height - 2));
+    a.style.left = x + 'px'; a.style.top = y + 'px';
+  }
+  function scrolls(a) { a.classList.toggle('dg-scroll', a.scrollHeight > a.clientHeight + 2); }
+  arrays.forEach(function (a) {
+    new MutationObserver(function () { scrolls(a); }).observe(a, { childList: true, subtree: true });
+    a.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType !== 'mouse' && a.classList.contains('dg-scroll') && e.target.closest && e.target.closest('[id$="-items"]')) return;   /* a long list scrolls with a finger */
+      var r = a.getBoundingClientRect();
+      d = { a: a, id: e.pointerId, x0: e.clientX, y0: e.clientY, l0: r.left, t0: r.top, moved: false };
+    });
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!d || e.pointerId !== d.id) return;
+    var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    if (!d.moved) {
+      if (Math.hypot(dx, dy) < 6) return;
+      d.moved = true; var a = d.a; var w0 = a.getBoundingClientRect().width; a.classList.add('dg-moved'); a.classList.add('dg-drag');
+      a.style.width = w0 + 'px';
+      try { a.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    var a2 = d.a, r = a2.getBoundingClientRect();
+    a2.style.left = Math.min(Math.max(d.l0 + dx, 2), Math.max(2, innerWidth - r.width - 2)) + 'px';
+    a2.style.top = Math.min(Math.max(d.t0 + dy, 2), Math.max(2, innerHeight - r.height - 2)) + 'px';
+    e.preventDefault();
+  }, { passive: false });
+  function up(e) {
+    if (!d || e.pointerId !== d.id) return;
+    var m = d.moved, a = d.a; d = null;
+    a.classList.remove('dg-drag');
+    if (m) { swallow = true; setTimeout(function () { swallow = false; }, 80); }
+  }
+  document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
+  document.addEventListener('click', function (e) { if (swallow && e.target.closest && e.target.closest('.vocabulary-array')) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+  function home() { arrays.forEach(function (a) { a.classList.remove('dg-moved'); a.classList.remove('dg-drag'); a.style.left = ''; a.style.top = ''; a.style.width = ''; }); }
+  ['resetBtn', 'modeToggle', 'modeButton', 'showAllBtn'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', home); });
+  addEventListener('resize', function () { arrays.forEach(function (a) { if (a.classList.contains('dg-moved')) clamp(a); }); });
 })();
 </script>
 </body>
