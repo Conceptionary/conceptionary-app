@@ -1,6 +1,6 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
-<!-- Last updated: 2026-11-29 @ 5:07 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-11-29 @ 10:55 p.m. (Mangawhai, NZ) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -654,6 +654,14 @@ body { height: 100vh; height: 100dvh; }
 @keyframes gtRing { from { outline-color: #ffe600; } to { outline-color: rgba(255,230,0,.2); } }
 @media (pointer: coarse) { #gtTip { font-size: 16px; } }
 .gt-slideghost { transform-origin: 50% 50%; }
+</style>
+<style id="dg-move-css">
+/* dg-move (2026-11-29): movable Transitions arrays */
+.vocabulary-array { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.vocabulary-array.dg-moved { position: fixed !important; z-index: 50 !important; right: auto !important; bottom: auto !important; transform: none !important; box-sizing: border-box; }
+.vocabulary-array.dg-drag { cursor: grabbing; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.vocabulary-array.dg-scroll [id$="-items"] { touch-action: pan-y; }
+.vocabulary-array .toggle-visibility { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -2334,7 +2342,7 @@ body { height: 100vh; height: 100dvh; }
   document.addEventListener('click', function (e) { var t = toolsBtn(); if (shown && t && (e.target === t || t.contains(e.target))) hide(); }, true);
   ['resetBtn'].forEach(function (id) { var b = $(id); if (b) b.addEventListener('click', rearm); });
   var vy = window.updateVisibility || window.updateTextVisibility, vt = window.updateTransitionText, vyName = window.updateVisibility ? 'updateVisibility' : 'updateTextVisibility';   /* VL / DU / DD: the frame's y runs 14 (top) to 86 (bottom) */
-  function seen(y) { if (typeof y !== 'number') return; var p = (y - 8) / 80 * 100; if (p < lo) lo = p; if (p > hi) hi = p; if (!done && lo <= 8 && hi >= 92) setTimeout(show, 250); }
+  function seen(y) { if (typeof y !== 'number') return; var p = y <= 1 ? (y - 0.05) / 0.9 * 100 : (y - 8) / 80 * 100;   /* DU / DD pass t (0.05 - 0.95) along the line */ if (p < lo) lo = p; if (p > hi) hi = p; if (!done && lo <= 8 && hi >= 92) setTimeout(show, 250); }
   if (typeof vy === 'function' && (typeof vocabulary !== 'undefined' || typeof statesData !== 'undefined')) { window[vyName] = function (y) { var r = vy.apply(this, arguments); seen(y); return r; }; }
   if (typeof vt === 'function' && (typeof vocabulary !== 'undefined' || typeof statesData !== 'undefined')) { window.updateTransitionText = function (y) { var r = vt.apply(this, arguments); seen(y); return r; }; }
   var prev = window.updateConceptIndicator;
@@ -2361,7 +2369,7 @@ body { height: 100vh; height: 100dvh; }
       var d, i;
       if (typeof statesData !== 'undefined' && typeof directionalVocab !== 'undefined') {          /* LOG-VL / DU / DD: statesData + directionalVocab, typed answer is the TLR */
         var it1 = isStatesMode ? statesData[currentQuizIndex] : directionalVocab[currentDirection][currentDirectionalIndex];
-        return it1 ? String(it1.tlr) : '';
+        return it1 ? String(it1.tlr != null ? it1.tlr : it1.tl) : '';
       }
       if (typeof vocabulary !== 'undefined' && typeof directionalVocab !== 'undefined') {          /* VL / DU / DD: vocabulary + directionalVocab */
         var it0 = isStatesMode ? vocabulary[currentQuizIndex] : directionalVocab[currentDirection][currentDirectionalIndex];
@@ -2512,6 +2520,54 @@ body { height: 100vh; height: 100dvh; }
     ['showAllBtn', 'modeToggle', 'resetBtn'].forEach(function (id) { var b = $(id); if (b) b.addEventListener('click', function () { close(true); }); });
     addEventListener('resize', function () { close(true); });
   })();
+})();
+</script>
+<script>
+/* dg-move (2026-11-29) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__dgMove) return; window.__dgMove = true;
+  var arrays = Array.prototype.slice.call(document.querySelectorAll('.vocabulary-array'));
+  if (!arrays.length) return;
+  var swallow = false, d = null;
+  function clamp(a) {
+    var r = a.getBoundingClientRect(), x = Math.min(Math.max(r.left, 2), Math.max(2, innerWidth - r.width - 2)), y = Math.min(Math.max(r.top, 2), Math.max(2, innerHeight - r.height - 2));
+    a.style.left = x + 'px'; a.style.top = y + 'px';
+  }
+  function scrolls(a) { a.classList.toggle('dg-scroll', a.scrollHeight > a.clientHeight + 2); }
+  arrays.forEach(function (a) {
+    new MutationObserver(function () { scrolls(a); }).observe(a, { childList: true, subtree: true });
+    a.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType !== 'mouse' && a.classList.contains('dg-scroll') && e.target.closest && e.target.closest('[id$="-items"]')) return;   /* a long list scrolls with a finger */
+      var r = a.getBoundingClientRect();
+      d = { a: a, id: e.pointerId, x0: e.clientX, y0: e.clientY, l0: r.left, t0: r.top, moved: false };
+    });
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!d || e.pointerId !== d.id) return;
+    var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    if (!d.moved) {
+      if (Math.hypot(dx, dy) < 6) return;
+      d.moved = true; var a = d.a; var w0 = a.getBoundingClientRect().width; a.classList.add('dg-moved'); a.classList.add('dg-drag');
+      a.style.width = w0 + 'px';
+      try { a.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    var a2 = d.a, r = a2.getBoundingClientRect();
+    a2.style.left = Math.min(Math.max(d.l0 + dx, 2), Math.max(2, innerWidth - r.width - 2)) + 'px';
+    a2.style.top = Math.min(Math.max(d.t0 + dy, 2), Math.max(2, innerHeight - r.height - 2)) + 'px';
+    e.preventDefault();
+  }, { passive: false });
+  function up(e) {
+    if (!d || e.pointerId !== d.id) return;
+    var m = d.moved, a = d.a; d = null;
+    a.classList.remove('dg-drag');
+    if (m) { swallow = true; setTimeout(function () { swallow = false; }, 80); }
+  }
+  document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true);
+  document.addEventListener('click', function (e) { if (swallow && e.target.closest && e.target.closest('.vocabulary-array')) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+  function home() { arrays.forEach(function (a) { a.classList.remove('dg-moved'); a.classList.remove('dg-drag'); a.style.left = ''; a.style.top = ''; a.style.width = ''; }); }
+  ['resetBtn', 'modeToggle', 'modeButton', 'showAllBtn'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', home); });
+  addEventListener('resize', function () { arrays.forEach(function (a) { if (a.classList.contains('dg-moved')) clamp(a); }); });
 })();
 </script>
 </body>
