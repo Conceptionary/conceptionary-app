@@ -1,6 +1,6 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
-<!-- Last updated: 2026-11-29 @ 2:40 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-11-29 @ 3:28 p.m. (Mangawhai, NZ) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -630,12 +630,12 @@ body { height: 100vh; height: 100dvh; }
 
 
 .fs-btn { order: 1 !important; }
-@media (max-width: 700px) { .tools-bar { flex-wrap: nowrap !important; font-size: 2.45vw !important; gap: 0 !important; justify-content: center !important; } .tools-bar button, .tools-bar .reset-btn { font-size: 0.8em !important; } .tools-bar > * { padding-left: 3px !important; padding-right: 3px !important; } }
+@media (max-width: 700px) { .tools-bar { flex-wrap: nowrap !important; font-size: 2.95vw !important; gap: 0 !important; justify-content: center !important; } .tools-bar button, .tools-bar .reset-btn { font-size: 0.8em !important; } .tools-bar > * { padding-left: 3px !important; padding-right: 3px !important; } }
 </style>
 <style id="vl-phone-css">
 /* vl-phone (2026-11-29): pinch zoom, pull-a-word-out (as GTCV-PHONE-KIT v1) */
-.container, .container svg, .container svg text, .frame, .transition-frame { touch-action: pinch-zoom !important; }
-.container svg text { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.container, .a4-page, .container svg, #svgCanvas, .container svg text, #svgCanvas text, .frame, .transition-frame, #draggableFrame, #transitionFrame { touch-action: pinch-zoom !important; }
+.container svg text, #svgCanvas text { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .gt-ghost { position: fixed; z-index: 100000; left: 0; top: 0; background: #fff176; border: 1px solid #b8860b; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.45); font-family: Arial, sans-serif; font-weight: bold; color: #000; white-space: nowrap; padding: 2px 6px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform-origin: 50% 50%; }
 @media print { .gt-ghost { display: none !important; } }
 </style>
@@ -661,7 +661,7 @@ body { height: 100vh; height: 100dvh; }
 </head>
 <body>
     <div class="container a4-page">
-        <div class="title-box" id="titleBox">Vertical Line - Phonographic Languages - Generic</div>
+        <div class="title-box" id="titleBox">TL_TITLE_STATES</div>
         <div class="drag-instruction" id="dragInstruction">💡 Drag the frame along the line to explore vocabulary!</div>
         
         <!-- Tools Menu -->
@@ -783,6 +783,11 @@ body { height: 100vh; height: 100dvh; }
         let previousY = 89;
         let currentDirection = 'stationary';
         let currentDirectionalIndex = 0;
+        // Title text: the App injects the Target Language title first and its Source Language equivalent second (a click cycles TL -> SL), one pair per mode.
+        const titleTexts = {
+            states: ["TL_TITLE_STATES", "SL_TITLE_STATES"],
+            transitions: ["TL_TITLE_TRANSITIONS", "SL_TITLE_TRANSITIONS"]
+        };
         let titleClickIndex = 0;
         
         function debugLog(message) {
@@ -907,15 +912,11 @@ body { height: 100vh; height: 100dvh; }
         
         function handleTitleClick() {
             const titleBox = document.getElementById('titleBox');
-            titleClickIndex = (titleClickIndex + 1) % 2;
-            const titles = [
-                "Vertical Line - Phonographic Languages - Generic",
-                "Drag the box, click on text"
-            ];
-            
+            const arr = titleTexts[isStatesMode ? 'states' : 'transitions'];
+            titleClickIndex = (titleClickIndex + 1) % arr.length;
             titleBox.classList.add('hidden');
             setTimeout(() => {
-                titleBox.textContent = titles[titleClickIndex];
+                titleBox.textContent = arr[titleClickIndex];
                 titleBox.classList.remove('hidden');
             }, 500);
         }
@@ -1152,6 +1153,7 @@ body { height: 100vh; height: 100dvh; }
         
         function toggleMode() {
             isStatesMode = !isStatesMode;
+            titleClickIndex = 0; { const _tb = document.getElementById('titleBox'); if (_tb) _tb.textContent = titleTexts[isStatesMode ? 'states' : 'transitions'][0]; }
             
             const statesFrame = document.getElementById('statesFrame');
             const transitionsFrame = document.getElementById('transitionsFrame');
@@ -1195,7 +1197,8 @@ body { height: 100vh; height: 100dvh; }
             const yDifference = frameY - previousY;
             
             // Only change direction on significant movement
-            if (Math.abs(yDifference) > 1) {
+            const _vlMoved = Math.abs(yDifference) > 0.35;   // vl-dir: more sensitive; slow drags accumulate
+            if (_vlMoved) {
                 if (yDifference < 0) {
                     newDirection = 'upward';   // Moving up (decreasing Y)
                 } else {
@@ -1215,8 +1218,7 @@ body { height: 100vh; height: 100dvh; }
                 debugLog(`DIRECTION CHANGED to: ${currentDirection}, resetting vocab index to 0`);
             }
             
-            // Always update previousY for next comparison
-            previousY = frameY;
+            if (_vlMoved) previousY = frameY;   // vl-dir
             
             // Update the text display
             updateTransitionTextDisplay();
@@ -1621,7 +1623,7 @@ body { height: 100vh; height: 100dvh; }
             closeQuiz(); saLayer = -1; saOver = {}; renderSA();
             statesRows().forEach(function (r) { r.learned = false; r.level = 0; });
             Object.keys(directionalVocab).forEach(function (k) { directionalVocab[k].forEach(function (v) { v.learned = false; v.addedToArray = false; delete v.clickLevel; delete v.learnedDisplayMode; }); });
-            displayMode = 0; titleClickIndex = 0; $('displayButton').textContent = 'Show: TL'; $('titleBox').textContent = 'Vertical Line - Phonographic Languages - Generic';
+            displayMode = 0; titleClickIndex = 0; $('displayButton').textContent = 'Show: TL'; $('titleBox').textContent = titleTexts[isStatesMode ? 'states' : 'transitions'][0];
             document.querySelectorAll('.vocabulary-array [id$="-items"]').forEach(function (n) { n.innerHTML = ''; });
             document.querySelectorAll('.toggle-visibility').forEach(function (b) { b.textContent = 'Hide All'; });
             isDragging = false;
@@ -2080,7 +2082,7 @@ body { height: 100vh; height: 100dvh; }
 <script>
 (function () {
   if (window.__gtKit) return; window.__gtKit = true;
-  var de = document.documentElement, svg = document.querySelector('.container svg'); if (svg && !svg.id) svg.id = 'svgCanvas';
+  var de = document.documentElement, svg = document.getElementById('svgCanvas') || document.querySelector('.container svg'); if (svg && !svg.id) svg.id = 'svgCanvas';
   var USER_MANUAL_URL = 'https://sites.google.com/view/conceptionary/home/user-manual';
   var EXERCISES_URL = 'https://sites.google.com/view/conceptionary/home/index-of-exercises';
 
@@ -2247,10 +2249,10 @@ body { height: 100vh; height: 100dvh; }
   addEventListener('resize', function () { if (shown) place(); });
   document.addEventListener('click', function (e) { var t = toolsBtn(); if (shown && t && (e.target === t || t.contains(e.target))) hide(); }, true);
   ['resetBtn'].forEach(function (id) { var b = $(id); if (b) b.addEventListener('click', rearm); });
-  var vy = window.updateVisibility, vt = window.updateTransitionText;   /* VL / DU / DD: the frame's y runs 14 (top) to 86 (bottom) */
+  var vy = window.updateVisibility || window.updateTextVisibility, vt = window.updateTransitionText, vyName = window.updateVisibility ? 'updateVisibility' : 'updateTextVisibility';   /* VL / DU / DD: the frame's y runs 14 (top) to 86 (bottom) */
   function seen(y) { if (typeof y !== 'number') return; var p = (y - 8) / 80 * 100; if (p < lo) lo = p; if (p > hi) hi = p; if (!done && lo <= 8 && hi >= 92) setTimeout(show, 250); }
-  if (typeof vy === 'function' && typeof vocabulary !== 'undefined') { window.updateVisibility = function (y) { var r = vy.apply(this, arguments); seen(y); return r; }; }
-  if (typeof vt === 'function' && typeof vocabulary !== 'undefined') { window.updateTransitionText = function (y) { var r = vt.apply(this, arguments); seen(y); return r; }; }
+  if (typeof vy === 'function' && (typeof vocabulary !== 'undefined' || typeof statesData !== 'undefined')) { window[vyName] = function (y) { var r = vy.apply(this, arguments); seen(y); return r; }; }
+  if (typeof vt === 'function' && (typeof vocabulary !== 'undefined' || typeof statesData !== 'undefined')) { window.updateTransitionText = function (y) { var r = vt.apply(this, arguments); seen(y); return r; }; }
   var prev = window.updateConceptIndicator;
   if (typeof prev === 'function') window.updateConceptIndicator = function (p) {
     var r = prev.apply(this, arguments);
@@ -2273,6 +2275,10 @@ body { height: 100vh; height: 100dvh; }
   function correct() {
     try {
       var d, i;
+      if (typeof statesData !== 'undefined' && typeof directionalVocab !== 'undefined') {          /* LOG-VL / DU / DD: statesData + directionalVocab, typed answer is the TLR */
+        var it1 = isStatesMode ? statesData[currentQuizIndex] : directionalVocab[currentDirection][currentDirectionalIndex];
+        return it1 ? String(it1.tlr) : '';
+      }
       if (typeof vocabulary !== 'undefined' && typeof directionalVocab !== 'undefined') {          /* VL / DU / DD: vocabulary + directionalVocab */
         var it0 = isStatesMode ? vocabulary[currentQuizIndex] : directionalVocab[currentDirection][currentDirectionalIndex];
         return it0 ? String(it0.tl) : '';
