@@ -91,7 +91,8 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
     { id: 'EX-JA-CMP', label: 'Navigational Compass (CR-CMP)', rom: null, log: 'LOG-CR-CMP-JA-EN' },
     { id: 'EX-JA-DAY', label: 'Parts of the Day (CR-DAY)', rom: null, log: 'LOG-CR-DAY-JA-EN' },
     { id: 'EX-JA-CLK', label: 'The Clock (CR-CLK)', rom: null, log: 'LOG-CR-CLK-JA-EN' },
-    { id: 'EX-JA-H2O', label: 'States and Transitions of H2O (GTCV)', rom: null, log: 'LOG-GTCV-H2O-JA-EN' }
+    { id: 'EX-JA-H2O', label: 'States and Transitions of H2O (GTCV)', rom: null, log: 'LOG-GTCV-H2O-JA-EN' },
+	{ id: 'EX-JA-CAL', label: 'Calendar, Northern Hemisphere (CR-CAL)', rom: null, log: 'LOG-CR-CAL-N-JA-EN' }
   ]},
   { name: 'English for German speakers', items: [
     { id: 'EX-DE-SEA-N', label: 'Seasons, Northern Hemisphere (CR-SEA-TEMP-N)', rom: 'ROM-CR-SEA-TEMP-N-EN-DE', log: null }
