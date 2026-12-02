@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
-<!-- cal-cr -->
-<!-- Last updated: 2026-12-02 @ 1:59 a.m. -->
+<!-- cal-cr --><!-- cal-cr2 -->
+<!-- Last updated: 2026-12-02 @ 4:33 p.m. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOG-CR-CAL-N Generic — 365-Day Radial Calendar (Northern Hemisphere)</title>
+<title>ROM-CR-CAL-S Generic — 365-Day Radial Calendar (Southern Hemisphere)</title>
 <style>
     body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f9f9f9; overflow: hidden; }
     .a4-page { width: 90vw; height: 70vh; border: 5px solid black; background: white; box-sizing: border-box; position: relative; overflow: hidden; }
@@ -23,18 +23,16 @@
     .lv-title { font-weight: bold; text-align: center; margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px solid #ddd; font-size: 0.95em; }
     .lv-entry { padding: 3px 0; border-bottom: 1px solid #eee; }
     .lv-entry:last-child { border-bottom: none; }
-    .lv-tlr { font-weight: bold; color: #1a1a1a; }
-    .lv-tl  { color: #333; margin-left: 4px; }
-    .lv-sl  { color: #777; font-size: 0.9em; }
+    .lv-tl { font-weight: bold; color: #1a1a1a; }
+    .lv-sl { color: #777; font-size: 0.9em; margin-left: 4px; }
     /* ── Ordinary-day hover tooltip ── */
     #day-tooltip { position: fixed; display: none; background: rgba(255,255,255,0.97); border: 1px solid #aaa; border-radius: 3px; padding: 4px 10px; pointer-events: none; z-index: 200; text-align: center; box-shadow: 1px 2px 6px rgba(0,0,0,0.18); min-width: 90px; }
-    #day-tooltip .tip-tlr { font-size: 12px; font-weight: bold; color: #222; }
-    #day-tooltip .tip-tl  { font-size: 11px; color: #666; }
+    #day-tooltip .tip-tl { font-size: 12px; font-weight: bold; color: #222; }
+    #day-tooltip .tip-sl { font-size: 11px; color: #666; }
     /* ── Special-day info panel ── */
     #info-panel { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); background: white; border: 2px solid #3366cc; border-radius: 6px; padding: 10px 14px; z-index: 100; display: none; min-width: 148px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); text-align: center; }
-    #info-panel .info-tlr { font-size: 1em; font-weight: bold; color: #1a1a1a; margin-bottom: 4px; }
-    #info-panel .info-tl  { font-size: 0.95em; color: #333; margin-bottom: 4px; }
-    #info-panel .info-sl  { font-size: 0.85em; color: #555; margin-bottom: 4px; }
+    #info-panel .info-tl { font-size: 1em; font-weight: bold; color: #1a1a1a; margin-bottom: 4px; }
+    #info-panel .info-sl { font-size: 0.85em; color: #555; margin-bottom: 4px; }
     #info-panel .info-date { font-size: 0.72em; color: #999; }
     /* ── Quiz container ── */
     .quiz-container { position: fixed; top: 40%; left: 75%; transform: translate(-50%, -50%); background: white; border: 3px solid #3366cc; border-radius: 4px; padding: 12px; z-index: 9999; display: none; box-shadow: 0 4px 8px rgba(0,0,0,0.2); width: 320px; }
@@ -507,8 +505,43 @@ html .title-box.cal-dragging, html #info-panel.cal-dragging { cursor: grabbing; 
 @keyframes calToday { from { opacity: .35; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #today-mark .tm-arc { animation: none; } }
 </style>
+<style id="cal-cr2-css">
+/* cal-cr2: the Learned_Vocab arrays are replaced by the words themselves, in situ round the ring */
+html .learned-vocab { display: none !important; }
+.show-all-on #learnedLayer { display: none; }
+#learnedLayer .showall-word { font-weight: 700; }
+/* the labels that speak: .textBox is the audio's hook, so make it behave like a plain label */
+html #season-labels text.textBox, html #today-label.textBox { pointer-events: all !important; }
+html #season-labels text.textBox { font-size: 2.8px !important; }
+/* a landscape phone: the title box and the info panel move out to the margins so they do not sit on the words round the ring */
+@media (orientation: landscape) and (max-height: 520px) {
+  html .title-box[data-home] { left: 11% !important; }
+  html #info-panel[data-home] { left: 88% !important; }
+}
+.show-all-on #today-label, .show-all-on #season-labels text { display: inline !important; }
+/* build/test identification badge: generic templates only (the App strips .template-id-badge from working models) */
+.template-id-badge { position: fixed; top: 0; left: 0; right: 0; height: 12px; line-height: 12px; text-align: center; font-family: monospace; font-size: 10px; letter-spacing: .04em; color: #999; user-select: none; -webkit-user-select: none; pointer-events: none; z-index: 60; }
+@media print { .template-id-badge { display: none !important; } #calEvDlg { display: none !important; } }
+/* dates: add an event */
+#eventLayer .cal-ev { cursor: grab; touch-action: none; transition: transform .28s cubic-bezier(.2,.9,.3,1.2); }
+#eventLayer .cal-ev.dragging { transition: none; cursor: grabbing; }
+#eventLayer .cal-ev rect { fill: var(--page-bg); stroke: var(--mb-edge, #888); stroke-width: .25; opacity: .96; }
+#eventLayer .cal-ev text { font-family: Arial, sans-serif; font-size: 3px; font-weight: 700; fill: var(--mb-text, #fff); pointer-events: all; user-select: none; -webkit-user-select: none; }
+#eventLayer .cal-ev line.lead { stroke: #FFD700; stroke-width: .3; pointer-events: none; }
+#calEvDlg { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 95; width: min(92vw, 380px); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--page-bg); color: var(--mb-text, #fff); border: 2px solid var(--mb-edge, #888); box-shadow: 0 6px 22px rgba(0,0,0,.5); font: 15px Arial, sans-serif; display: none; }
+#calEvDlg h3 { margin: 0 0 8px; font-size: 16px; }
+#calEvDlg label { display: block; margin: 8px 0 3px; font-size: 13px; opacity: .85; }
+#calEvDlg input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 7px 9px; border-radius: 7px; border: 1px solid #888; background: #fff; color: #111; }
+#calEvDlg .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+#calEvDlg button { flex: 1 1 auto; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--mb-edge, #888); background: #f4f4f4; color: #111; cursor: pointer; }
+#calEvDlg button.main { background: #2e8b57; color: #fff; border-color: #1f6b43; }
+#calEvDlg button.del { background: #b03030; color: #fff; border-color: #802020; }
+#calEvDlg .msg { margin-top: 8px; font-size: 13px; min-height: 1.2em; }
+#calEvDlg .msg.err { color: #ff8a8a; }
+</style>
 </head>
 <body>
+<div class="template-id-badge">ROM-CR-CAL-South</div>
 
 <div class="a4-page">
     <div id="title-box" class="title-box">TITLE_PLACEHOLDER</div>
@@ -525,14 +558,13 @@ html .title-box.cal-dragging, html #info-panel.cal-dragging { cursor: grabbing; 
 
     <!-- Ordinary-day hover tooltip -->
     <div id="day-tooltip">
-        <div class="tip-tlr" id="tip-tlr"></div>
         <div class="tip-tl" id="tip-tl"></div>
+        <div class="tip-sl" id="tip-sl"></div>
     </div>
 
-    <!-- Special-day info panel (TLR → TL → SL → Quiz click cycle) -->
+    <!-- Special-day info panel (TL → SL → Quiz click cycle) -->
     <div id="info-panel">
-        <div class="info-tlr" id="info-tlr"></div>
-        <div class="info-tl" id="info-tl" style="display:none"></div>
+        <div class="info-tl" id="info-tl"></div>
         <div class="info-sl" id="info-sl" style="display:none"></div>
         <div class="info-date" id="info-date"></div>
     </div>
@@ -598,22 +630,23 @@ html .title-box.cal-dragging, html #info-panel.cal-dragging { cursor: grabbing; 
 
 <script>
 // ═══════════════════════════════════════════════════════════════════════
-//  LOG-CR-CAL-N — Generic 365-Day Radial Calendar, Northern Hemisphere
+//  ROM-CR-CAL-S — Generic 365-Day Radial Calendar, Southern Hemisphere
 //  © 2026 Alan William Preston
 //
-//  LOG (logographic) convention: 4-step click cycle TLR → TL → SL → Quiz. Quiz tests TLR. Title cycle: TLR_TITLE → TL_TITLE → SL_TITLE (no combined variant).
-//  Direction: a LOG instance only exists when the language being TAUGHT (TL) uses a non-Latin script, so SL defaults to real English and TL/TLR are placeholders.
-//  Data uses named object keys (sl/tl/tlr/i/type), not positional array columns (avoids the off-by-one bug class
+//  ROM (phonographic) convention: 3-step click cycle TL → SL → Quiz. Quiz tests TL. Title cycle: SL_TITLE → TL_TITLE → SL_TITLE / TL_TITLE.
+//  Direction: TL defaults to real English and SL is the placeholder slot for the language being built for (the three real instances so far teach English to German, Indonesian and Māori speakers).
+//  Data uses named object keys (sl/tl/i/type), not positional array columns (avoids the off-by-one bug class
 //  that affected column-array Circular templates: see Session Starter Section 4, LOG-CR-CMP entry).
 //  Season boundaries are defined ONCE (SEASON_BOUNDS) and consumed by seasonOf() and buildInnerDisc().
-//  
+//  Southern Hemisphere variant: SAME day indices and angular structure as the N file (day 0 = 21 June), but the season and solar-event LABELS are swapped to what
+//  actually happens in the Southern Hemisphere on those dates - mirrors the CR-SEA-TEMP-N/S precedent.
 //  2026-10-30: brought to the 2026 standard - button row (Audio | Show All | Tools | Reset; there is no States/Transitions
 //  mode in this template), Text size, colour schemes incl. No colour, Show All (the special-day words around the ring),
 //  audio on hover/tap, Quiz tick button and movable top-left Quiz box, rounded phone frame, print. The code that does this
 //  is the CR UI layer at the end of this file; the calendar logic above it is the original.
 //
 //  ⚠ MONTH-INDEX WARNING (established 2026-08-04, see Session Starter Section 9): month index 0 is JUNE, not January -
-//  day 0 of this template is fixed at 21 June (the Northern summer solstice date), not New Year's Day.
+//  day 0 of this template is fixed at 21 June (the Northern summer solstice date; it is the Southern winter solstice here), not New Year's Day.
 //  Explicit map, array index → real calendar month:
 //    index 0 = JUNE  1 = JULY  2 = AUGUST  3 = SEPTEMBER  4 = OCTOBER  5 = NOVEMBER  6 = DECEMBER
 //    index 7 = JANUARY  8 = FEBRUARY  9 = MARCH  10 = APRIL  11 = MAY  12 = JUNE again (wraps, days 1-20)
@@ -621,66 +654,65 @@ html .title-box.cal-dragging, html #info-panel.cal-dragging { cursor: grabbing; 
 // ═══════════════════════════════════════════════════════════════════════
 
 const LANG = {
-    // --- Titles (TLR first, then TL, then SL - established LOG convention, no combined variant) ---
+    // --- Titles (SL first, then TL, then combined - established convention) ---
     titles: [
-        "TLR_TITLE",          // e.g. romanized target-language title
-        "TL_TITLE",           // e.g. target-language title in native script
-        "SL_TITLE"            // e.g. "365-Day Calendar" (English default)
+        "SL_TITLE",           // e.g. "365-Tage-Kalender"
+        "TL_TITLE",           // e.g. "365-Day Calendar"
+        "SL_TITLE / TL_TITLE"
     ],
     // --- UI strings ---
-    quiz_placeholder: "QUIZ_PLACEHOLDER_TEXT",       // e.g. "Type the romanized name…"
+    quiz_placeholder: "QUIZ_PLACEHOLDER_TEXT",       // e.g. "Type the English name…"
     quiz_button:      "QUIZ_BUTTON_LABEL",           // e.g. "Check"
     quiz_correct:     "QUIZ_CORRECT_LABEL",          // e.g. "Correct! ✓"
     quiz_wrong:       "QUIZ_WRONG_LABEL",            // e.g. "Try again"
     // Learned Vocabulary arrays: Right = day 0 (21 June) to day 182 (20 December); Left = day 183 (21 December) to day 364 (20 June).
     learned_vocab_right_label: "LEARNED_VOCAB_RIGHT_LABEL", // e.g. "Learned (Jun 21 - Dec 20)"
     learned_vocab_left_label:  "LEARNED_VOCAB_LEFT_LABEL",  // e.g. "Learned (Dec 21 - Jun 20)"
-    // {sl} is replaced by the item's own SL text, e.g. "What is the TLR word for 'Summer Solstice'?"
+    // {sl} is replaced by the item's own SL text, e.g. "Wie heißt '{sl}' auf Englisch?"
     quiz_question_template: "QUIZ_QUESTION_TEMPLATE",
     // --- Season names (static labels on the inner disc; real English default) ---
     season_names: { summer: "Summer", autumn: "Autumn", winter: "Winter", spring: "Spring" },   /* source language (SL) */
     season_names_tl: { summer: "TL-SUMMER", autumn: "TL-AUTUMN", winter: "TL-WINTER", spring: "TL-SPRING" },
     season_names_tlr: { summer: "TLR-SUMMER", autumn: "TLR-AUTUMN", winter: "TLR-WINTER", spring: "TLR-SPRING" },   /* cal-cr: target language (and romanisation on LOG) */
     today_tl: "TL-TODAY", today_sl: "SL-TODAY", today_tlr: "TLR-TODAY",   /* cal-cr: the label that follows the white line marking today */
-    // --- Optional on-screen character buttons for the Quiz field; empty = no row. Accent-insensitive matching in checkQuiz() is a fallback.
+    // --- Optional on-screen character buttons for the Quiz field (e.g. ["ä","ö","ü","ß"]); empty = no row. Accent-insensitive matching in checkQuiz() is a fallback.
     diacritic_chars: [],
     digraph_map: [],   /* optional pairs treated as one when checking, e.g. [["ou","o"],["ei","e"]] */
-    // --- Solar events (built in; universal real English SL content). Day 0 = 21 June, NOT 1 January. ---
+    // --- Solar events (built in; universal real English TL content). Day 0 = 21 June, NOT 1 January. ---
     solarEvents: [
-        { i: 0, sl: "Summer Solstice", tl: "TL-SOLAR-1", tlr: "TLR-SOLAR-1" },
-        { i: 94, sl: "Autumnal Equinox", tl: "TL-SOLAR-2", tlr: "TLR-SOLAR-2" },
-        { i: 183, sl: "Winter Solstice", tl: "TL-SOLAR-3", tlr: "TLR-SOLAR-3" },
-        { i: 272, sl: "Spring Equinox", tl: "TL-SOLAR-4", tlr: "TLR-SOLAR-4" }
+        { i: 0, sl: "SL-SOLAR-1", tl: "Winter Solstice" },
+        { i: 94, sl: "SL-SOLAR-2", tl: "Spring Equinox" },
+        { i: 183, sl: "SL-SOLAR-3", tl: "Summer Solstice" },
+        { i: 272, sl: "SL-SOLAR-4", tl: "Autumnal Equinox" }
     ],
     // --- Cultural/holiday placeholder days (illustrative spacing only; replace per language) ---
     culturalDays: [
-        { i: 30,  sl: "SL-SPECIAL-1", tl: "TL-SPECIAL-1", tlr: "TLR-SPECIAL-1" },
-        { i: 75,  sl: "SL-SPECIAL-2", tl: "TL-SPECIAL-2", tlr: "TLR-SPECIAL-2" },
-        { i: 150, sl: "SL-SPECIAL-3", tl: "TL-SPECIAL-3", tlr: "TLR-SPECIAL-3" },
-        { i: 210, sl: "SL-SPECIAL-4", tl: "TL-SPECIAL-4", tlr: "TLR-SPECIAL-4" },
-        { i: 260, sl: "SL-SPECIAL-5", tl: "TL-SPECIAL-5", tlr: "TLR-SPECIAL-5" },
-        { i: 330, sl: "SL-SPECIAL-6", tl: "TL-SPECIAL-6", tlr: "TLR-SPECIAL-6" }
+        { i: 30,  sl: "SL-SPECIAL-1", tl: "TL-SPECIAL-1" },
+        { i: 75,  sl: "SL-SPECIAL-2", tl: "TL-SPECIAL-2" },
+        { i: 150, sl: "SL-SPECIAL-3", tl: "TL-SPECIAL-3" },
+        { i: 210, sl: "SL-SPECIAL-4", tl: "TL-SPECIAL-4" },
+        { i: 260, sl: "SL-SPECIAL-5", tl: "TL-SPECIAL-5" },
+        { i: 330, sl: "SL-SPECIAL-6", tl: "TL-SPECIAL-6" }
     ],
-    // --- Months: [slName, tlName, tlrName, lastDay, startDay]. SL = real English; TL/TLR = placeholders. Day 0 = 21 June (see the MONTH-INDEX WARNING at the top). ---
+    // --- Months: [slName, tlName, lastDay, startDay]. TL = real English (this family teaches English); SL = placeholder. Day 0 = 21 June (see the MONTH-INDEX WARNING at the top). ---
     months: [
-        ["June",      "TL-MONTH-1",  "TLR-MONTH-1",  30, 21], // idx 0  = JUNE (NOT January)
-        ["July",      "TL-MONTH-2",  "TLR-MONTH-2",  31, 1],  // idx 1  = JULY
-        ["August",    "TL-MONTH-3",  "TLR-MONTH-3",  31, 1],  // idx 2  = AUGUST
-        ["September", "TL-MONTH-4",  "TLR-MONTH-4",  30, 1],  // idx 3  = SEPTEMBER
-        ["October",   "TL-MONTH-5",  "TLR-MONTH-5",  31, 1],  // idx 4  = OCTOBER
-        ["November",  "TL-MONTH-6",  "TLR-MONTH-6",  30, 1],  // idx 5  = NOVEMBER
-        ["December",  "TL-MONTH-7",  "TLR-MONTH-7",  31, 1],  // idx 6  = DECEMBER
-        ["January",   "TL-MONTH-8",  "TLR-MONTH-8",  31, 1],  // idx 7  = JANUARY
-        ["February",  "TL-MONTH-9",  "TLR-MONTH-9",  28, 1],  // idx 8  = FEBRUARY, non-leap year default
-        ["March",     "TL-MONTH-10", "TLR-MONTH-10", 31, 1],  // idx 9  = MARCH
-        ["April",     "TL-MONTH-11", "TLR-MONTH-11", 30, 1],  // idx 10 = APRIL
-        ["May",       "TL-MONTH-12", "TLR-MONTH-12", 31, 1],  // idx 11 = MAY
-        ["June",      "TL-MONTH-1",  "TLR-MONTH-1",  20, 1]   // idx 12 = JUNE again, days 1-20, wraps to month 1
+        ["SL-MONTH-1",  "June",      30, 21], // idx 0  = JUNE (NOT January)
+        ["SL-MONTH-2",  "July",      31, 1],  // idx 1  = JULY
+        ["SL-MONTH-3",  "August",    31, 1],  // idx 2  = AUGUST
+        ["SL-MONTH-4",  "September", 30, 1],  // idx 3  = SEPTEMBER
+        ["SL-MONTH-5",  "October",   31, 1],  // idx 4  = OCTOBER
+        ["SL-MONTH-6",  "November",  30, 1],  // idx 5  = NOVEMBER
+        ["SL-MONTH-7",  "December",  31, 1],  // idx 6  = DECEMBER
+        ["SL-MONTH-8",  "January",   31, 1],  // idx 7  = JANUARY
+        ["SL-MONTH-9",  "February",  28, 1],  // idx 8  = FEBRUARY, non-leap year default
+        ["SL-MONTH-10", "March",     31, 1],  // idx 9  = MARCH
+        ["SL-MONTH-11", "April",     30, 1],  // idx 10 = APRIL
+        ["SL-MONTH-12", "May",       31, 1],  // idx 11 = MAY
+        ["SL-MONTH-1",  "June",      20, 1]   // idx 12 = JUNE again, days 1-20, wraps to month 1
     ],
-    // --- Date formats: {day}=numeral, {ord}=English ordinal, {month}=month name. SL = English ordinal style; TL/TLR = neutral placeholders. ---
-    date_format_sl:  "{ord} {month}",
-    date_format_tl:  "{day} {month}",
-    date_format_tlr: "{day} {month}"
+    // --- Date formats: {day}=numeral, {ord}=English ordinal (1st/2nd/3rd…), {month}=month name. TL = English ordinal style; SL = neutral placeholder (German would use "{day}. {month}"). ---
+    date_format_tl: "{ord} {month}",
+    date_format_sl: "{day} {month}"
 };
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -691,8 +723,8 @@ const R_IN  = 30;   // inner edge of day ring (= outer edge of seasonal disc)
 const R_OUT = 40;   // outer edge of day ring
 const DEG   = 360 / 365;   // degrees per day
 
-// Season boundaries - SINGLE SOURCE OF TRUTH. Day 0 = 21 June, NOT 1 January.
-const SEASON_BOUNDS = { summer: [0, 93], autumn: [94, 182], winter: [183, 271], spring: [272, 364] };
+// Season boundaries - SINGLE SOURCE OF TRUTH. Day 0 = 21 June, NOT 1 January. The LABELS are swapped relative to N: day-range [0,93] is winter south of the equator.
+const SEASON_BOUNDS = { winter: [0, 93], spring: [94, 182], summer: [183, 271], autumn: [272, 364] };
 
 // Colour palette
 const SC = {   /* cal-cr: brighter seasons. Summer = darkest green, Spring = lightest; the day ring runs through the five greens from Spring into Summer */
@@ -723,14 +755,13 @@ function formatDate(day, month, template) {
 }
 function buildDays() {
     const days = [];
-    LANG.months.forEach(([mSL, mTL, mTLR, last, start]) => {
+    LANG.months.forEach(([mSL, mTL, last, start]) => {
         for (let d = start; d <= last; d++) {
             days.push({
                 index: days.length,
-                day: d, mSL, mTL, mTLR,
-                dateTLR: formatDate(d, mTLR, LANG.date_format_tlr),
-                dateTL:  formatDate(d, mTL,  LANG.date_format_tl),
-                dateSL:  formatDate(d, mSL,  LANG.date_format_sl)
+                day: d, mSL, mTL,
+                dateTL: formatDate(d, mTL, LANG.date_format_tl),
+                dateSL: formatDate(d, mSL, LANG.date_format_sl)
             });
         }
     });
@@ -776,7 +807,7 @@ const SPECIAL_MAP = {};
 SPECIAL.forEach(s => { SPECIAL_MAP[s.i] = s; });
 
 // STATE
-const clickState = {};    // dayIndex → 0 (hidden) | 1 (TLR) | 2 (TL) | 3 (SL)
+const clickState = {};    // dayIndex → 0 (hidden) | 1 (TL shown) | 2 (SL shown)
 const learned    = {};    // dayIndex → boolean
 SPECIAL.forEach(s => { clickState[s.i] = 0; learned[s.i] = false; });
 let activeDay      = -1;
@@ -822,8 +853,8 @@ function buildInnerDisc() {
 function buildDayRing() {
     const g       = document.getElementById('day-ring');
     const tooltip = document.getElementById('day-tooltip');
-    const tipTLR  = document.getElementById('tip-tlr');
     const tipTL   = document.getElementById('tip-tl');
+    const tipSL   = document.getElementById('tip-sl');
     DAYS.forEach(day => {
         const i   = day.index;
         const col = calDayCol(i);
@@ -839,8 +870,8 @@ function buildDayRing() {
         path.addEventListener('mouseenter', () => {
             if (!learned[i]) path.style.fill = col.hover;
             if (sp) path.style.strokeWidth = sp.t === 'solar' ? '0.55' : '0.40';
-            tipTLR.textContent = day.dateTLR;
-            tipTL.textContent  = day.dateTL;
+            tipTL.textContent = day.dateTL;
+            tipSL.textContent = day.dateSL;
             tooltip.style.display = 'block';
             updateDecoration(i);
         });
@@ -858,9 +889,8 @@ function buildDayRing() {
     });
 }
 
-// SPECIAL DAY CLICK HANDLER (TLR → TL → SL → Quiz, 4-step LOG cycle)
+// SPECIAL DAY CLICK HANDLER (TL → SL → Quiz, 3-step ROM cycle)
 const infoPanel = document.getElementById('info-panel');
-const infoTLR   = document.getElementById('info-tlr');
 const infoTL    = document.getElementById('info-tl');
 const infoSL    = document.getElementById('info-sl');
 const infoDate  = document.getElementById('info-date');
@@ -876,28 +906,17 @@ function handleSpecialClick(dayIdx) {
         clickState[dayIdx]++;
     }
     const state = clickState[dayIdx];
-    const dateLine = day.dateTLR + '  ·  ' + day.dateTL + '  ·  ' + day.dateSL;
     if (state === 1) {
-        infoTLR.textContent      = sp.tlr;
-        infoTL.style.display     = 'none';
-        infoSL.style.display     = 'none';
-        infoDate.textContent     = dateLine;
-        infoPanel.style.display  = 'block';
+        infoTL.textContent      = sp.tl;
+        infoSL.style.display    = 'none';
+        infoDate.textContent    = day.dateTL + '  ·  ' + day.dateSL;
+        infoPanel.style.display = 'block';
     } else if (state === 2) {
-        infoTLR.textContent      = sp.tlr;
-        infoTL.textContent       = sp.tl;
-        infoTL.style.display     = 'block';
-        infoSL.style.display     = 'none';
-        infoDate.textContent     = dateLine;
-        infoPanel.style.display  = 'block';
-    } else if (state === 3) {
-        infoTLR.textContent      = sp.tlr;
-        infoTL.textContent       = sp.tl;
-        infoTL.style.display     = 'block';
-        infoSL.textContent       = sp.sl;
-        infoSL.style.display     = 'block';
-        infoDate.textContent     = dateLine;
-        infoPanel.style.display  = 'block';
+        infoTL.textContent      = sp.tl;
+        infoSL.textContent      = sp.sl;
+        infoSL.style.display    = 'block';
+        infoDate.textContent    = day.dateTL + '  ·  ' + day.dateSL;
+        infoPanel.style.display = 'block';
     } else {
         infoPanel.style.display = 'none';
         launchQuiz(dayIdx);
@@ -921,10 +940,10 @@ function checkQuiz() {
     const sp     = SPECIAL_MAP[currentQuizDay];
     const answer = document.getElementById('quizInput').value.trim();
     const fb     = document.getElementById('quizFeedback');
-    const exact      = answer.toLowerCase() === sp.tlr.toLowerCase();
-    const normalized = normalizeForCompare(answer) === normalizeForCompare(sp.tlr);
-    window.__kitLast = { input: answer, correct: sp.tlr, ok: false };
-    if (exact || normalized || window.__kitAlt(answer, sp.tlr)) {
+    const exact      = answer.toLowerCase() === sp.tl.toLowerCase();
+    const normalized = normalizeForCompare(answer) === normalizeForCompare(sp.tl);
+    window.__kitLast = { input: answer, correct: sp.tl, ok: false };
+    if (exact || normalized || window.__kitAlt(answer, sp.tl)) {
         fb.textContent = LANG.quiz_correct;
         fb.style.color = 'green';
         learned[currentQuizDay] = true;
@@ -957,8 +976,7 @@ function addToVocabularyArray(dayIdx) {
     const entry = document.createElement('div');
     entry.className = 'lv-entry';
     entry.innerHTML =
-        `<span class="lv-tlr">${sp.tlr}</span>` +
-        `<span class="lv-tl">${sp.tl}</span><br>` +
+        `<span class="lv-tl">${sp.tl}</span>` +
         `<span class="lv-sl">${sp.sl}</span>`;
     // Right: day 0 (21 June) through day 182 (20 December). Left: day 183 (21 December) through day 364 (20 June).
     const targetId = dayIdx <= 182 ? 'lv-list-right' : 'lv-list-left';
@@ -1047,7 +1065,7 @@ document.addEventListener('DOMContentLoaded', init);
 // Button row (Audio | Show All | Tools | Reset), Text size, colour schemes, Show All, Reset, Quiz tick + movable Quiz box,
 // audio lookup. The calendar logic (ring, special days, click cycle, quiz, learned lists) is the original code above.
 (function () {
-    const ROM = false;
+    const ROM = true;
     const $ = function (id) { return document.getElementById(id); };
     const frame = document.querySelector('.a4-page');
     const dd = document.querySelector('.tools-dropdown'), toolsBtn = $('toolsButton'), resetBtn = $('resetBtn'), showBtn = $('showAllBtn');
@@ -1292,7 +1310,7 @@ document.addEventListener('DOMContentLoaded', init);
         if (e.pointerType === 'mouse') return;
         const p = e.target.closest && e.target.closest('#day-ring path'); if (!p) return;
         const day = DAYS[+p.getAttribute('data-day')], tip = $('day-tooltip');
-        tip.querySelector('#tip-tlr').textContent = day.dateTLR; tip.querySelector('#tip-tl').textContent = day.dateTL;
+        tip.querySelector('#tip-tl').textContent = day.dateTL; tip.querySelector('#tip-sl').textContent = day.dateSL;
         tip.style.display = 'block'; tip.style.left = Math.max(4, Math.min(window.innerWidth - 120, e.clientX - 50)) + 'px'; tip.style.top = Math.max(4, e.clientY - 70) + 'px';
         clearTimeout(tip.__t); tip.__t = setTimeout(function () { tip.style.display = 'none'; }, 2200);
         updateDecoration(day.index);
@@ -1496,7 +1514,7 @@ document.addEventListener('DOMContentLoaded', init);
   var svg = document.getElementById('svgCanvas'), phone = window.matchMedia('(max-width: 700px) and (orientation: portrait)'), busy = false, pend = 0;
   window.__kitCount = function () { return [SPECIAL.filter(function (x) { return learned[x.i]; }).length, SPECIAL.length]; };   /* phone kit: Learned n/total */
   function wrapWords() {   /* portrait phone: a Show All phrase of two or more words breaks onto 2 lines, so the ring can stay big (kept as ONE text string in __full; the audio looks it up by textContent) */
-    var g = document.getElementById('showAllLayer'); if (!g) return;
+    var g = { children: Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *')) }; if (!g.children.length) return;   /* cal-cr2: learned words wrap like Show All words */
     Array.prototype.forEach.call(g.children, function (t) {
       var plain = !t.firstChild || t.firstChild.nodeType === 3;
       if (plain) t.__full = t.textContent;
@@ -1515,10 +1533,11 @@ document.addEventListener('DOMContentLoaded', init);
     try {
       wrapWords();
       var cw = svg.clientWidth, ch = svg.clientHeight; if (!cw || !ch) return;
-      var m0 = phone.matches ? 8.5 : 0, m1 = 100 - m0, x0 = m0, x1 = m1, y0 = m0, y1 = m1, g = document.getElementById('showAllLayer');   /* phone: the ring only; otherwise the whole 100 x 100 drawing, as before */
+      var m0 = phone.matches ? 8.5 : 0, m1 = 100 - m0, x0 = m0, x1 = m1, y0 = m0, y1 = m1, g = (function () { var c = Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *, #eventLayer > *')); return c.length ? { children: c } : null; })();   /* cal-cr2: learned words and events count; phone: the ring only; otherwise the whole 100 x 100 drawing, as before */
       if (g) Array.prototype.forEach.call(g.children, function (t) { try { var b = t.getBBox(); x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); y0 = Math.min(y0, b.y); y1 = Math.max(y1, b.y + b.height); } catch (e) {} });
       if (phone.matches || g) { x0 -= 1.5; x1 += 1.5; y0 -= 1.5; y1 += 1.5; }   /* the view box is centred on the ring AND its words, so a long word on one side does not shrink the ring on the other */
-      var vw = Math.max(x1 - x0, (y1 - y0) * cw / ch), vh = vw * ch / cw, vb = ((x0 + x1) / 2 - vw / 2) + ' ' + ((y0 + y1) / 2 - vh / 2) + ' ' + vw + ' ' + vh;
+      var rsv = 0; if (window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches) { var sr = svg.getBoundingClientRect(), tp = 1e9; ['toggleFullscreen', 'resetBtn', 'showAllBtn', 'toolsButton'].forEach(function (id) { var b = document.getElementById(id); if (b && b.offsetParent) tp = Math.min(tp, b.getBoundingClientRect().top); }); if (tp < 1e9) rsv = Math.max(0, Math.min(ch * 0.4, sr.bottom - tp + 6)); }   /* cal-cr2 */
+      var chA = ch - rsv, vw = Math.max(x1 - x0, (y1 - y0) * cw / chA), vh = vw * ch / cw, vb = ((x0 + x1) / 2 - vw / 2) + ' ' + ((y0 + y1) / 2 - (vw * chA / cw) / 2) + ' ' + vw + ' ' + vh;
       if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
     } finally { busy = false; }
   }
@@ -2178,7 +2197,7 @@ document.addEventListener('DOMContentLoaded', init);
   function hide() { clearTimeout(hold); ghost.style.opacity = '0'; setTimeout(function () { if (ghost.style.opacity === '0') ghost.style.display = 'none'; }, 350); }
   document.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button > 0) return;
-    var w = e.target.closest && e.target.closest('.showall-word, #info-panel .info-tl, #info-panel .info-tlr'); if (!w) return;
+    var w = e.target.closest && e.target.closest('.showall-word, #today-label, #info-panel .info-tl, #info-panel .info-tlr'); if (!w) return;
     st = { w: w, x0: e.clientX, y0: e.clientY, on: false };
     document.addEventListener('pointermove', move); document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
   }, true);
@@ -2321,6 +2340,161 @@ document.addEventListener('DOMContentLoaded', init);
   }
   ['pointerover', 'pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, note, true); });
   var rb = document.getElementById('resetBtn'); if (rb) rb.addEventListener('click', function () { seen = {}; });
+})();
+</script>
+
+<script>
+/* cal-cr2 (2026-12-02): learned words in situ | season-label audio | date events (right-click / press-and-hold) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__calCr2) return; window.__calCr2 = true;
+  var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('svgCanvas'), $ = function (id) { return document.getElementById(id); };
+  var HASTLR = !!document.getElementById('info-tlr');
+  var UI = { evTitle: 'Add an event', evEdit: 'Your event', evSL: 'Your words (source language)', evTL: 'Target language (you can correct it)', evTLR: 'Romanisation (optional)', evTranslate: 'Translate', evAdd: 'Add', evSave: 'Save', evDelete: 'Delete', evCancel: 'Cancel', evMachine: 'Machine translation: please check it.', evFail: 'The translator could not be reached. Type the target language yourself.', evNoLang: 'No target language is set. Type it yourself.', evTyping: 'Translating…', evNeed: 'Type something first.' };
+  if (window.CONCEPTIONARY_UI_LABELS) Object.keys(UI).forEach(function (k) { if (window.CONCEPTIONARY_UI_LABELS[k]) UI[k] = window.CONCEPTIONARY_UI_LABELS[k]; });
+  function wordPos(i, r) {            /* beside the ring at the day's angle (same rule as the Show All words) */
+    var a = (i + 0.5) * DEG, p = pol(a, r), s = Math.sin(a * Math.PI / 180), c = Math.cos(a * Math.PI / 180), anchor = 'start', x = p[0] + 1, y = p[1] + 1;
+    if (Math.abs(s) < 0.26) { anchor = 'middle'; x = p[0]; y = c > 0 ? p[1] - 1.2 : p[1] + 3.6; } else if (s < 0) { anchor = 'end'; x = p[0] - 1; }
+    return { x: x, y: y, 'text-anchor': anchor };
+  }
+  function layersOf(row) { return (HASTLR ? [row.tl, row.tlr, row.sl] : [row.tl, row.sl]).filter(function (t) { return t; }); }
+  function layer(id) { var g = $(id); if (!g) { g = document.createElementNS(NS, 'g'); g.id = id; svg.appendChild(g); } return g; }
+  function cls(row, t) { return t === row.sl ? 'layer-sl' : (HASTLR && t === row.tlr ? 'layer-tlr' : 'layer-tl'); }
+
+  /* ===== 1. learned words, in situ ===== */
+  function addLearned(i) {
+    var sp = SPECIAL_MAP[i]; if (!sp || $('lw' + i)) return; var g = layer('learnedLayer');
+    var el = document.createElementNS(NS, 'text'), pos = wordPos(i, 42.5), lay = layersOf(sp), n = 0;
+    Object.keys(pos).forEach(function (k) { el.setAttribute(k, pos[k]); });
+    el.id = 'lw' + i; el.setAttribute('class', 'showall-word learned-word layer-tl'); el.textContent = sp.tl;
+    el.addEventListener('click', function (e) { e.stopPropagation(); if (lay.length < 2) return; n = (n + 1) % lay.length; el.textContent = lay[n]; el.__full = lay[n]; el.setAttribute('class', 'showall-word learned-word ' + cls(sp, lay[n])); });
+    g.appendChild(el);
+  }
+  window.addToVocabularyArray = addToVocabularyArray = function (i) { addLearned(i); };
+  var rb = $('resetBtn'); if (rb) rb.addEventListener('click', function () { var g = $('learnedLayer'); if (g) g.remove(); clearEvents(); });
+  Object.keys(learned).forEach(function (k) { if (learned[k]) addLearned(+k); });
+
+  /* ===== 4. season labels speak ===== */
+  function seasonInfo(el) {
+    var n = el.getAttribute('data-season'), L = LANG, sl = (L.season_names || {})[n], tl = (L.season_names_tl || {})[n], tlr = (L.season_names_tlr || {})[n], cands = [tl, sl, tlr].filter(function (t) { return t; });
+    var up = (el.textContent || '').trim(), shown = cands.filter(function (t) { return String(t).toUpperCase() === up; })[0] || up;
+    return { shown: shown, tl: tl || sl, tlr: HASTLR ? (tlr || null) : null, sl: sl || null };
+  }
+  function tagSeasons() { document.querySelectorAll('#season-labels text[data-season]').forEach(function (t) { t.classList.add('textBox'); }); }
+  tagSeasons(); var sg = $('season-labels'); if (sg) new MutationObserver(tagSeasons).observe(sg, { childList: true });
+  var api = window.__auApi;
+  if (api && !api.__cr2) {
+    api.__cr2 = true; var oi = api.info;
+    api.info = function (el) {
+      if (el && el.matches) {
+        if (el.matches('#season-labels text[data-season]')) return seasonInfo(el);
+        if (el.classList.contains('cal-ev-text')) return el.__info ? el.__info() : null;
+      }
+      return oi.call(api, el);
+    };
+  }
+
+  /* ===== 5. date events ===== */
+  var events = {};          /* day index -> { sl, tl, tlr } */
+  function clearEvents() { events = {}; var g = $('eventLayer'); if (g) g.remove(); }
+  function wrap(t, max) {
+    var lines = [], cur = '';
+    String(t).split(/\s+/).forEach(function (x) { while (x.length > max) { if (cur) { lines.push(cur); cur = ''; } lines.push(x.slice(0, max)); x = x.slice(max); } if ((cur + ' ' + x).trim().length > max) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); });
+    if (cur) lines.push(cur); return lines.slice(0, 4);
+  }
+  function drawEvent(i) {
+    var old = $('ev' + i); if (old) old.remove();
+    var e = events[i]; if (!e) return;
+    var g = layer('eventLayer'), lay = layersOf(e), n = 0, grp = document.createElementNS(NS, 'g'), pos = wordPos(i, 47.5);
+    grp.id = 'ev' + i; grp.setAttribute('class', 'cal-ev');
+    var a = (i + 0.5) * DEG, p1 = pol(a, 40.3), p2 = pol(a, 46), ln = document.createElementNS(NS, 'line');
+    ln.setAttribute('class', 'lead'); ln.setAttribute('x1', p1[0]); ln.setAttribute('y1', p1[1]); ln.setAttribute('x2', p2[0]); ln.setAttribute('y2', p2[1]);
+    var rect = document.createElementNS(NS, 'rect'), tx = document.createElementNS(NS, 'text');
+    tx.setAttribute('class', 'textBox cal-ev-text layer-tl');
+    function paint() {
+      while (tx.firstChild) tx.removeChild(tx.firstChild);
+      var lines = wrap(lay[n], 15); tx.setAttribute('text-anchor', pos['text-anchor']);
+      lines.forEach(function (s, k) { var ts = document.createElementNS(NS, 'tspan'); ts.setAttribute('x', pos.x); ts.setAttribute('y', pos.y + k * 3.6); ts.textContent = s; tx.appendChild(ts); });
+      tx.__shown = lay[n];
+      var b = tx.getBBox(); rect.setAttribute('x', b.x - 1); rect.setAttribute('y', b.y - .7); rect.setAttribute('width', b.width + 2); rect.setAttribute('height', b.height + 1.4); rect.setAttribute('rx', 1);
+    }
+    tx.__info = function () { return { shown: tx.__shown, tl: e.tl, tlr: HASTLR ? (e.tlr || null) : null, sl: e.sl }; };
+    grp.appendChild(ln); grp.appendChild(rect); grp.appendChild(tx); g.appendChild(grp); paint();
+    /* click = next language; drag = move it about, it springs back to its date when let go; right-click / press-and-hold = edit */
+    var d = null, moved = false, lp = null;
+    grp.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== undefined && ev.button > 0) return; var m = svg.getScreenCTM(); if (!m) return;
+      d = { x: ev.clientX, y: ev.clientY, k: m.a || 1 }; moved = false;
+      if (ev.pointerType !== 'mouse') { clearTimeout(lp); lp = setTimeout(function () { if (!moved && d) { stopAll(); openDlg(i); } }, 650); }
+      function mv(q) { if (!d) return; var dx = q.clientX - d.x, dy = q.clientY - d.y; if (!moved && Math.hypot(dx, dy) < 6) return;
+        if (!moved) { moved = true; clearTimeout(lp); grp.classList.add('dragging'); grp.parentNode.appendChild(grp); }
+        grp.style.transform = 'translate(' + dx / d.k + 'px,' + dy / d.k + 'px)'; q.cancelable && q.preventDefault(); }
+      function stopAll() { clearTimeout(lp); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); }
+      function up() { stopAll(); grp.classList.remove('dragging'); if (moved) { grp.style.transform = 'translate(0px,0px)'; grp.__swallow = true; setTimeout(function () { grp.__swallow = false; }, 350); } d = null; }
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+      ev.stopPropagation();
+    });
+    grp.addEventListener('click', function (ev) { ev.stopPropagation(); if (grp.__swallow || lay.length < 2) return; n = (n + 1) % lay.length; paint(); tx.setAttribute('class', 'textBox cal-ev-text ' + cls(e, lay[n])); });
+    grp.addEventListener('contextmenu', function (ev) { ev.preventDefault(); ev.stopPropagation(); if (dlg.style.display !== 'block') openDlg(i); });
+  }
+
+  /* translation: the App's window.CONCEPTIONARY_TRANSLATE(text, from, to) if it has one, else a free online service (MyMemory) */
+  function code(c) { if (!c) return ''; c = String(c).replace('_', '-'); var b = c.split('-')[0].toLowerCase(); if (b === 'in') b = 'id'; if (b === 'iw') b = 'he'; if (b === 'zh') return /tw|hk|hant/i.test(c) ? 'zh-TW' : 'zh-CN'; return b; }
+  function unent(s) { var t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
+  function translate(text) {
+    var from = code(window.CONCEPTIONARY_AUDIO_SL_LANG), to = code(window.CONCEPTIONARY_AUDIO_LANG);
+    if (typeof window.CONCEPTIONARY_TRANSLATE === 'function') return Promise.resolve(window.CONCEPTIONARY_TRANSLATE(text, from, to)).then(function (r) { return typeof r === 'string' ? { tl: r } : r; });
+    if (!from || !to) return Promise.reject(new Error('nolang'));
+    return fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(from + '|' + to))
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) { var t = j && j.responseData && j.responseData.translatedText; if (!t || (j.responseStatus && +j.responseStatus !== 200)) throw new Error('none'); return { tl: unent(t), machine: true }; });
+  }
+
+  /* the entry frame */
+  var dlg = document.createElement('div'); dlg.id = 'calEvDlg'; dlg.setAttribute('role', 'dialog');
+  dlg.innerHTML = '<h3></h3><label></label><input id="evSL" type="text" maxlength="100" autocomplete="off"><label></label><input id="evTL" type="text" maxlength="120" autocomplete="off"><label></label><input id="evTLR" type="text" maxlength="120" autocomplete="off"><div class="msg" id="evMsg"></div><div class="row"><button type="button" id="evTr"></button><button type="button" class="main" id="evOk"></button><button type="button" class="del" id="evDel"></button><button type="button" id="evNo"></button></div>';
+  document.body.appendChild(dlg);
+  var cur = -1, labs = dlg.getElementsByTagName('label'), msg = $('evMsg');
+  labs[0].textContent = UI.evSL; labs[1].textContent = UI.evTL; labs[2].textContent = UI.evTLR; $('evTr').textContent = UI.evTranslate; $('evDel').textContent = UI.evDelete; $('evNo').textContent = UI.evCancel;
+  if (!HASTLR) { labs[2].style.display = 'none'; $('evTLR').style.display = 'none'; }
+  function say(t, err) { msg.textContent = t || ''; msg.className = 'msg' + (err ? ' err' : ''); }
+  function closeDlg() { dlg.style.display = 'none'; cur = -1; }
+  function openDlg(i) {
+    var e = events[i], dd = DAYS[i]; cur = i;
+    dlg.querySelector('h3').textContent = (e ? UI.evEdit : UI.evTitle) + ' – ' + (dd.dateTL || '') + (dd.dateSL && dd.dateSL !== dd.dateTL ? '  ·  ' + dd.dateSL : '');
+    $('evSL').value = e ? e.sl : ''; $('evTL').value = e ? e.tl : ''; $('evTLR').value = e && e.tlr ? e.tlr : ''; say('');
+    $('evOk').textContent = e ? UI.evSave : UI.evAdd; $('evDel').style.display = e ? '' : 'none';
+    var tt = $('day-tooltip'); if (tt) tt.style.display = 'none';
+    dlg.style.display = 'block'; try { $('evSL').focus(); } catch (x) {}
+  }
+  function doTranslate() {
+    var t = $('evSL').value.trim(); if (!t) { say(UI.evNeed, true); return Promise.resolve(false); }
+    say(UI.evTyping);
+    return translate(t).then(function (r) { $('evTL').value = r.tl || ''; if (r.tlr && HASTLR) $('evTLR').value = r.tlr; say(r.machine ? UI.evMachine : ''); return true; })
+      .catch(function (x) { say(x && x.message === 'nolang' ? UI.evNoLang : UI.evFail, true); try { $('evTL').focus(); } catch (y) {} return false; });
+  }
+  function commit() {
+    var sl = $('evSL').value.trim(), tl = $('evTL').value.trim(); if (!sl) { say(UI.evNeed, true); return; }
+    if (!tl) { doTranslate().then(function (ok) { if (ok) commit(); }); return; }
+    var i = cur; events[i] = { sl: sl, tl: tl, tlr: HASTLR ? ($('evTLR').value.trim() || null) : null }; closeDlg(); drawEvent(i);
+  }
+  $('evTr').addEventListener('click', doTranslate); $('evOk').addEventListener('click', commit); $('evNo').addEventListener('click', closeDlg);
+  $('evDel').addEventListener('click', function () { var i = cur; delete events[i]; var o = $('ev' + i); if (o) o.remove(); closeDlg(); });
+  dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDlg(); else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); commit(); } });
+  ['pointerdown', 'click'].forEach(function (t) { dlg.addEventListener(t, function (e) { e.stopPropagation(); }); });
+
+  /* right-click on a date, or press-and-hold with a finger */
+  var ring = $('day-ring'), lpT = null, lpDone = false;
+  function dayOf(t) { var p = t && t.closest && t.closest('#day-ring path'); return p ? +p.getAttribute('data-day') : -1; }
+  ring.addEventListener('contextmenu', function (e) { var i = dayOf(e.target); e.preventDefault(); if (i >= 0 && dlg.style.display !== 'block') openDlg(i); });
+  ring.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return; var i = dayOf(e.target); if (i < 0) return; var x0 = e.clientX, y0 = e.clientY; lpDone = false; clearTimeout(lpT);
+    lpT = setTimeout(function () { lpDone = true; if (dlg.style.display !== 'block') openDlg(i); }, 650);
+    var stop = function (q) { if (q.type === 'pointermove' && Math.hypot(q.clientX - x0, q.clientY - y0) < 9) return; clearTimeout(lpT); document.removeEventListener('pointermove', stop); document.removeEventListener('pointerup', stop); document.removeEventListener('pointercancel', stop); };
+    document.addEventListener('pointermove', stop); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop);
+  });
+  ring.addEventListener('click', function (e) { if (lpDone) { e.stopPropagation(); e.preventDefault(); lpDone = false; } }, true);
+  document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('#day-ring, #eventLayer')) e.preventDefault(); });
+  window.__calEvents = { open: openDlg, get: function () { return events; } };
 })();
 </script>
 </body>

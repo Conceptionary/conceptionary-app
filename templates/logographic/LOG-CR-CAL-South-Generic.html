@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
-<!-- cal-cr -->
-<!-- Last updated: 2026-12-02 @ 1:59 a.m. -->
+<!-- cal-cr --><!-- cal-cr2 -->
+<!-- Last updated: 2026-12-02 @ 4:33 p.m. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -507,8 +507,43 @@ html .title-box.cal-dragging, html #info-panel.cal-dragging { cursor: grabbing; 
 @keyframes calToday { from { opacity: .35; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #today-mark .tm-arc { animation: none; } }
 </style>
+<style id="cal-cr2-css">
+/* cal-cr2: the Learned_Vocab arrays are replaced by the words themselves, in situ round the ring */
+html .learned-vocab { display: none !important; }
+.show-all-on #learnedLayer { display: none; }
+#learnedLayer .showall-word { font-weight: 700; }
+/* the labels that speak: .textBox is the audio's hook, so make it behave like a plain label */
+html #season-labels text.textBox, html #today-label.textBox { pointer-events: all !important; }
+html #season-labels text.textBox { font-size: 2.8px !important; }
+/* a landscape phone: the title box and the info panel move out to the margins so they do not sit on the words round the ring */
+@media (orientation: landscape) and (max-height: 520px) {
+  html .title-box[data-home] { left: 11% !important; }
+  html #info-panel[data-home] { left: 88% !important; }
+}
+.show-all-on #today-label, .show-all-on #season-labels text { display: inline !important; }
+/* build/test identification badge: generic templates only (the App strips .template-id-badge from working models) */
+.template-id-badge { position: fixed; top: 0; left: 0; right: 0; height: 12px; line-height: 12px; text-align: center; font-family: monospace; font-size: 10px; letter-spacing: .04em; color: #999; user-select: none; -webkit-user-select: none; pointer-events: none; z-index: 60; }
+@media print { .template-id-badge { display: none !important; } #calEvDlg { display: none !important; } }
+/* dates: add an event */
+#eventLayer .cal-ev { cursor: grab; touch-action: none; transition: transform .28s cubic-bezier(.2,.9,.3,1.2); }
+#eventLayer .cal-ev.dragging { transition: none; cursor: grabbing; }
+#eventLayer .cal-ev rect { fill: var(--page-bg); stroke: var(--mb-edge, #888); stroke-width: .25; opacity: .96; }
+#eventLayer .cal-ev text { font-family: Arial, sans-serif; font-size: 3px; font-weight: 700; fill: var(--mb-text, #fff); pointer-events: all; user-select: none; -webkit-user-select: none; }
+#eventLayer .cal-ev line.lead { stroke: #FFD700; stroke-width: .3; pointer-events: none; }
+#calEvDlg { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 95; width: min(92vw, 380px); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--page-bg); color: var(--mb-text, #fff); border: 2px solid var(--mb-edge, #888); box-shadow: 0 6px 22px rgba(0,0,0,.5); font: 15px Arial, sans-serif; display: none; }
+#calEvDlg h3 { margin: 0 0 8px; font-size: 16px; }
+#calEvDlg label { display: block; margin: 8px 0 3px; font-size: 13px; opacity: .85; }
+#calEvDlg input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 7px 9px; border-radius: 7px; border: 1px solid #888; background: #fff; color: #111; }
+#calEvDlg .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+#calEvDlg button { flex: 1 1 auto; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--mb-edge, #888); background: #f4f4f4; color: #111; cursor: pointer; }
+#calEvDlg button.main { background: #2e8b57; color: #fff; border-color: #1f6b43; }
+#calEvDlg button.del { background: #b03030; color: #fff; border-color: #802020; }
+#calEvDlg .msg { margin-top: 8px; font-size: 13px; min-height: 1.2em; }
+#calEvDlg .msg.err { color: #ff8a8a; }
+</style>
 </head>
 <body>
+<div class="template-id-badge">LOG-CR-CAL-South</div>
 
 <div class="a4-page">
     <div id="title-box" class="title-box">TITLE_PLACEHOLDER</div>
@@ -1497,7 +1532,7 @@ document.addEventListener('DOMContentLoaded', init);
   var svg = document.getElementById('svgCanvas'), phone = window.matchMedia('(max-width: 700px) and (orientation: portrait)'), busy = false, pend = 0;
   window.__kitCount = function () { return [SPECIAL.filter(function (x) { return learned[x.i]; }).length, SPECIAL.length]; };   /* phone kit: Learned n/total */
   function wrapWords() {   /* portrait phone: a Show All phrase of two or more words breaks onto 2 lines, so the ring can stay big (kept as ONE text string in __full; the audio looks it up by textContent) */
-    var g = document.getElementById('showAllLayer'); if (!g) return;
+    var g = { children: Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *')) }; if (!g.children.length) return;   /* cal-cr2: learned words wrap like Show All words */
     Array.prototype.forEach.call(g.children, function (t) {
       var plain = !t.firstChild || t.firstChild.nodeType === 3;
       if (plain) t.__full = t.textContent;
@@ -1516,10 +1551,11 @@ document.addEventListener('DOMContentLoaded', init);
     try {
       wrapWords();
       var cw = svg.clientWidth, ch = svg.clientHeight; if (!cw || !ch) return;
-      var m0 = phone.matches ? 8.5 : 0, m1 = 100 - m0, x0 = m0, x1 = m1, y0 = m0, y1 = m1, g = document.getElementById('showAllLayer');   /* phone: the ring only; otherwise the whole 100 x 100 drawing, as before */
+      var m0 = phone.matches ? 8.5 : 0, m1 = 100 - m0, x0 = m0, x1 = m1, y0 = m0, y1 = m1, g = (function () { var c = Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *, #eventLayer > *')); return c.length ? { children: c } : null; })();   /* cal-cr2: learned words and events count; phone: the ring only; otherwise the whole 100 x 100 drawing, as before */
       if (g) Array.prototype.forEach.call(g.children, function (t) { try { var b = t.getBBox(); x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); y0 = Math.min(y0, b.y); y1 = Math.max(y1, b.y + b.height); } catch (e) {} });
       if (phone.matches || g) { x0 -= 1.5; x1 += 1.5; y0 -= 1.5; y1 += 1.5; }   /* the view box is centred on the ring AND its words, so a long word on one side does not shrink the ring on the other */
-      var vw = Math.max(x1 - x0, (y1 - y0) * cw / ch), vh = vw * ch / cw, vb = ((x0 + x1) / 2 - vw / 2) + ' ' + ((y0 + y1) / 2 - vh / 2) + ' ' + vw + ' ' + vh;
+      var rsv = 0; if (window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches) { var sr = svg.getBoundingClientRect(), tp = 1e9; ['toggleFullscreen', 'resetBtn', 'showAllBtn', 'toolsButton'].forEach(function (id) { var b = document.getElementById(id); if (b && b.offsetParent) tp = Math.min(tp, b.getBoundingClientRect().top); }); if (tp < 1e9) rsv = Math.max(0, Math.min(ch * 0.4, sr.bottom - tp + 6)); }   /* cal-cr2 */
+      var chA = ch - rsv, vw = Math.max(x1 - x0, (y1 - y0) * cw / chA), vh = vw * ch / cw, vb = ((x0 + x1) / 2 - vw / 2) + ' ' + ((y0 + y1) / 2 - (vw * chA / cw) / 2) + ' ' + vw + ' ' + vh;
       if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
     } finally { busy = false; }
   }
@@ -2179,7 +2215,7 @@ document.addEventListener('DOMContentLoaded', init);
   function hide() { clearTimeout(hold); ghost.style.opacity = '0'; setTimeout(function () { if (ghost.style.opacity === '0') ghost.style.display = 'none'; }, 350); }
   document.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button > 0) return;
-    var w = e.target.closest && e.target.closest('.showall-word, #info-panel .info-tl, #info-panel .info-tlr'); if (!w) return;
+    var w = e.target.closest && e.target.closest('.showall-word, #today-label, #info-panel .info-tl, #info-panel .info-tlr'); if (!w) return;
     st = { w: w, x0: e.clientX, y0: e.clientY, on: false };
     document.addEventListener('pointermove', move); document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
   }, true);
@@ -2322,6 +2358,161 @@ document.addEventListener('DOMContentLoaded', init);
   }
   ['pointerover', 'pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, note, true); });
   var rb = document.getElementById('resetBtn'); if (rb) rb.addEventListener('click', function () { seen = {}; });
+})();
+</script>
+
+<script>
+/* cal-cr2 (2026-12-02): learned words in situ | season-label audio | date events (right-click / press-and-hold) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__calCr2) return; window.__calCr2 = true;
+  var NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('svgCanvas'), $ = function (id) { return document.getElementById(id); };
+  var HASTLR = !!document.getElementById('info-tlr');
+  var UI = { evTitle: 'Add an event', evEdit: 'Your event', evSL: 'Your words (source language)', evTL: 'Target language (you can correct it)', evTLR: 'Romanisation (optional)', evTranslate: 'Translate', evAdd: 'Add', evSave: 'Save', evDelete: 'Delete', evCancel: 'Cancel', evMachine: 'Machine translation: please check it.', evFail: 'The translator could not be reached. Type the target language yourself.', evNoLang: 'No target language is set. Type it yourself.', evTyping: 'Translating…', evNeed: 'Type something first.' };
+  if (window.CONCEPTIONARY_UI_LABELS) Object.keys(UI).forEach(function (k) { if (window.CONCEPTIONARY_UI_LABELS[k]) UI[k] = window.CONCEPTIONARY_UI_LABELS[k]; });
+  function wordPos(i, r) {            /* beside the ring at the day's angle (same rule as the Show All words) */
+    var a = (i + 0.5) * DEG, p = pol(a, r), s = Math.sin(a * Math.PI / 180), c = Math.cos(a * Math.PI / 180), anchor = 'start', x = p[0] + 1, y = p[1] + 1;
+    if (Math.abs(s) < 0.26) { anchor = 'middle'; x = p[0]; y = c > 0 ? p[1] - 1.2 : p[1] + 3.6; } else if (s < 0) { anchor = 'end'; x = p[0] - 1; }
+    return { x: x, y: y, 'text-anchor': anchor };
+  }
+  function layersOf(row) { return (HASTLR ? [row.tl, row.tlr, row.sl] : [row.tl, row.sl]).filter(function (t) { return t; }); }
+  function layer(id) { var g = $(id); if (!g) { g = document.createElementNS(NS, 'g'); g.id = id; svg.appendChild(g); } return g; }
+  function cls(row, t) { return t === row.sl ? 'layer-sl' : (HASTLR && t === row.tlr ? 'layer-tlr' : 'layer-tl'); }
+
+  /* ===== 1. learned words, in situ ===== */
+  function addLearned(i) {
+    var sp = SPECIAL_MAP[i]; if (!sp || $('lw' + i)) return; var g = layer('learnedLayer');
+    var el = document.createElementNS(NS, 'text'), pos = wordPos(i, 42.5), lay = layersOf(sp), n = 0;
+    Object.keys(pos).forEach(function (k) { el.setAttribute(k, pos[k]); });
+    el.id = 'lw' + i; el.setAttribute('class', 'showall-word learned-word layer-tl'); el.textContent = sp.tl;
+    el.addEventListener('click', function (e) { e.stopPropagation(); if (lay.length < 2) return; n = (n + 1) % lay.length; el.textContent = lay[n]; el.__full = lay[n]; el.setAttribute('class', 'showall-word learned-word ' + cls(sp, lay[n])); });
+    g.appendChild(el);
+  }
+  window.addToVocabularyArray = addToVocabularyArray = function (i) { addLearned(i); };
+  var rb = $('resetBtn'); if (rb) rb.addEventListener('click', function () { var g = $('learnedLayer'); if (g) g.remove(); clearEvents(); });
+  Object.keys(learned).forEach(function (k) { if (learned[k]) addLearned(+k); });
+
+  /* ===== 4. season labels speak ===== */
+  function seasonInfo(el) {
+    var n = el.getAttribute('data-season'), L = LANG, sl = (L.season_names || {})[n], tl = (L.season_names_tl || {})[n], tlr = (L.season_names_tlr || {})[n], cands = [tl, sl, tlr].filter(function (t) { return t; });
+    var up = (el.textContent || '').trim(), shown = cands.filter(function (t) { return String(t).toUpperCase() === up; })[0] || up;
+    return { shown: shown, tl: tl || sl, tlr: HASTLR ? (tlr || null) : null, sl: sl || null };
+  }
+  function tagSeasons() { document.querySelectorAll('#season-labels text[data-season]').forEach(function (t) { t.classList.add('textBox'); }); }
+  tagSeasons(); var sg = $('season-labels'); if (sg) new MutationObserver(tagSeasons).observe(sg, { childList: true });
+  var api = window.__auApi;
+  if (api && !api.__cr2) {
+    api.__cr2 = true; var oi = api.info;
+    api.info = function (el) {
+      if (el && el.matches) {
+        if (el.matches('#season-labels text[data-season]')) return seasonInfo(el);
+        if (el.classList.contains('cal-ev-text')) return el.__info ? el.__info() : null;
+      }
+      return oi.call(api, el);
+    };
+  }
+
+  /* ===== 5. date events ===== */
+  var events = {};          /* day index -> { sl, tl, tlr } */
+  function clearEvents() { events = {}; var g = $('eventLayer'); if (g) g.remove(); }
+  function wrap(t, max) {
+    var lines = [], cur = '';
+    String(t).split(/\s+/).forEach(function (x) { while (x.length > max) { if (cur) { lines.push(cur); cur = ''; } lines.push(x.slice(0, max)); x = x.slice(max); } if ((cur + ' ' + x).trim().length > max) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); });
+    if (cur) lines.push(cur); return lines.slice(0, 4);
+  }
+  function drawEvent(i) {
+    var old = $('ev' + i); if (old) old.remove();
+    var e = events[i]; if (!e) return;
+    var g = layer('eventLayer'), lay = layersOf(e), n = 0, grp = document.createElementNS(NS, 'g'), pos = wordPos(i, 47.5);
+    grp.id = 'ev' + i; grp.setAttribute('class', 'cal-ev');
+    var a = (i + 0.5) * DEG, p1 = pol(a, 40.3), p2 = pol(a, 46), ln = document.createElementNS(NS, 'line');
+    ln.setAttribute('class', 'lead'); ln.setAttribute('x1', p1[0]); ln.setAttribute('y1', p1[1]); ln.setAttribute('x2', p2[0]); ln.setAttribute('y2', p2[1]);
+    var rect = document.createElementNS(NS, 'rect'), tx = document.createElementNS(NS, 'text');
+    tx.setAttribute('class', 'textBox cal-ev-text layer-tl');
+    function paint() {
+      while (tx.firstChild) tx.removeChild(tx.firstChild);
+      var lines = wrap(lay[n], 15); tx.setAttribute('text-anchor', pos['text-anchor']);
+      lines.forEach(function (s, k) { var ts = document.createElementNS(NS, 'tspan'); ts.setAttribute('x', pos.x); ts.setAttribute('y', pos.y + k * 3.6); ts.textContent = s; tx.appendChild(ts); });
+      tx.__shown = lay[n];
+      var b = tx.getBBox(); rect.setAttribute('x', b.x - 1); rect.setAttribute('y', b.y - .7); rect.setAttribute('width', b.width + 2); rect.setAttribute('height', b.height + 1.4); rect.setAttribute('rx', 1);
+    }
+    tx.__info = function () { return { shown: tx.__shown, tl: e.tl, tlr: HASTLR ? (e.tlr || null) : null, sl: e.sl }; };
+    grp.appendChild(ln); grp.appendChild(rect); grp.appendChild(tx); g.appendChild(grp); paint();
+    /* click = next language; drag = move it about, it springs back to its date when let go; right-click / press-and-hold = edit */
+    var d = null, moved = false, lp = null;
+    grp.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== undefined && ev.button > 0) return; var m = svg.getScreenCTM(); if (!m) return;
+      d = { x: ev.clientX, y: ev.clientY, k: m.a || 1 }; moved = false;
+      if (ev.pointerType !== 'mouse') { clearTimeout(lp); lp = setTimeout(function () { if (!moved && d) { stopAll(); openDlg(i); } }, 650); }
+      function mv(q) { if (!d) return; var dx = q.clientX - d.x, dy = q.clientY - d.y; if (!moved && Math.hypot(dx, dy) < 6) return;
+        if (!moved) { moved = true; clearTimeout(lp); grp.classList.add('dragging'); grp.parentNode.appendChild(grp); }
+        grp.style.transform = 'translate(' + dx / d.k + 'px,' + dy / d.k + 'px)'; q.cancelable && q.preventDefault(); }
+      function stopAll() { clearTimeout(lp); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); }
+      function up() { stopAll(); grp.classList.remove('dragging'); if (moved) { grp.style.transform = 'translate(0px,0px)'; grp.__swallow = true; setTimeout(function () { grp.__swallow = false; }, 350); } d = null; }
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+      ev.stopPropagation();
+    });
+    grp.addEventListener('click', function (ev) { ev.stopPropagation(); if (grp.__swallow || lay.length < 2) return; n = (n + 1) % lay.length; paint(); tx.setAttribute('class', 'textBox cal-ev-text ' + cls(e, lay[n])); });
+    grp.addEventListener('contextmenu', function (ev) { ev.preventDefault(); ev.stopPropagation(); if (dlg.style.display !== 'block') openDlg(i); });
+  }
+
+  /* translation: the App's window.CONCEPTIONARY_TRANSLATE(text, from, to) if it has one, else a free online service (MyMemory) */
+  function code(c) { if (!c) return ''; c = String(c).replace('_', '-'); var b = c.split('-')[0].toLowerCase(); if (b === 'in') b = 'id'; if (b === 'iw') b = 'he'; if (b === 'zh') return /tw|hk|hant/i.test(c) ? 'zh-TW' : 'zh-CN'; return b; }
+  function unent(s) { var t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
+  function translate(text) {
+    var from = code(window.CONCEPTIONARY_AUDIO_SL_LANG), to = code(window.CONCEPTIONARY_AUDIO_LANG);
+    if (typeof window.CONCEPTIONARY_TRANSLATE === 'function') return Promise.resolve(window.CONCEPTIONARY_TRANSLATE(text, from, to)).then(function (r) { return typeof r === 'string' ? { tl: r } : r; });
+    if (!from || !to) return Promise.reject(new Error('nolang'));
+    return fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(from + '|' + to))
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) { var t = j && j.responseData && j.responseData.translatedText; if (!t || (j.responseStatus && +j.responseStatus !== 200)) throw new Error('none'); return { tl: unent(t), machine: true }; });
+  }
+
+  /* the entry frame */
+  var dlg = document.createElement('div'); dlg.id = 'calEvDlg'; dlg.setAttribute('role', 'dialog');
+  dlg.innerHTML = '<h3></h3><label></label><input id="evSL" type="text" maxlength="100" autocomplete="off"><label></label><input id="evTL" type="text" maxlength="120" autocomplete="off"><label></label><input id="evTLR" type="text" maxlength="120" autocomplete="off"><div class="msg" id="evMsg"></div><div class="row"><button type="button" id="evTr"></button><button type="button" class="main" id="evOk"></button><button type="button" class="del" id="evDel"></button><button type="button" id="evNo"></button></div>';
+  document.body.appendChild(dlg);
+  var cur = -1, labs = dlg.getElementsByTagName('label'), msg = $('evMsg');
+  labs[0].textContent = UI.evSL; labs[1].textContent = UI.evTL; labs[2].textContent = UI.evTLR; $('evTr').textContent = UI.evTranslate; $('evDel').textContent = UI.evDelete; $('evNo').textContent = UI.evCancel;
+  if (!HASTLR) { labs[2].style.display = 'none'; $('evTLR').style.display = 'none'; }
+  function say(t, err) { msg.textContent = t || ''; msg.className = 'msg' + (err ? ' err' : ''); }
+  function closeDlg() { dlg.style.display = 'none'; cur = -1; }
+  function openDlg(i) {
+    var e = events[i], dd = DAYS[i]; cur = i;
+    dlg.querySelector('h3').textContent = (e ? UI.evEdit : UI.evTitle) + ' – ' + (dd.dateTL || '') + (dd.dateSL && dd.dateSL !== dd.dateTL ? '  ·  ' + dd.dateSL : '');
+    $('evSL').value = e ? e.sl : ''; $('evTL').value = e ? e.tl : ''; $('evTLR').value = e && e.tlr ? e.tlr : ''; say('');
+    $('evOk').textContent = e ? UI.evSave : UI.evAdd; $('evDel').style.display = e ? '' : 'none';
+    var tt = $('day-tooltip'); if (tt) tt.style.display = 'none';
+    dlg.style.display = 'block'; try { $('evSL').focus(); } catch (x) {}
+  }
+  function doTranslate() {
+    var t = $('evSL').value.trim(); if (!t) { say(UI.evNeed, true); return Promise.resolve(false); }
+    say(UI.evTyping);
+    return translate(t).then(function (r) { $('evTL').value = r.tl || ''; if (r.tlr && HASTLR) $('evTLR').value = r.tlr; say(r.machine ? UI.evMachine : ''); return true; })
+      .catch(function (x) { say(x && x.message === 'nolang' ? UI.evNoLang : UI.evFail, true); try { $('evTL').focus(); } catch (y) {} return false; });
+  }
+  function commit() {
+    var sl = $('evSL').value.trim(), tl = $('evTL').value.trim(); if (!sl) { say(UI.evNeed, true); return; }
+    if (!tl) { doTranslate().then(function (ok) { if (ok) commit(); }); return; }
+    var i = cur; events[i] = { sl: sl, tl: tl, tlr: HASTLR ? ($('evTLR').value.trim() || null) : null }; closeDlg(); drawEvent(i);
+  }
+  $('evTr').addEventListener('click', doTranslate); $('evOk').addEventListener('click', commit); $('evNo').addEventListener('click', closeDlg);
+  $('evDel').addEventListener('click', function () { var i = cur; delete events[i]; var o = $('ev' + i); if (o) o.remove(); closeDlg(); });
+  dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDlg(); else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); commit(); } });
+  ['pointerdown', 'click'].forEach(function (t) { dlg.addEventListener(t, function (e) { e.stopPropagation(); }); });
+
+  /* right-click on a date, or press-and-hold with a finger */
+  var ring = $('day-ring'), lpT = null, lpDone = false;
+  function dayOf(t) { var p = t && t.closest && t.closest('#day-ring path'); return p ? +p.getAttribute('data-day') : -1; }
+  ring.addEventListener('contextmenu', function (e) { var i = dayOf(e.target); e.preventDefault(); if (i >= 0 && dlg.style.display !== 'block') openDlg(i); });
+  ring.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return; var i = dayOf(e.target); if (i < 0) return; var x0 = e.clientX, y0 = e.clientY; lpDone = false; clearTimeout(lpT);
+    lpT = setTimeout(function () { lpDone = true; if (dlg.style.display !== 'block') openDlg(i); }, 650);
+    var stop = function (q) { if (q.type === 'pointermove' && Math.hypot(q.clientX - x0, q.clientY - y0) < 9) return; clearTimeout(lpT); document.removeEventListener('pointermove', stop); document.removeEventListener('pointerup', stop); document.removeEventListener('pointercancel', stop); };
+    document.addEventListener('pointermove', stop); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop);
+  });
+  ring.addEventListener('click', function (e) { if (lpDone) { e.stopPropagation(); e.preventDefault(); lpDone = false; } }, true);
+  document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('#day-ring, #eventLayer')) e.preventDefault(); });
+  window.__calEvents = { open: openDlg, get: function () { return events; } };
 })();
 </script>
 </body>
