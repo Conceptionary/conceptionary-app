@@ -2,7 +2,7 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
 <!-- cal-cr --><!-- cal-cr2 -->
-<!-- Last updated: 2026-12-02 @ 10:29 p.m. -->
+<!-- Last updated: 2026-12-03 @ 4:43 p.m. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -513,7 +513,8 @@ html .learned-vocab { display: none !important; }
 html #day-tooltip .tip-tlr { color: var(--mb-text) !important; }   /* LOG: the romanised date line was dark on a dark tooltip */
 /* the labels that speak: .textBox is the audio's hook, so make it behave like a plain label */
 html #season-labels text.textBox, html #today-label.textBox { pointer-events: all !important; }
-html #season-labels text.textBox { font-size: 2.8px !important; }
+html #season-labels text.textBox { font-size: 4.2px !important; }   /* +50% */
+html .a4-page svg .showall-word { font-size: 4.5px !important; }   /* +50%: the special-day words */
 /* a landscape phone: the title box and the info panel move out to the margins so they do not sit on the words round the ring */
 @media (orientation: landscape) and (max-height: 520px) {
   html .title-box[data-home] { left: 11% !important; }
@@ -533,6 +534,9 @@ html #season-labels text.textBox { font-size: 2.8px !important; }
 #calEvDlg h3 { margin: 0 0 8px; font-size: 16px; }
 #calEvDlg label { display: block; margin: 8px 0 3px; font-size: 13px; opacity: .85; }
 #calEvDlg input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 7px 9px; border-radius: 7px; border: 1px solid #888; background: #fff; color: #111; }
+#calEvDlg .irow { display: flex; gap: 6px; }
+#calEvDlg .irow input { flex: 1 1 auto; min-width: 0; }
+#calEvDlg button.spk { flex: 0 0 44px; padding: 4px; font-size: 18px; }
 #calEvDlg .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 #calEvDlg button { flex: 1 1 auto; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--mb-edge, #888); background: #f4f4f4; color: #111; cursor: pointer; }
 #calEvDlg button.main { background: #2e8b57; color: #fff; border-color: #1f6b43; }
@@ -795,6 +799,7 @@ function arcPath(i) {
 // Diacritic-insensitive fallback comparison - strips combining marks so e.g. "Müller" vs "Muller" still matches.
 function normalizeForCompare(str) {
     let t = str.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    t = t.replace(/[\s\-'’‘]/g, '');   /* cal-cr2: spaces, hyphens and apostrophes do not matter */
     (LANG.digraph_map || []).forEach(([a, b]) => { t = t.split(a).join(b); });   /* a long vowel written two ways (ou / ei) */
     return t;
 }
@@ -1515,7 +1520,7 @@ document.addEventListener('DOMContentLoaded', init);
   var svg = document.getElementById('svgCanvas'), phone = window.matchMedia('(max-width: 700px) and (orientation: portrait)'), busy = false, pend = 0;
   window.__kitCount = function () { return [SPECIAL.filter(function (x) { return learned[x.i]; }).length, SPECIAL.length]; };   /* phone kit: Learned n/total */
   function wrapWords() {   /* portrait phone: a Show All phrase of two or more words breaks onto 2 lines, so the ring can stay big (kept as ONE text string in __full; the audio looks it up by textContent) */
-    var g = { children: Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *')) }; if (!g.children.length) return;   /* cal-cr2: learned words wrap like Show All words */
+    var g = { children: Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *, #wordSpace > *')) }; if (!g.children.length) return;   /* cal-cr2: learned words wrap like Show All words */
     Array.prototype.forEach.call(g.children, function (t) {
       var plain = !t.firstChild || t.firstChild.nodeType === 3;
       if (plain) t.__full = t.textContent;
@@ -1534,8 +1539,9 @@ document.addEventListener('DOMContentLoaded', init);
     try {
       wrapWords();
       var cw = svg.clientWidth, ch = svg.clientHeight; if (!cw || !ch) return;
-      var m0 = phone.matches ? 8.5 : 0, m1 = 100 - m0, x0 = m0, x1 = m1, y0 = m0, y1 = m1, g = (function () { var c = Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *, #eventLayer > *')); return c.length ? { children: c } : null; })();   /* cal-cr2: learned words and events count; phone: the ring only; otherwise the whole 100 x 100 drawing, as before */
+      var m0 = phone.matches ? 8.5 : 0, m1 = 100 - m0, x0 = m0, x1 = m1, y0 = m0, y1 = m1, g = (function () { var c = Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *, #wordSpace > *, #eventLayer > *')); return c.length ? { children: c } : null; })();   /* cal-cr2: learned words and events count; phone: the ring only; otherwise the whole 100 x 100 drawing, as before */
       if (g) Array.prototype.forEach.call(g.children, function (t) { try { var b = t.getBBox(); x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); y0 = Math.min(y0, b.y); y1 = Math.max(y1, b.y + b.height); } catch (e) {} });
+      { var hx = Math.max(50 - x0, x1 - 50), hy = Math.max(50 - y0, y1 - 50); x0 = 50 - hx; x1 = 50 + hx; y0 = 50 - hy; y1 = 50 + hy; }   /* cal-cr2: ring stays centred */
       if (phone.matches || g) { x0 -= 1.5; x1 += 1.5; y0 -= 1.5; y1 += 1.5; }   /* the view box is centred on the ring AND its words, so a long word on one side does not shrink the ring on the other */
       var rsv = 0; if (window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches) { var sr = svg.getBoundingClientRect(), tp = 1e9; ['toggleFullscreen', 'resetBtn', 'showAllBtn', 'toolsButton'].forEach(function (id) { var b = document.getElementById(id); if (b && b.offsetParent) tp = Math.min(tp, b.getBoundingClientRect().top); }); if (tp < 1e9) rsv = Math.max(0, Math.min(ch * 0.4, sr.bottom - tp + 6)); }   /* cal-cr2 */
       var chA = ch - rsv, vw = Math.max(x1 - x0, (y1 - y0) * cw / chA), vh = vw * ch / cw, vb = ((x0 + x1) / 2 - vw / 2) + ' ' + ((y0 + y1) / 2 - (vw * chA / cw) / 2) + ' ' + vw + ' ' + vh;
@@ -1974,6 +1980,8 @@ document.addEventListener('DOMContentLoaded', init);
     return 0;
   }
   window.__gtNear = near;
+  function qnorm(t) { t = String(t == null ? '' : t).replace(/<[^>]*>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s\-'’‘.,!?;:"()]/g, ''); (LANG.digraph_map || []).forEach(function (p) { t = t.split(p[0]).join(p[1]); }); return t; }   /* cal-cr2 */
+  function qok(v, k, c) { var p = qnorm(v.slice(0, k + 1)); return !p || qnorm(c).indexOf(p) === 0; }   /* typed so far can still lead to the answer */
   var mir = null, baseCol = '';
   function paint() {
     if (!inp) return;
@@ -1988,7 +1996,7 @@ document.addEventListener('DOMContentLoaded', init);
     mir.style.padding = '0 ' + cs.paddingRight + ' 0 ' + cs.paddingLeft; mir.style.borderLeft = cs.borderLeftWidth + ' solid transparent'; mir.style.borderRight = cs.borderRightWidth + ' solid transparent';
     mir.style.justifyContent = cs.textAlign === 'center' ? 'center' : 'flex-start';
     var html = '';
-    for (var k = 0; k < v.length; k++) { var ch = v.charAt(k); html += '<span style="color:' + (k < lc.length && ch.toLowerCase() === lc.charAt(k) ? G : R) + '">' + (ch === ' ' ? '&nbsp;' : ch.replace(/&/g, '&amp;').replace(/</g, '&lt;')) + '</span>'; }
+    for (var k = 0; k < v.length; k++) { var ch = v.charAt(k); html += '<span style="color:' + (qok(v, k, c) ? G : R) + '">' + (ch === ' ' ? '&nbsp;' : ch.replace(/&/g, '&amp;').replace(/</g, '&lt;')) + '</span>'; }
     mir.innerHTML = '<div style="transform:translateX(' + (-inp.scrollLeft) + 'px);white-space:pre">' + html + '</div>';
     inp.style.caretColor = baseCol;
     inp.classList.add('qi-on');
@@ -2001,7 +2009,7 @@ document.addEventListener('DOMContentLoaded', init);
       if (fb.dataset.gt3 === '1') return;
       var typed = inp.value.trim(), c = correct();
       if (!typed || !c || typed.toLowerCase() === c.toLowerCase() || /Check letter/i.test(fb.textContent)) return;
-      var n = near(typed, c); if (!n) return;
+      var n = near(qnorm(typed), qnorm(c)); if (!n) return;
       fb.dataset.gt3 = '1'; fb.textContent = fb.textContent.replace(/\s*[—-]\s*.*$/, '') + ' — ' + LB.quizClose + ' ' + n; setTimeout(function () { fb.dataset.gt3 = ''; }, 50);
     }).observe(fb, { childList: true, characterData: true, subtree: true });
   }
@@ -2373,6 +2381,11 @@ document.addEventListener('DOMContentLoaded', init);
   window.addToVocabularyArray = addToVocabularyArray = function (i) { addLearned(i); };
   var rb = $('resetBtn'); if (rb) rb.addEventListener('click', function () { var g = $('learnedLayer'); if (g) g.remove(); clearEvents(); });
   Object.keys(learned).forEach(function (k) { if (learned[k]) addLearned(+k); });
+  /* hidden placeholders: every special word in every language layer, so the view box is sized for them from the start and never jumps */
+  (function () {
+    var g = layer('wordSpace'); g.setAttribute('visibility', 'hidden'); g.setAttribute('pointer-events', 'none');
+    SPECIAL.forEach(function (sp) { layersOf(sp).forEach(function (t) { var el = document.createElementNS(NS, 'text'), pos = wordPos(sp.i, 42.5); Object.keys(pos).forEach(function (k) { el.setAttribute(k, pos[k]); }); el.setAttribute('class', 'showall-word'); el.textContent = t; g.appendChild(el); }); });
+  })();
 
   /* ===== 4. season labels speak ===== */
   function seasonInfo(el) {
@@ -2452,7 +2465,7 @@ document.addEventListener('DOMContentLoaded', init);
 
   /* the entry frame */
   var dlg = document.createElement('div'); dlg.id = 'calEvDlg'; dlg.setAttribute('role', 'dialog');
-  dlg.innerHTML = '<h3></h3><label></label><input id="evSL" type="text" maxlength="100" autocomplete="off"><label></label><input id="evTL" type="text" maxlength="120" autocomplete="off"><label></label><input id="evTLR" type="text" maxlength="120" autocomplete="off"><div class="msg" id="evMsg"></div><div class="row"><button type="button" id="evTr"></button><button type="button" class="main" id="evOk"></button><button type="button" class="del" id="evDel"></button><button type="button" id="evNo"></button></div>';
+  dlg.innerHTML = '<h3></h3><label></label><div class="irow"><input id="evSL" type="text" maxlength="100" autocomplete="off"><button type="button" class="spk" id="evSpkSL" title="Hear it" aria-label="Hear it">\uD83D\uDD0A</button></div><label></label><div class="irow"><input id="evTL" type="text" maxlength="120" autocomplete="off"><button type="button" class="spk" id="evSpkTL" title="Hear it" aria-label="Hear it">\uD83D\uDD0A</button></div><label></label><input id="evTLR" type="text" maxlength="120" autocomplete="off"><div class="msg" id="evMsg"></div><div class="row"><button type="button" id="evTr"></button><button type="button" class="main" id="evOk"></button><button type="button" class="del" id="evDel"></button><button type="button" id="evNo"></button></div>';
   document.body.appendChild(dlg);
   var cur = -1, labs = dlg.getElementsByTagName('label'), msg = $('evMsg');
   labs[0].textContent = UI.evSL; labs[1].textContent = UI.evTL; labs[2].textContent = UI.evTLR; $('evTr').textContent = UI.evTranslate; $('evDel').textContent = UI.evDelete; $('evNo').textContent = UI.evCancel;
@@ -2478,6 +2491,17 @@ document.addEventListener('DOMContentLoaded', init);
     if (!tl) { doTranslate().then(function (ok) { if (ok) commit(); }); return; }
     var i = cur; events[i] = { sl: sl, tl: tl, tlr: HASTLR ? ($('evTLR').value.trim() || null) : null }; closeDlg(); drawEvent(i);
   }
+  /* audio for what the learner types: the recorded word if there is one, otherwise the device voice for that language */
+  function speakText(text, lang) {
+    text = (text || '').trim(); if (!text) return;
+    try { var F = window.CONCEPTIONARY_AUDIO_FILES, u = F && F[text]; if (u) { var a = new Audio(u); a.play().catch(function () {}); return; } } catch (e) {}
+    if (!window.speechSynthesis) return;
+    var ut = new SpeechSynthesisUtterance(text), pre = String(lang || '').replace('_', '-').toLowerCase();
+    if (lang) { ut.lang = lang; var vs = speechSynthesis.getVoices(), b = pre.split('-')[0], v = vs.filter(function (x) { return x.lang.replace('_', '-').toLowerCase() === pre; })[0] || vs.filter(function (x) { return x.lang.replace('_', '-').toLowerCase().indexOf(b) === 0; })[0]; if (v) ut.voice = v; }
+    try { speechSynthesis.cancel(); } catch (e) {} speechSynthesis.speak(ut);
+  }
+  $('evSpkSL').addEventListener('click', function () { speakText($('evSL').value, window.CONCEPTIONARY_AUDIO_SL_LANG); });
+  $('evSpkTL').addEventListener('click', function () { speakText($('evTL').value, window.CONCEPTIONARY_AUDIO_LANG); });
   $('evTr').addEventListener('click', doTranslate); $('evOk').addEventListener('click', commit); $('evNo').addEventListener('click', closeDlg);
   $('evDel').addEventListener('click', function () { var i = cur; delete events[i]; var o = $('ev' + i); if (o) o.remove(); closeDlg(); });
   dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDlg(); else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); commit(); } });
