@@ -2,7 +2,7 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
 <!-- cal-cr --><!-- cal-cr2 -->
-<!-- Last updated: 2026-12-03 @ 6:02 p.m. (Claude-written Japanese vocabulary: awaiting review) -->
+<!-- Last updated: 2026-12-08 @ 10:24 a.m. (Claude-written Japanese vocabulary: awaiting review) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2638,6 +2638,24 @@ document.addEventListener('DOMContentLoaded', init);
       if (tap && tap.i === i && now - tap.t < 420 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) { tap = null; if (now - openedAt > 400) open(i, e.clientX, e.clientY); } else tap = { i: i, t: now, x: e.clientX, y: e.clientY };
     });
     window.__calDateBox = { open: open, close: close };
+  })();
+
+  /* ===== 8. LOG: the four inner-disc season names are as large as fits, up to 100% larger than the 4.2 px base (Alan, 2026-12-08); never wider than their own quadrant ===== */
+  (function () {
+    if (!HASTLR) return; var g = $('season-labels'); if (!g) return; var busy = false, BASE = 4.2, MAXF = 8.4;
+    function fit() {
+      if (busy) return; busy = true;
+      try {
+        g.querySelectorAll('text[data-season]').forEach(function (t) {
+          t.style.setProperty('font-size', BASE + 'px', 'important');
+          var b; try { b = t.getBBox(); } catch (e) { return; } if (!b.width) return;
+          var cap = 2 * (Math.abs(b.x + b.width / 2 - 50) - 2), f = Math.max(BASE, Math.min(MAXF, BASE * cap / b.width));
+          t.style.setProperty('font-size', f.toFixed(2) + 'px', 'important');
+        });
+      } finally { busy = false; }
+    }
+    new MutationObserver(function () { if (!busy) requestAnimationFrame(fit); }).observe(g, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('load', fit); setTimeout(fit, 300); fit();
   })();
   window.__calEvents = { open: openDlg, get: function () { return events; } };
 })();
