@@ -6,7 +6,7 @@
    A link whose file does not exist in the repo is hidden automatically on the live site.
    (c) 2026 Alan William Preston */
 /* Shown after an Update so you can see the phone has the latest list. Change it whenever this list changes. */
-window.CONCEPTIONARY_LIST_DATE = '2026-11-26';
+window.CONCEPTIONARY_LIST_DATE = '2026-12-09';
 window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
   { name: 'Single Line', items: [
     { id: 'VL',      label: 'Vertical Line (VL)',         rom: 'ROM-VL-Generic',      log: 'LOG-VL-Generic' },
@@ -81,7 +81,10 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
     { id: 'EX-ID-CMP', label: 'Navigational Compass (CR-CMP)', rom: 'ROM-CR-CMP-ID-EN', log: null },
     { id: 'EX-ID-DAY', label: 'Parts of the Day (CR-DAY)', rom: 'ROM-CR-DAY-ID-EN', log: null },
     { id: 'EX-ID-CLK', label: 'The Clock (CR-CLK)', rom: 'ROM-CR-CLK-ID-EN', log: null },
-    { id: 'EX-ID-H2O', label: 'States and Transitions of H2O (GTCV)', rom: 'ROM-GTCV-H2O-ID-EN', log: null }
+    { id: 'EX-ID-H2O', label: 'States and Transitions of H2O (GTCV)', rom: 'ROM-GTCV-H2O-ID-EN', log: null },
+	{ id: 'EX-ID-CAL-N', label: 'Calendar, Northern Indonesia (CR-CAL-N)', rom: 'ROM-CR-CAL-N-ID-EN', log: null },
+    { id: 'EX-ID-CAL-S', label: 'Calendar, Southern Indonesia (CR-CAL-S)', rom: 'ROM-CR-CAL-S-ID-EN', log: null }
+	
   ]},
   { name: 'Japanese for English speakers', items: [
     { id: 'EX-JA-TDL', label: 'Daily Tidal Cycle (CR-TDL)',  rom: null, log: 'LOG-CR-TDL-JA-EN' },
