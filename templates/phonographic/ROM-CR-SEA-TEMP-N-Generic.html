@@ -361,9 +361,22 @@ html:not(.kit-phone) .quiz-container:not(.kit-moved) { top: 50%; left: 75%; tran
 #cmpCtl #reset-btn.kit-icon svg { width: 20px; height: 20px; fill: currentColor; pointer-events: none; }
 html .quiz-container #quizFeedback:empty { display: none; }
 html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus { outline: 2px solid #8fb4ff; outline-offset: -2px; }
+
+/* sea-cr2 */
+.template-id-badge { position: fixed; top: 0; left: 0; right: 0; height: 12px; line-height: 12px; text-align: center; font-family: monospace; font-size: 10px; letter-spacing: .04em; color: #999; user-select: none; -webkit-user-select: none; pointer-events: none; z-index: 60; }
+@media print { .template-id-badge { display: none !important; } }
+/* a landscape phone: the buttons stand in a column at the left and the Tools menu ran off the bottom; it now opens to the right of its button and scrolls */
+@media (orientation: landscape) and (max-height: 520px) {
+  html .tools-dd { top: 0 !important; left: 100% !important; margin: 0 0 0 4px !important; max-height: calc(100vh - 110px); overflow-y: auto; }
+}
+#label-dry, #label-wet, #seaToday text { pointer-events: all; cursor: pointer; user-select: none; -webkit-user-select: none; }
+#seaToday text { font-family: var(--cx-font); font-size: 2.6px; font-weight: bold; fill: var(--cx-ink); text-anchor: middle; dominant-baseline: central; }
+#seaToday .tpt { fill: #FFD700; stroke: #7a5c00; stroke-width: .25; }
+#seaToday .tln { stroke: #FFD700; stroke-width: .5; stroke-linecap: round; }
 </style>
 </head>
 <body>
+<div class="template-id-badge">ROM-CR-SEA-TEMP-N</div>
     <div class="a4-page">
         <div id="cmpInfo">
             <div id="title-box" class="title-box">TITLE_PLACEHOLDER</div>
@@ -481,6 +494,10 @@ html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus
         filter_seasons_label:     "FILTER_SEASONS_LABEL",      // e.g. "4 Seasons"
         filter_significant_label: "FILTER_SIGNIFICANT_LABEL",  // e.g. "Significant Times"
 
+        // --- Today marker on the dial (click it: TL <-> SL, with audio) ---
+        today_tl: "TL-TODAY",   // e.g. "Hari ini"
+        today_sl: "SL-TODAY",   // e.g. "Today"
+
         // --- Side panel section titles ------------------------------------
         seasons_section_title:     "SEASONS_SECTION_TITLE",      // e.g. "Ngā Raumati (Seasons)"
         significant_section_title: "SIGNIFICANT_SECTION_TITLE",  // e.g. "Ngā Wā Nui (Significant Times)"
@@ -518,6 +535,7 @@ html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus
         ]
     };
     // =====================================================================
+    window.LANG = LANG;   // sea-cr2: the kit code reads window.LANG
     // END OF LANGUAGE CONFIGURATION BLOCK
     // No language-specific content appears below this line.
     // =====================================================================
@@ -568,7 +586,7 @@ var textBoxElements = [];
             (LANG.diacritic_map || []).forEach(function (p) { t = t.split(p[0]).join(p[1]); });
             (LANG.digraph_map || []).forEach(function (p) { t = t.split(p[0]).join(p[1]); });
             if (LANG.collapse_double_vowels) t = t.replace(/aa/g, 'a').replace(/ee/g, 'e').replace(/ii/g, 'i').replace(/oo/g, 'o').replace(/uu/g, 'u');
-            return t.replace(/[\s\-!?.,]/g, '').trim();
+            return t.replace(/[\s\-!?.,'’‘`´]/g, '').trim();
         },
         checkAnswer: function (input, correct) { return this.normalize(input) === this.normalize(correct); }
     };
@@ -1044,7 +1062,7 @@ var textBoxElements = [];
             var c = code.toLowerCase(), base = c.split('-')[0], best = null, bs = -1;
             vs.forEach(function (v) {
                 var l = (v.lang || '').toLowerCase().replace('_', '-');
-                if (l !== c && l.split('-')[0] !== base) return;
+                if (l !== c && ({ 'in': 'id', 'iw': 'he', 'ji': 'yi' }[l.split('-')[0]] || l.split('-')[0]) !== base) return;   /* Android's old language codes */
                 var s = (l === c ? 4 : 0) + (/natural|neural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
                 if (s > bs) { best = v; bs = s; }
             });
@@ -1093,6 +1111,7 @@ var textBoxElements = [];
             (function next() { if (my !== st.seq || i >= items.length) return; var it = items[i++]; if (!it[0]) { next(); return; } speak1(it[0], it[1], function () { setTimeout(next, 150); }); })();
         }
         window.__cmpSpeak = function (i, force) { var d = LANG.seasonsData[i]; if (!d) return; if (force) st.last = ''; speakItem({ id: i, tl: String(d[1]).replace(/<rt>[^<]*<\/rt>/g, '').replace(/<[^>]*>/g, ''), sl: d[0] }); };   // the TLR (romanised) line is never spoken
+        window.__cmpSpeakText = function (tl, sl, id) { if (!tl) return; speakItem({ id: id || ('t:' + tl), tl: String(tl), sl: sl || '' }); };   // sea-cr2
 
         cyc.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -1373,6 +1392,39 @@ var textBoxElements = [];
     add('manualBtn', lab('manual_label', 'User Manual'), lab('manual_title', 'How to use these templates (opens the Conceptionary website)'), USER_MANUAL_URL);
     add('exercisesBtn', lab('exercises_label', 'Exercises & Tests'), lab('exercises_title', 'Practise this vocabulary (opens the Index of Exercises)'), EXERCISES_URL);
   })();
+})();
+</script>
+<!-- sea-cr2 -->
+<script>
+/* sea-cr2: TODAY on the dial. Dec 1 = 330 deg, 365 days round (29 Feb is not counted). LANG.today_tl / today_sl; click: TL <-> SL, with audio. */
+(function () {
+  var svg = document.getElementById('svgCanvas'), frame = document.getElementById('draggableFrame'); if (!svg || !frame) return;
+  function real(v) { return v && !/^[A-Z_]+$/.test(v); }
+  function todayAngle(now) {
+    var y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), sy = m === 11 ? y : y - 1;
+    var diff = Math.round((new Date(y, m, d) - new Date(sy, 11, 1)) / 864e5);
+    var fy = sy + 1, leap = (fy % 4 === 0 && fy % 100 !== 0) || fy % 400 === 0;
+    if (leap && ((m >= 2 && m <= 10) || (m === 1 && d === 29))) diff -= 1;
+    return (330 + diff * 360 / 365) % 360;
+  }
+  window.__seaTodayAngle = todayAngle;
+  var NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'g'); g.id = 'seaToday';
+  var a = todayAngle(new Date()), r = (a - 90) * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
+  function pt(rr) { return (50 + rr * ux).toFixed(3) + ' ' + (50 + rr * uy).toFixed(3); }
+  var ln = document.createElementNS(NS, 'line'); ln.setAttribute('class', 'tln');
+  ln.setAttribute('x1', 50 + 24 * ux); ln.setAttribute('y1', 50 + 24 * uy); ln.setAttribute('x2', 50 + 28.6 * ux); ln.setAttribute('y2', 50 + 28.6 * uy);
+  var tri = document.createElementNS(NS, 'path'); tri.setAttribute('class', 'tpt');
+  var px = -uy, py = ux;   // perpendicular
+  tri.setAttribute('d', 'M ' + pt(30.2) + ' L ' + (50 + 26.6 * ux + 1.6 * px).toFixed(3) + ' ' + (50 + 26.6 * uy + 1.6 * py).toFixed(3) + ' L ' + (50 + 26.6 * ux - 1.6 * px).toFixed(3) + ' ' + (50 + 26.6 * uy - 1.6 * py).toFixed(3) + ' Z');
+  var tl = LANG.today_tl, sl = LANG.today_sl, showSl = false, last = 0;
+  var tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', 50 + 19.5 * ux); tx.setAttribute('y', 50 + 19.5 * uy);
+  tx.textContent = real(tl) ? tl : (tl || 'TODAY');
+  function say() { if (window.__cmpSpeakText && real(tl)) window.__cmpSpeakText(tl, real(sl) ? sl : '', 'today'); }
+  ['mousedown', 'touchstart'].forEach(function (t) { tx.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+  tx.addEventListener('mouseenter', function () { if (Date.now() - last > 600) say(); });
+  tx.addEventListener('click', function (e) { e.stopPropagation(); last = Date.now(); if (sl) { showSl = !showSl; tx.textContent = showSl ? sl : tl; } say(); });
+  g.appendChild(ln); g.appendChild(tri); g.appendChild(tx);
+  svg.insertBefore(g, document.getElementById('seasonal-decorations') ? document.getElementById('seasonal-decorations').nextSibling : frame);
 })();
 </script>
 </body>

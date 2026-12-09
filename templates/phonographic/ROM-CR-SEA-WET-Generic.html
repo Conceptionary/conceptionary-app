@@ -361,9 +361,22 @@ html:not(.kit-phone) .quiz-container:not(.kit-moved) { top: 50%; left: 75%; tran
 #cmpCtl #reset-btn.kit-icon svg { width: 20px; height: 20px; fill: currentColor; pointer-events: none; }
 html .quiz-container #quizFeedback:empty { display: none; }
 html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus { outline: 2px solid #8fb4ff; outline-offset: -2px; }
+
+/* sea-cr2 */
+.template-id-badge { position: fixed; top: 0; left: 0; right: 0; height: 12px; line-height: 12px; text-align: center; font-family: monospace; font-size: 10px; letter-spacing: .04em; color: #999; user-select: none; -webkit-user-select: none; pointer-events: none; z-index: 60; }
+@media print { .template-id-badge { display: none !important; } }
+/* a landscape phone: the buttons stand in a column at the left and the Tools menu ran off the bottom; it now opens to the right of its button and scrolls */
+@media (orientation: landscape) and (max-height: 520px) {
+  html .tools-dd { top: 0 !important; left: 100% !important; margin: 0 0 0 4px !important; max-height: calc(100vh - 110px); overflow-y: auto; }
+}
+#label-dry, #label-wet, #seaToday text { pointer-events: all; cursor: pointer; user-select: none; -webkit-user-select: none; }
+#seaToday text { font-family: var(--cx-font); font-size: 2.6px; font-weight: bold; fill: var(--cx-ink); text-anchor: middle; dominant-baseline: central; }
+#seaToday .tpt { fill: #FFD700; stroke: #7a5c00; stroke-width: .25; }
+#seaToday .tln { stroke: #FFD700; stroke-width: .5; stroke-linecap: round; }
 </style>
 </head>
 <body>
+<div class="template-id-badge">ROM-CR-SEA-WET</div>
     <div class="a4-page">
         <div id="cmpInfo">
             <div id="title-box" class="title-box">TITLE_PLACEHOLDER</div>
@@ -469,6 +482,8 @@ html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus
         // --- Segment labels (Season A = right half 0-180, Season B = left half 180-360) ---
         label_season_a: "SEASON_A_LABEL",  // e.g. "DRY SEASON"
         label_season_b: "SEASON_B_LABEL",  // e.g. "WET SEASON"
+        label_season_a_sl: "SEASON_A_LABEL_SL",  // optional: the source-language label (click the label to switch TL <-> SL)
+        label_season_b_sl: "SEASON_B_LABEL_SL",
 
         // --- Seasonal decoration (sun and rays for Season A, raindrops for Season B) ---
         // Set decorations_enabled to false if your TL culture's seasons do not map to sun / rain imagery.
@@ -500,6 +515,7 @@ html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus
         ]
     };
     // =====================================================================
+    window.LANG = LANG;   // sea-cr2: the kit code reads window.LANG
     // END OF LANGUAGE CONFIGURATION BLOCK
     // No language-specific content appears below this line.
     // =====================================================================
@@ -550,7 +566,7 @@ var textBoxElements = [];
             (LANG.diacritic_map || []).forEach(function (p) { t = t.split(p[0]).join(p[1]); });
             (LANG.digraph_map || []).forEach(function (p) { t = t.split(p[0]).join(p[1]); });
             if (LANG.collapse_double_vowels) t = t.replace(/aa/g, 'a').replace(/ee/g, 'e').replace(/ii/g, 'i').replace(/oo/g, 'o').replace(/uu/g, 'u');
-            return t.replace(/[\s\-!?.,]/g, '').trim();
+            return t.replace(/[\s\-!?.,'’‘`´]/g, '').trim();
         },
         checkAnswer: function (input, correct) { return this.normalize(input) === this.normalize(correct); }
     };
@@ -1017,7 +1033,7 @@ var textBoxElements = [];
             var c = code.toLowerCase(), base = c.split('-')[0], best = null, bs = -1;
             vs.forEach(function (v) {
                 var l = (v.lang || '').toLowerCase().replace('_', '-');
-                if (l !== c && l.split('-')[0] !== base) return;
+                if (l !== c && ({ 'in': 'id', 'iw': 'he', 'ji': 'yi' }[l.split('-')[0]] || l.split('-')[0]) !== base) return;   /* Android's old language codes */
                 var s = (l === c ? 4 : 0) + (/natural|neural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
                 if (s > bs) { best = v; bs = s; }
             });
@@ -1066,6 +1082,7 @@ var textBoxElements = [];
             (function next() { if (my !== st.seq || i >= items.length) return; var it = items[i++]; if (!it[0]) { next(); return; } speak1(it[0], it[1], function () { setTimeout(next, 150); }); })();
         }
         window.__cmpSpeak = function (i, force) { var d = LANG.seasonsData[i]; if (!d) return; if (force) st.last = ''; speakItem({ id: i, tl: String(d[1]).replace(/<rt>[^<]*<\/rt>/g, '').replace(/<[^>]*>/g, ''), sl: d[0] }); };   // the TLR (romanised) line is never spoken
+        window.__cmpSpeakText = function (tl, sl, id) { if (!tl) return; speakItem({ id: id || ('t:' + tl), tl: String(tl), sl: sl || '' }); };   // sea-cr2
 
         cyc.addEventListener('click', function (e) {
             e.stopPropagation();
@@ -1346,6 +1363,25 @@ var textBoxElements = [];
     add('manualBtn', lab('manual_label', 'User Manual'), lab('manual_title', 'How to use these templates (opens the Conceptionary website)'), USER_MANUAL_URL);
     add('exercisesBtn', lab('exercises_label', 'Exercises & Tests'), lab('exercises_title', 'Practise this vocabulary (opens the Index of Exercises)'), EXERCISES_URL);
   })();
+})();
+</script>
+<!-- sea-cr2 -->
+<script>
+/* sea-cr2: the two season labels speak (mouse-over / touch) and click-cycle TL <-> SL (LANG.label_season_a_sl / _b_sl) */
+(function () {
+  function real(v) { return v && !/^[A-Z_]+$/.test(v); }
+  [['label-dry', 'label_season_a'], ['label-wet', 'label_season_b']].forEach(function (p) {
+    var el = document.getElementById(p[0]); if (!el) return;
+    var tl = LANG[p[1]], sl = LANG[p[1] + '_sl'], showSl = false, last = 0;
+    function say() { if (window.__cmpSpeakText && real(tl)) window.__cmpSpeakText(tl, real(sl) ? sl : '', p[0]); }
+    ['mousedown', 'touchstart'].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+    el.addEventListener('mouseenter', function () { if (Date.now() - last > 600) say(); });
+    el.addEventListener('click', function (e) {
+      e.stopPropagation(); last = Date.now();
+      if (sl) { showSl = !showSl; el.textContent = showSl ? sl : tl; }
+      say();
+    });
+  });
 })();
 </script>
 </body>
