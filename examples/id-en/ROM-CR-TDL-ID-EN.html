@@ -1476,7 +1476,7 @@ html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus
             var c = code.toLowerCase(), base = c.split('-')[0], best = null, bs = -1;
             vs.forEach(function (v) {
                 var l = (v.lang || '').toLowerCase().replace('_', '-');
-                if (l !== c && l.split('-')[0] !== base) return;
+                if (l !== c && ({ 'in': 'id', 'iw': 'he', 'ji': 'yi' }[l.split('-')[0]] || l.split('-')[0]) !== base) return;   /* Android's old language codes */
                 var s = (l === c ? 4 : 0) + (/natural|neural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
                 if (s > bs) { best = v; bs = s; }
             });
@@ -1936,6 +1936,20 @@ html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus
     add('manualBtn', lab('manual_label', 'User Manual'), lab('manual_title', 'How to use these templates (opens the Conceptionary website)'), USER_MANUAL_URL);
     add('exercisesBtn', lab('exercises_label', 'Exercises & Tests'), lab('exercises_title', 'Practise this vocabulary (opens the Index of Exercises)'), EXERCISES_URL);
   })();
+})();
+</script>
+<script>
+/* voice_sys */
+(function () {
+  var F = window.CONCEPTIONARY_AUDIO_FILES; if (!F || window.__voiceSys) return; window.__voiceSys = 1;
+  var A = { 'in': 'id', 'iw': 'he', 'ji': 'yi' };
+  function base(c) { var b = String(c || '').toLowerCase().replace('_', '-').split('-')[0]; return A[b] || b; }
+  function have() { try { var L = base(window.CONCEPTIONARY_AUDIO_LANG); return !!L && speechSynthesis.getVoices().some(function (v) { return base(v.lang) === L; }); } catch (e) { return false; } }
+  try { speechSynthesis.getVoices(); } catch (e) {}
+  window.CONCEPTIONARY_AUDIO_FILES = new Proxy(F, { get: function (t, k) {
+    if (typeof k === 'string' && window.CONCEPTIONARY_VOICE !== 'recorded' && have()) return undefined;   /* a system voice is there: it speaks; otherwise the recordings */
+    return t[k];
+  } });
 })();
 </script>
 </body>

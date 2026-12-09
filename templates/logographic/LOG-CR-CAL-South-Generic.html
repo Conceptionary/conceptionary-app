@@ -2,7 +2,7 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
 <!-- cal-cr --><!-- cal-cr2 -->
-<!-- Last updated: 2026-12-08 @ 10:24 a.m. -->
+<!-- Last updated: 2026-12-09 @ 12:37 p.m. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -536,6 +536,10 @@ html #info-panel .textBox:not([style*="display: none"]) { display: block; }
 @media (orientation: landscape) and (max-height: 520px) {
   html .title-box[data-home] { left: 11% !important; }
   html #info-panel[data-home] { left: 88% !important; }
+}
+/* a landscape phone: the Tools menu opened to the right of its button, off the screen; it now opens upward and stays in view, so Translations ON/OFF, Quiz ON/OFF and the rest can be used (2026-12-09) */
+@media (orientation: landscape) and (max-height: 520px) {
+  html .tools-dropdown { left: auto !important; right: 0 !important; bottom: 100% !important; margin: 0 0 4px 0 !important; max-height: calc(100vh - 70px); overflow-y: auto; }
 }
 .show-all-on #today-label, .show-all-on #season-labels text { display: inline !important; }
 /* build/test identification badge: generic templates only (the App strips .template-id-badge from working models) */
@@ -1438,7 +1442,7 @@ document.addEventListener('DOMContentLoaded', init);
         const c = code.toLowerCase(), base = c.split('-')[0]; let best = null, bs = -1;
         vs.forEach(function (v) {
             const l = (v.lang || '').toLowerCase().replace('_', '-');
-            if (l !== c && l.split('-')[0] !== base) return;
+            if (l !== c && ({ 'in': 'id', 'iw': 'he', 'ji': 'yi' }[l.split('-')[0]] || l.split('-')[0]) !== base) return;   /* Android's old language codes */
             const s = (l === c ? 4 : 0) + (/natural|neural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
             if (s > bs) { best = v; bs = s; }
         });
@@ -1571,9 +1575,10 @@ document.addEventListener('DOMContentLoaded', init);
     if (busy || !svg) return; busy = true;
     try {
       wrapWords();
+      if (window.__calDeclutter) window.__calDeclutter();   /* cal-cr2: crowded words are nudged apart */
       var cw = svg.clientWidth, ch = svg.clientHeight; if (!cw || !ch) return;
       var m0 = phone.matches ? 8.5 : 0, m1 = 100 - m0, x0 = m0, x1 = m1, y0 = m0, y1 = m1, g = (function () { var c = Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *, #wordSpace > *, #eventLayer > *')); return c.length ? { children: c } : null; })();   /* cal-cr2: learned words and events count; phone: the ring only; otherwise the whole 100 x 100 drawing, as before */
-      if (g) Array.prototype.forEach.call(g.children, function (t) { try { var b = t.getBBox(); x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); y0 = Math.min(y0, b.y); y1 = Math.max(y1, b.y + b.height); } catch (e) {} });
+      if (g) Array.prototype.forEach.call(g.children, function (t) { try { var b = t.getBBox(), ox = t.__dx || 0, oy = t.__dy || 0; x0 = Math.min(x0, b.x + ox); x1 = Math.max(x1, b.x + b.width + ox); y0 = Math.min(y0, b.y + oy); y1 = Math.max(y1, b.y + b.height + oy); } catch (e) {} });
       { var hx = Math.max(50 - x0, x1 - 50), hy = Math.max(50 - y0, y1 - 50); x0 = 50 - hx; x1 = 50 + hx; y0 = 50 - hy; y1 = 50 + hy; }   /* cal-cr2: ring stays centred */
       if (phone.matches || g) { x0 -= 1.5; x1 += 1.5; y0 -= 1.5; y1 += 1.5; }   /* the view box is centred on the ring AND its words, so a long word on one side does not shrink the ring on the other */
       var rsv = 0; if (window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches) { var sr = svg.getBoundingClientRect(), tp = 1e9; ['toggleFullscreen', 'resetBtn', 'showAllBtn', 'toolsButton'].forEach(function (id) { var b = document.getElementById(id); if (b && b.offsetParent) tp = Math.min(tp, b.getBoundingClientRect().top); }); if (tp < 1e9) rsv = Math.max(0, Math.min(ch * 0.4, sr.bottom - tp + 6)); }   /* cal-cr2 */
@@ -2624,20 +2629,67 @@ document.addEventListener('DOMContentLoaded', init);
 
   /* ===== 8. LOG: the four inner-disc season names are as large as fits, up to 100% larger than the 4.2 px base (Alan, 2026-12-08); never wider than their own quadrant ===== */
   (function () {
-    if (!HASTLR) return; var g = $('season-labels'); if (!g) return; var busy = false, BASE = 4.2, MAXF = 8.4;
+    if (!HASTLR && !window.CONCEPTIONARY_SEASON_FIT) return; var g = $('season-labels'); if (!g) return; var busy = false, BASE = 4.2, MAXF = 8.4;   /* ROM only when a model asks for it (window.CONCEPTIONARY_SEASON_FIT, optional CONCEPTIONARY_SEASON_CAP = widest label in view-box units) */
     function fit() {
       if (busy) return; busy = true;
       try {
         g.querySelectorAll('text[data-season]').forEach(function (t) {
+          if (String(t.getAttribute('data-season')).indexOf('trans') === 0) { t.style.setProperty('font-size', (window.CONCEPTIONARY_TRANS_FS || 3) + 'px', 'important'); return; }   /* narrow radial transition wedges: fixed small size */
           t.style.setProperty('font-size', BASE + 'px', 'important');
           var b; try { b = t.getBBox(); } catch (e) { return; } if (!b.width) return;
-          var cap = 2 * (Math.abs(b.x + b.width / 2 - 50) - 2), f = Math.max(BASE, Math.min(MAXF, BASE * cap / b.width));
+          var MIN = window.CONCEPTIONARY_SEASON_MIN || BASE;
+          var cap = (window.CONCEPTIONARY_SEASON_CAPS || {})[t.getAttribute('data-season')] || window.CONCEPTIONARY_SEASON_CAP || 2 * (Math.abs(b.x + b.width / 2 - 50) - 2), f = Math.max(MIN, Math.min(MAXF, BASE * cap / b.width));
           t.style.setProperty('font-size', f.toFixed(2) + 'px', 'important');
         });
       } finally { busy = false; }
     }
     new MutationObserver(function () { if (!busy) requestAnimationFrame(fit); }).observe(g, { childList: true, subtree: true, characterData: true });
     window.addEventListener('load', fit); setTimeout(fit, 300); fit();
+  })();
+
+  /* ===== 9. crowded words are nudged apart (only when a model sets window.CONCEPTIONARY_DECLUTTER, e.g. 17 marked days) ===== */
+  (function () {
+    var busy = false;
+    window.__calDeclutter = function () {
+      if (!window.CONCEPTIONARY_DECLUTTER || busy) return; busy = true;
+      try {
+        var m = svg.getScreenCTM(); if (!m) return; var inv = m.inverse();
+        function rectOf(el) { var r = el.getBoundingClientRect(); if (!r.width || !r.height) return null; var a = new DOMPoint(r.left, r.top).matrixTransform(inv), b = new DOMPoint(r.right, r.bottom).matrixTransform(inv); return { l: Math.min(a.x, b.x), t: Math.min(a.y, b.y), r: Math.max(a.x, b.x), b: Math.max(a.y, b.y) }; }
+        var els = Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *')), items = [];
+        els.forEach(function (el) { var r = rectOf(el); if (!r) return; var dx = el.__dx || 0, dy = el.__dy || 0; items.push({ el: el, l: r.l - dx, t: r.t - dy, r: r.r - dx, b: r.b - dy, dx: 0, dy: 0 }); });
+        var fixed = []; ['today-label'].forEach(function (id) { var e = $(id), r = e && e.getBoundingClientRect().width ? rectOf(e) : null; if (r) fixed.push(r); });
+        var G = 0.6, RR = 40 + 1.4;
+        for (var pass = 0; pass < 120; pass++) {
+          var moved = false;
+          for (var i = 0; i < items.length; i++) {
+            var A = items[i], ar = { l: A.l + A.dx, t: A.t + A.dy, r: A.r + A.dx, b: A.b + A.dy };
+            for (var j = i + 1; j < items.length; j++) {
+              var B = items[j], br = { l: B.l + B.dx, t: B.t + B.dy, r: B.r + B.dx, b: B.b + B.dy };
+              var ox = Math.min(ar.r, br.r) - Math.max(ar.l, br.l) + G, oy = Math.min(ar.b, br.b) - Math.max(ar.t, br.t) + G;
+              if (ox > 0 && oy > 0) {
+                moved = true;
+                if (oy <= ox * 1.6) { var s1 = (ar.t + ar.b) <= (br.t + br.b) ? -1 : 1; A.dy += s1 * oy / 2; B.dy -= s1 * oy / 2; }
+                else { var s2 = (ar.l + ar.r) <= (br.l + br.r) ? -1 : 1; A.dx += s2 * ox / 2; B.dx -= s2 * ox / 2; }
+                ar = { l: A.l + A.dx, t: A.t + A.dy, r: A.r + A.dx, b: A.b + A.dy };
+              }
+            }
+            fixed.forEach(function (F) {
+              var ox2 = Math.min(ar.r, F.r) - Math.max(ar.l, F.l) + G, oy2 = Math.min(ar.b, F.b) - Math.max(ar.t, F.t) + G;
+              if (ox2 > 0 && oy2 > 0) { moved = true; if ((ar.t + ar.b) < (F.t + F.b)) A.dy -= oy2; else A.dy += oy2; ar = { l: A.l + A.dx, t: A.t + A.dy, r: A.r + A.dx, b: A.b + A.dy }; }
+            });
+            /* keep clear of the ring */
+            var nx = Math.max(ar.l, Math.min(50, ar.r)), ny = Math.max(ar.t, Math.min(50, ar.b)), d = Math.hypot(nx - 50, ny - 50);
+            if (d < RR) { moved = true; var cx = (ar.l + ar.r) / 2 - 50, cy = (ar.t + ar.b) / 2 - 50, cl = Math.hypot(cx, cy) || 1, push = RR - d; A.dx += cx / cl * push; A.dy += cy / cl * push; }
+          }
+          if (!moved) break;
+        }
+        items.forEach(function (it) {
+          var dx = Math.round(it.dx * 20) / 20, dy = Math.round(it.dy * 20) / 20, tr = (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) ? null : 'translate(' + dx + ' ' + dy + ')';
+          if ((it.el.__dx || 0) === dx && (it.el.__dy || 0) === dy) return;
+          it.el.__dx = dx; it.el.__dy = dy; if (tr) it.el.setAttribute('transform', tr); else it.el.removeAttribute('transform');
+        });
+      } finally { busy = false; }
+    };
   })();
   window.__calEvents = { open: openDlg, get: function () { return events; } };
 })();
