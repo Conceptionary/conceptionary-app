@@ -421,6 +421,16 @@ html[data-wh] .a4-page { background: #fff !important; border-color: #000 !import
 @keyframes seaRing { from { outline-color: #ffe600; } to { outline-color: rgba(255,230,0,.2); } }
 @media print { #seaTip { display: none !important; } }
 </style>
+<style id="sea-colours-css">
+/* sea-temp-colours (2026-12-10): Summer sky blue, Autumn orange, Winter grey, Spring light green */
+html .season-segment.q1-segment { fill: rgba(150,155,166,.92) !important; }
+html .season-segment.q2-segment { fill: rgba(150,222,120,.92) !important; }
+html .season-segment.q3-segment { fill: rgba(91,192,235,.92) !important; }
+html .season-segment.q4-segment { fill: rgba(255,159,28,.92) !important; }
+html .season-segment { stroke: rgba(255,255,255,.55); stroke-width: .2; }
+html .season-segment.segment-highlighted { stroke: var(--cx-accent, #f2b01e); stroke-width: .9px; }
+html .segment-label, html[data-bk] .segment-label, html[data-scheme] .segment-label, html #seaToday text, html[data-bk] #seaToday text { fill: #1d1d1d !important; }
+</style>
 </head>
 <body>
 <div class="template-id-badge">LOG-CR-SEA-TEMP-N</div>
@@ -1222,7 +1232,7 @@ var textBoxElements = [];
     return r || 36;
   }
   function tbe() { try { return textBoxElements; } catch (e) { return []; } }
-  function boxes() { return tbe().filter(function (fo) { return fo && fo.style.display !== 'none' && fo.getAttribute('width'); }); }
+  function boxes() { return tbe().filter(function (fo) { return fo && fo.getAttribute('width'); }); }   /* sea-ui2: every word, shown or not, so the circle never changes size */
   function fit() {
     if (!svg || busy || !phone.matches) return;
     var cw = svg.clientWidth, ch = svg.clientHeight; if (!cw || !ch) return;
