@@ -474,10 +474,10 @@ html .segment-label, html[data-bk] .segment-label, html[data-scheme] .segment-la
                 <path id="q3-snowflake" d="M 50 45 L 50 55 M 45 50 L 55 50 M 47 47 L 53 53 M 47 53 L 53 47" stroke="#87CEEB" stroke-width="0.5" fill="none" opacity="0"/>
                 <path id="q4-koru" d="M 50 48 Q 52 48 52 50 Q 52 52 50 52 Q 48 52 48 50" stroke="#90EE90" stroke-width="0.5" fill="none" opacity="0"/>
             </g>
-            <text class="segment-label" x="50" y="20">DEC-FEB</text>
-            <text class="segment-label" x="72" y="50">MAR-MAY</text>
-            <text class="segment-label" x="50" y="80">JUN-AUG</text>
-            <text class="segment-label" x="28" y="50">SEP-NOV</text>
+            <text class="segment-label" x="53.88" y="35.51">DEC-FEB</text>
+            <text class="segment-label" x="64.49" y="53.88">MAR-MAY</text>
+            <text class="segment-label" x="46.12" y="64.49">JUN-AUG</text>
+            <text class="segment-label" x="35.51" y="46.12">SEP-NOV</text>
             <circle id="draggableFrame" cx="50" cy="20" r="4"/>
         </svg>
         <div id="printList"></div>
@@ -1585,6 +1585,23 @@ var textBoxElements = [];
     var a = (Math.atan2(parseFloat(fr.getAttribute('cy')) - 50, parseFloat(fr.getAttribute('cx')) - 50) * 180 / Math.PI + 90 + 360) % 360;
     seen[Math.floor(a / 45)] = 1; if (!done && Object.keys(seen).length >= 8) setTimeout(show, 250);
   }).observe(fr, { attributes: true, attributeFilter: ['cx', 'cy'] });
+})();
+</script>
+<!-- sea-months -->
+<script>
+/* sea-months (2026-12-10): the Today label steps aside if it would touch a month label */
+(function () {
+  var t = document.querySelector('#seaToday text'), f = window.__seaTodayAngle; if (!t || !f) return;
+  var a = f(new Date()), r = (a - 90) * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
+  var ls = Array.prototype.slice.call(document.querySelectorAll('.segment-label')).map(function (l) { try { return l.getBBox(); } catch (e) { return null; } }).filter(Boolean);
+  function hits(rr, dy) {
+    t.setAttribute('x', 50 + rr * ux); t.setAttribute('y', 50 + rr * uy + dy);
+    var b; try { b = t.getBBox(); } catch (e) { return false; }
+    var out = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].some(function (p) { return Math.hypot(p[0] - 50, p[1] - 50) > 29; });
+    return out || ls.some(function (l) { return b.x < l.x + l.width + 0.6 && b.x + b.width > l.x - 0.6 && b.y < l.y + l.height + 0.6 && b.y + b.height > l.y - 0.6; });
+  }
+  var tries = [[19.5, 0], [19.5, 3.6], [19.5, -3.6], [22, 0], [22, 3.6], [22, -3.6], [17, 3.6], [17, -3.6], [24, 3.6], [24, -3.6]];
+  tries.some(function (q) { return !hits(q[0], q[1]); }) || hits(19.5, 0);
 })();
 </script>
 </body>
