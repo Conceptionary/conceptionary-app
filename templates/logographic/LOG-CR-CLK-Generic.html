@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-11-21 @ 10:52 p.m. (Mangawhai, NZ) -->
-<html lang="en">
+<!-- Last updated: 2026-12-11 @ 12:36 a.m. (Mangawhai, NZ) -->
+<html lang="en" data-sch="bk" data-dk="1">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -231,8 +231,57 @@ html.kit-fs #clock { touch-action: none; transform-origin: 0 0; will-change: tra
 html.kit-fs .center-area { overflow: hidden; }
 @media (pointer: coarse) { html .controls button { min-height: 44px; min-width: 44px; } }
 </style>
+
+<style id="clk-ui2-css">
+/* clk-ui2 (2026-12-11) (c) 2026 Alan William Preston: Black default, Tools menu, pull-out boxes */
+.template-id-badge { position: fixed; top: 0; left: 0; right: 0; height: 12px; line-height: 12px; text-align: center; font-family: monospace; font-size: 10px; letter-spacing: .08em; color: #888; background: transparent; z-index: 99999; pointer-events: none; }
+@media print { .template-id-badge { display: none !important; } }
+.controls { position: relative; align-items: center; }
+.controls button { white-space: nowrap; }
+#reset-btn { padding: 7px 12px !important; min-width: 0; }
+#reset-btn svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+#audioWrap { position: fixed !important; left: 50%; bottom: 76px; width: 1px !important; height: 1px !important; opacity: 0; pointer-events: none; overflow: hidden; margin: 0 !important; padding: 0 !important; }
+.tools-wrap { position: relative; display: inline-block; }
+.tools-dd { display: none; position: absolute; right: 0; bottom: 100%; margin: 0 0 6px 0; min-width: 210px; max-height: calc(100vh - 90px); overflow-y: auto; background: #fff; border: 1px solid #999; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.35); z-index: 1200; padding: 4px; }
+.tools-dd.active { display: block; }
+.tools-dd button { display: block; width: 100%; text-align: left; margin: 2px 0; padding: 9px 12px; background: #4CAF50; color: #fff; border: 0; border-radius: 4px; font-size: 14px; cursor: pointer; }
+.tools-dd button:hover { background: #45a049; }
+@media (max-width: 700px) and (orientation: portrait) { .controls button { padding: 7px 8px; font-size: 13px; } .controls { gap: 5px; } #reset-btn { padding: 7px 10px !important; } }
+@media (max-height: 520px) and (orientation: landscape) { .tools-dd button { padding: 5px 8px; font-size: 12px; } .tools-dd { min-width: 160px; } #reset-btn { padding: 4px 8px !important; } #reset-btn svg { width: 14px; height: 14px; } }
+.dynamic-text-box, .question-text, .cmp-ghost { touch-action: pinch-zoom; -webkit-touch-callout: none; }
+.cmp-ghost { position: fixed; z-index: 1000; left: 0; top: 0; box-sizing: border-box; background: #fff176; border: 2px solid #b8860b; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.45); font-family: Arial, sans-serif; font-weight: bold; color: #000; text-align: center; padding: 10px; display: flex; align-items: center; justify-content: center; cursor: grab; user-select: none; -webkit-user-select: none; transform-origin: 50% 50%; overflow-wrap: anywhere; }
+@media print { .cmp-ghost, .tools-dd { display: none !important; } }
+/* three columns: the digital time lines up with the top of the two Question frames, the button row with the bottom of the two Part-of-Day frames */
+html.clk-3col .center-area { justify-content: space-between !important; }
+html.clk-3col .digital-display { margin-bottom: 0 !important; }
+html.clk-3col .controls { margin-top: 0 !important; }
+/* White (printed) */
+html[data-sch="wh"] body, html[data-sch="wh"] .center-area { background: #fff !important; }
+/* Sky Blue */
+html[data-sch="sky"] body { background: #87CEEB !important; } html[data-sch="sky"] .center-area { background: #a8dcf2 !important; } html[data-sch="sky"] .left-panel, html[data-sch="sky"] .right-panel { background: #87CEEB !important; }
+/* the dark schemes: Black (default) and Night */
+html[data-dk] body { background: var(--dbg) !important; }
+html[data-dk] .left-panel, html[data-dk] .right-panel { background: var(--dpn) !important; border-color: var(--dbd) !important; }
+html[data-dk] .center-area { background: var(--dce) !important; border-color: var(--dbd) !important; }
+html[data-dk] .clock { background: var(--dface) !important; border-color: var(--dbd) !important; }
+html[data-dk] .number { color: #fff !important; }
+html[data-dk] .hour-hand, html[data-dk] .minute-hand, html[data-dk] .clock-center { background: #fff !important; }
+html[data-dk] .dynamic-text-box { background: var(--dbox) !important; color: #fff !important; }
+html[data-dk] .dynamic-text-box:hover { background: #262626 !important; color: #fff !important; }
+html[data-dk] .greeting-box { border-color: #FFB74D !important; } html[data-dk] .approximate-box { border-color: #64B5F6 !important; }
+html[data-dk] .exact-box { border-color: #81C784 !important; } html[data-dk] .part-of-day-box { border-color: #CE93D8 !important; }
+html[data-dk] .empty-box { background: #0a0a0a !important; border-color: #444 !important; color: #777 !important; }
+html[data-dk] .click-indicator { color: #aaa !important; }
+html[data-dk] .watermark { color: rgba(255,255,255,.35) !important; }
+html[data-dk] .controls button, html[data-dk] .tools-dd button { background: #151515 !important; color: #fff !important; border: 1px solid #3a3a3a !important; }
+html[data-dk] .controls button:hover, html[data-dk] .tools-dd button:hover { background: #2a2a2a !important; }
+html[data-dk] .tools-dd { background: #151515 !important; border-color: #555 !important; }
+html[data-sch="bk"] { --dbg: #000; --dpn: #000; --dce: #000; --dface: #000; --dbd: #fff; --dbox: #111; }
+html[data-sch="night"] { --dbg: #0d1424; --dpn: #151c30; --dce: #1a2340; --dface: #222b45; --dbd: #5c6a96; --dbox: #0f1630; }
+</style>
 </head>
 <body>
+<div class="template-id-badge">LOG-CR-CLK-Generic</div>
     <!-- Left Panel - Source Language -->
     <div class="left-panel">
         <div class="question-text" id="question-sl">SL_QUESTION</div>
@@ -637,7 +686,7 @@ html.kit-fs .center-area { overflow: hidden; }
     }
 
     function resetToCurrentTime() {
-        manualMode = false;
+        manualMode = false; manualHours = null; manualMinutes = null;
         updateClock();
     }
 
@@ -724,7 +773,7 @@ html.kit-fs .center-area { overflow: hidden; }
         var ctl = document.querySelector('.controls'); if (!ctl || document.getElementById('auCycle')) return;
         var AB = { en: 'ENG', id: 'IND', ms: 'MSA', ja: 'JPN', ko: 'KOR', zh: '中文', fr: 'FRA', de: 'DEU', es: 'SPA', it: 'ITA', pt: 'POR', ru: 'RUS', ar: 'ARA', hi: 'HIN', th: 'THA', vi: 'VIE', mi: 'MRI', fil: 'FIL', tl: 'FIL', nl: 'NLD', sv: 'SWE', tr: 'TUR', pl: 'POL', el: 'ELL', he: 'HEB', sm: 'SMO', to: 'TON', fj: 'FIJ' };
         var AUDIO_API_URL = window.CONCEPTIONARY_AUDIO_API_URL || '';
-        var st = { mode: 0, vol: 0.8, last: '', lastT: 0, timer: null, cur: null, pt: 'mouse', slDone: null };   // mode 0 = TL+SL, 1 = TL only, 2 = silent
+        var st = { mode: 1, vol: 0.8, last: '', lastT: 0, timer: null, cur: null, pt: 'mouse', slDone: null };   // mode 0 = TL+SL, 1 = TL only, 2 = silent
         function tlCode() { return window.CONCEPTIONARY_AUDIO_LANG || ''; }
         function slCode() { return window.CONCEPTIONARY_AUDIO_SL_LANG || ''; }
         function abbr(code, fb, ov) { if (ov) return ov; if (!code) return fb; var b = code.toLowerCase().split(/[-_]/)[0]; return AB[b] || b.toUpperCase(); }
@@ -758,7 +807,7 @@ html.kit-fs .center-area { overflow: hidden; }
             var c = code.toLowerCase(), base = c.split('-')[0], best = null, bs = -1;
             vs.forEach(function (v) {
                 var l = (v.lang || '').toLowerCase().replace('_', '-');
-                if (l !== c && l.split('-')[0] !== base) return;
+                if (l !== c && ({ 'in': 'id', 'iw': 'he', 'ji': 'yi' }[l.split('-')[0]] || l.split('-')[0]) !== base) return;   /* Android's old language codes */
                 var s = (l === c ? 4 : 0) + (/natural|neural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
                 if (s > bs) { best = v; bs = s; }
             });
@@ -834,7 +883,7 @@ html.kit-fs .center-area { overflow: hidden; }
 
         cyc.addEventListener('click', function (e) {
             e.stopPropagation();
-            st.mode = (st.mode + 1) % 3; label(); if (st.mode === 2) stop();
+            st.mode = (st.mode === 0) ? 1 : 0; label();   /* clk-ui2: Translations ON / OFF */
             if (window.speechSynthesis) speechSynthesis.getVoices();
             note(describe());
         });
@@ -1098,6 +1147,132 @@ html.kit-fs .center-area { overflow: hidden; }
     }
     add('manualBtn', lab('manual_label', 'User Manual'), lab('manual_title', 'How to use these templates (opens the Conceptionary website)'), USER_MANUAL_URL);
     add('exercisesBtn', lab('exercises_label', 'Exercises & Tests'), lab('exercises_title', 'Practise this vocabulary (opens the Index of Exercises)'), EXERCISES_URL);
+  })();
+})();
+</script>
+<!-- clk-ui2 -->
+<script>
+/* clk-ui2 (2026-12-11) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__clkUi2) return; window.__clkUi2 = true;
+  var $ = function (id) { return document.getElementById(id); }, de = document.documentElement;
+  var UI = { manual: 'User Manual', concept: 'Concept Index', exercises: 'Exercises & Tests', transOn: 'Translations are ON', transOff: 'Translations are OFF', print: 'Print', reset: 'Reset' };
+  if (window.CONCEPTIONARY_UI_LABELS) Object.keys(UI).forEach(function (k) { if (window.CONCEPTIONARY_UI_LABELS[k]) UI[k] = window.CONCEPTIONARY_UI_LABELS[k]; });
+  var ctl = document.querySelector('.controls'); if (!ctl) return;
+  var cyc = $('auCycle'), pb = $('printBtn'), fs = $('fsBtn');
+
+  /* ---- the button row: Hour -, Hour +, Min -, Min +, Reset (icon), Full Screen, Tools ---- */
+  var rb = ctl.querySelector('button[onclick*="resetToCurrentTime"]'); if (rb) { rb.id = 'reset-btn'; rb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.5 5.5 12 10V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-9z"/></svg>'; rb.title = UI.reset; rb.setAttribute('aria-label', UI.reset); }
+  var wrap = document.createElement('div'); wrap.className = 'tools-wrap'; wrap.id = 'toolsWrap';
+  var tb = document.createElement('button'); tb.id = 'toolsBtn'; tb.type = 'button'; tb.innerHTML = 'Tools &#9660;'; tb.title = 'User Manual, Translations, Colours, Print';
+  var menu = document.createElement('div'); menu.className = 'tools-dd'; menu.id = 'toolsMenu';
+  wrap.appendChild(tb); wrap.appendChild(menu); ctl.appendChild(wrap);
+  var aw = $('audioWrap'); if (aw) ctl.appendChild(aw);   /* hidden: the volume is the device volume */
+  if (fs) ctl.insertBefore(fs, wrap);
+
+  /* ---- the Tools menu ---- */
+  function mk(id, text, title, fn) { var b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.title = title || ''; b.addEventListener('click', function (e) { e.stopPropagation(); fn(b); }); return b; }
+  function closeMenu() { menu.classList.remove('active'); }
+  function link(id, text, title, url) { return mk(id, text, title, function () { closeMenu(); window.open(url, '_blank', 'noopener'); }); }
+  var manual = link('manualBtn', UI.manual, 'How to use these templates (opens the Conceptionary website)', 'https://sites.google.com/view/conceptionary/home/user-manual');
+  var concept = link('conceptBtn', UI.concept, 'Open the Conceptionary index of concepts', 'https://conceptionary.github.io/conceptionary-app/');
+  var exer = link('exercisesBtn', UI.exercises, 'Practise this vocabulary (opens the Index of Exercises)', 'https://sites.google.com/view/conceptionary/home/index-of-exercises');
+  var trans = mk('transBtn', UI.transOff, 'Translations ON: the source-language boxes are also spoken', function () { if (cyc) cyc.click(); syncTrans(); });
+  function syncTrans() { var on = cyc && /\+/.test(cyc.textContent), t = on ? UI.transOn : UI.transOff; if (trans.textContent !== t) trans.textContent = t; }
+  if (cyc) new MutationObserver(syncTrans).observe(cyc, { childList: true, characterData: true, subtree: true }); syncTrans(); setTimeout(syncTrans, 300);
+  var SCH = [['Black', 'bk', 1], ['White', 'wh', 0], ['Sky Blue', 'sky', 0], ['Night', 'night', 1]], ci = 0;
+  function applyScheme(i) { var s = SCH[i]; de.setAttribute('data-sch', s[1]); if (s[2]) de.setAttribute('data-dk', '1'); else de.removeAttribute('data-dk'); }
+  var cb = mk('colourBtn', 'Colours: ' + SCH[0][0], 'Try different colour schemes', function (b) { ci = (ci + 1) % SCH.length; applyScheme(ci); b.textContent = 'Colours: ' + SCH[ci][0]; });
+  window.addEventListener('beforeprint', function () { applyScheme(1); });   /* paper is always printed on white */
+  window.addEventListener('afterprint', function () { applyScheme(ci); });
+  var pr = pb || mk('printBtn', UI.print, 'Print this page', function () { window.print(); }); pr.textContent = UI.print; pr.className = '';
+  [manual, concept, exer, trans, cb, pr].forEach(function (el) { menu.appendChild(el); });
+  tb.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('active'); });
+  document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) closeMenu(); });
+  pr.addEventListener('click', closeMenu);
+
+  /* ---- alignment: digital time = top of the Question frames; button row = bottom of the Part-of-Day frames (three-column layouts only) ---- */
+  (function () {
+    var ca = document.querySelector('.center-area'), dd = $('digital-time'), q = $('sl-question') || $('question-sl'), q2 = $('tl-question') || $('question-tl'), pod = $('part-of-day-tl'), pod2 = $('part-of-day-sl'), busy = false, pend = 0;
+    if (!ca || !dd || !q || !pod) return;
+    function align() {
+      if (busy) return; busy = true;
+      try {
+        var three = getComputedStyle(document.body).flexDirection === 'row' && window.innerHeight > 520;   /* not on a short landscape phone: there the panels are compact and top-aligned */ de.classList.toggle('clk-3col', three);
+        ca.style.paddingTop = ''; ca.style.paddingBottom = '';
+        if (!three) return;
+        var cr = ca.getBoundingClientRect(), top = Math.min(q.getBoundingClientRect().top, q2 ? q2.getBoundingClientRect().top : 1e9);
+        var bot = Math.max(pod.getBoundingClientRect().bottom, pod2 ? pod2.getBoundingClientRect().bottom : 0);
+        ca.style.paddingTop = Math.max(0, top - cr.top) + 'px'; ca.style.paddingBottom = Math.max(0, cr.bottom - bot) + 'px';
+      } finally { busy = false; }
+    }
+    function soon() { cancelAnimationFrame(pend); pend = requestAnimationFrame(align); }
+    var ro = window.ResizeObserver ? new ResizeObserver(soon) : null;
+    ['.left-panel', '.right-panel'].forEach(function (s) { var el = document.querySelector(s); if (el && ro) { ro.observe(el); Array.prototype.forEach.call(el.children, function (c) { ro.observe(c); }); } });
+    window.addEventListener('resize', soon); window.addEventListener('orientationchange', soon); window.addEventListener('load', function () { setTimeout(soon, 50); setTimeout(soon, 400); });
+    window.addEventListener('beforeprint', function () { de.classList.remove('clk-3col'); ca.style.paddingTop = ''; ca.style.paddingBottom = ''; }); window.addEventListener('afterprint', soon);
+    soon(); setTimeout(soon, 300);
+  })();
+
+  /* ---- pull a box out to inspect it: it follows the finger or mouse, grows (up to 300 %), keeps following the clock, and STAYS for 10 seconds ---- */
+  (function () {
+    var MAXS = 3, HOLD_MS = 10000, SELB = '.dynamic-text-box, .question-text';
+    var held = new Map(), g = null, swallow = false;
+    function tf(o) { return 'translate(calc(-50% + ' + o.x + 'px), calc(-50% + ' + o.y + 'px)) scale(' + o.s + ')'; }
+    function clean(box) { var c = box.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.click-indicator'), function (n) { n.remove(); }); return c.innerHTML; }
+    function makeGhost(box) {
+      var r = box.getBoundingClientRect(), cs = getComputedStyle(box), gh = document.createElement('div'); gh.className = 'cmp-ghost';
+      gh.innerHTML = clean(box); gh.style.width = r.width + 'px'; gh.style.minHeight = r.height + 'px'; gh.style.fontSize = cs.fontSize;
+      document.body.appendChild(gh);
+      var w = gh.offsetWidth, h = gh.offsetHeight, hx = r.left + r.width / 2, hy = r.top + r.height / 2;
+      gh.style.left = hx + 'px'; gh.style.top = hy + 'px'; gh.style.transform = 'translate(-50%, -50%)';
+      var o = { ghost: gh, box: box, hx: hx, hy: hy, w: w, h: h, x: 0, y: 0, s: 1, timer: null, obs: null };
+      o.obs = new MutationObserver(function () { gh.innerHTML = clean(box); });   /* the clock keeps running: the enlarged box follows it */
+      o.obs.observe(box, { childList: true, characterData: true, subtree: true });
+      return o;
+    }
+    function drop(box, o) { clearTimeout(o.timer); if (o.obs) o.obs.disconnect(); if (o.ghost.parentNode) o.ghost.parentNode.removeChild(o.ghost); box.style.visibility = ''; held.delete(box); }
+    function snapBack(box) {
+      var o = held.get(box); if (!o) return; clearTimeout(o.timer); if (o.obs) o.obs.disconnect(); held.delete(box);
+      var gh = o.ghost; gh.style.transition = 'transform .3s cubic-bezier(.34,1.56,.64,1)'; gh.style.transform = 'translate(-50%, -50%) scale(1)';
+      setTimeout(function () { if (gh.parentNode) gh.parentNode.removeChild(gh); box.style.visibility = ''; }, 330);
+    }
+    function startHold(box) { var o = held.get(box); if (!o) return; clearTimeout(o.timer); o.timer = setTimeout(function () { snapBack(box); }, HOLD_MS); }
+    function resetAll() { held.forEach(function (o, box) { drop(box, o); }); held.clear(); g = null; }
+    window.__clkPullReset = resetAll;
+    var rbn = $('reset-btn'); if (rbn) rbn.addEventListener('click', resetAll);
+    window.addEventListener('resize', resetAll);
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var gh = e.target.closest && e.target.closest('.cmp-ghost'), box = null, o = null;
+      if (gh) { held.forEach(function (oo, b) { if (oo.ghost === gh) { box = b; o = oo; } }); }
+      else { box = e.target.closest && e.target.closest(SELB); if (!box || box.classList.contains('empty-box')) return; o = held.get(box); }
+      if (!box) return;
+      var hadHold = !!o; if (!o) { o = makeGhost(box); o.ghost.style.display = 'none'; o.pending = true; held.set(box, o); } else clearTimeout(o.timer);
+      g = { box: box, o: o, id: e.pointerId, x0: e.clientX, y0: e.clientY, ox: o.x, oy: o.y, s0: o.s, hadHold: hadHold, drag: false };
+      if (gh) { try { gh.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); }
+    }, true);
+    document.addEventListener('pointermove', function (e) {
+      if (!g || e.pointerId !== g.id) return;
+      var dx = e.clientX - g.x0, dy = e.clientY - g.y0, d = Math.hypot(dx, dy), o = g.o;
+      if (!g.drag) { if (d < 6) return; g.drag = true; o.ghost.style.display = ''; o.ghost.style.transition = 'none'; g.box.style.visibility = 'hidden'; o.pending = false; }
+      var dmax = Math.max(120, Math.min(230, 0.30 * Math.min(window.innerWidth, window.innerHeight)));
+      var s = g.hadHold ? g.s0 : 1 + (MAXS - 1) * Math.min(1, d / dmax);
+      s = Math.min(s, (window.innerWidth - 8) / o.w, (window.innerHeight - 8) / o.h);
+      var hw = o.w * s / 2, hh = o.h * s / 2, tx = o.hx + g.ox + dx, ty = o.hy + g.oy + dy;
+      var cx = Math.min(Math.max(tx, hw + 2), window.innerWidth - hw - 2), cy = Math.min(Math.max(ty, hh + 2), window.innerHeight - hh - 2);
+      o.x = cx - o.hx; o.y = cy - o.hy; o.s = s; o.ghost.style.transform = tf(o); e.preventDefault();
+    }, { passive: false });
+    function release(e) {
+      if (!g || e.pointerId !== g.id) return;
+      var cur = g; g = null;
+      if (cur.drag) { swallow = true; setTimeout(function () { swallow = false; }, 60); startHold(cur.box); return; }
+      if (cur.hadHold) { cur.box.dispatchEvent(new MouseEvent('click', { bubbles: true })); cur.o.ghost.innerHTML = clean(cur.box); startHold(cur.box); }   /* a tap on a held box: flip its layer (LOG) and start the 10 seconds again */
+      else { var o = held.get(cur.box); if (o && o.pending) drop(cur.box, o); }
+    }
+    document.addEventListener('pointerup', release, true); document.addEventListener('pointercancel', release, true);
+    document.addEventListener('click', function (e) { if (swallow && e.target.closest && e.target.closest(SELB)) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+    document.addEventListener('contextmenu', function (e) { if (e.target.closest && (e.target.closest(SELB) || e.target.closest('.cmp-ghost'))) e.preventDefault(); });
   })();
 })();
 </script>
