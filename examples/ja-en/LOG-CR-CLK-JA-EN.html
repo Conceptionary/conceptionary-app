@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-12-11 @ 12:37 a.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-11 @ 10:20 a.m. (Mangawhai, NZ) -->
 <html lang="en" data-sch="bk" data-dk="1">
 <head>
     <meta charset="UTF-8">
@@ -273,9 +273,7 @@ html[data-dk] .exact-box { border-color: #81C784 !important; } html[data-dk] .pa
 html[data-dk] .empty-box { background: #0a0a0a !important; border-color: #444 !important; color: #777 !important; }
 html[data-dk] .click-indicator { color: #aaa !important; }
 html[data-dk] .watermark { color: rgba(255,255,255,.35) !important; }
-html[data-dk] .controls button, html[data-dk] .tools-dd button { background: #151515 !important; color: #fff !important; border: 1px solid #3a3a3a !important; }
-html[data-dk] .controls button:hover, html[data-dk] .tools-dd button:hover { background: #2a2a2a !important; }
-html[data-dk] .tools-dd { background: #151515 !important; border-color: #555 !important; }
+html[data-dk] .tools-dd { background: transparent !important; border-color: transparent !important; }
 html[data-sch="bk"] { --dbg: #000; --dpn: #000; --dce: #000; --dface: #000; --dbd: #fff; --dbox: #111; }
 html[data-sch="night"] { --dbg: #0d1424; --dpn: #151c30; --dce: #1a2340; --dface: #222b45; --dbd: #5c6a96; --dbox: #0f1630; }
 </style>
@@ -287,6 +285,29 @@ html[data-sch="night"] { --dbg: #0d1424; --dpn: #151c30; --dce: #1a2340; --dface
     window.CONCEPTIONARY_AUDIO_SEQ = function (t) { var F = window.CONCEPTIONARY_AUDIO_FILES, re = /午前|午後|正午|ほぼ|過ぎ|前|半|\d+時|\d+分/g, m, pos = 0, out = [];
       while ((m = re.exec(t))) { if (m.index !== pos) return null; if (!F['~' + m[0]]) return null; out.push('~' + m[0]); pos = re.lastIndex; } return (out.length && pos === t.length) ? out : null; };
     </script>
+<style id="pearl-cr-css">
+/* pearl-cr (2026-12-11): Conceptionary button standard - pearl finish; on hover / touch it fades smoothly to a light-blue-to-white pearl */
+html { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 38%, rgba(255,255,255,0) 62%), linear-gradient(145deg, #ffffff 0%, #eaf2fb 50%, #d9e7f6 100%);
+  --pl-hover: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,1) 0%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 66%), linear-gradient(135deg, #ffffff 0%, #d6ecfc 40%, #a9d6f5 75%, #eaf6fe 100%);
+  --pl-text: #12304f; --pl-text-hover: #0b2e4f; --pl-edge: #9db6d3; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(90,120,170,.22), 0 1px 2px rgba(20,40,80,.25); }
+html[data-sch="night"] { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, #34456d 0%, #26335a 55%, #1b2744 100%);
+  --pl-text: #f2f6ff; --pl-edge: #50629a; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 5px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.5); }
+html[data-sch="bk"] { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, #2c2f36 0%, #1a1c21 55%, #0d0e11 100%);
+  --pl-text: #f2f6ff; --pl-edge: #4a4d55; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -3px 5px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.6); }
+html .controls button:not(#auCycle), html .tools-dd button, html .quiz-container button { position: relative; isolation: isolate; overflow: hidden; background: var(--pl-base) !important; background-color: transparent !important; color: var(--pl-text) !important; border: 1px solid var(--pl-edge) !important; border-radius: 8px !important; box-shadow: var(--pl-shadow) !important; text-shadow: none; transition: color .45s ease, box-shadow .45s ease, border-color .45s ease, transform .15s ease; }
+html .controls button:not(#auCycle)::before, html .tools-dd button::before, html .quiz-container button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--pl-hover); background-size: 100% 100%, 220% 220%; background-position: 0 0, 0% 0%; opacity: 0; transition: opacity .45s ease, background-position .8s ease; pointer-events: none; }
+html .controls button:not(#auCycle):hover, html .controls button:not(#auCycle):active, html .controls button:not(#auCycle):focus-visible, html .tools-dd button:hover, html .tools-dd button:active, html .tools-dd button:focus-visible, html .quiz-container button:hover, html .quiz-container button:active, html .quiz-container button:focus-visible { color: var(--pl-text-hover) !important; border-color: #7fb4e0 !important; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 5px rgba(80,140,200,.25), 0 2px 8px rgba(70,140,210,.35) !important; background-color: transparent !important; }
+html .controls button:not(#auCycle):hover::before, html .controls button:not(#auCycle):active::before, html .controls button:not(#auCycle):focus-visible::before, html .tools-dd button:hover::before, html .tools-dd button:active::before, html .tools-dd button:focus-visible::before, html .quiz-container button:hover::before, html .quiz-container button:active::before, html .quiz-container button:focus-visible::before { opacity: 1; background-position: 0 0, 100% 100%; }
+html #reset-btn svg { fill: currentColor; }
+html .tools-dd { background: transparent !important; box-shadow: 0 4px 14px rgba(0,0,0,.35); border-radius: 8px; overflow: visible; }
+html[data-scheme="night"] .tools-dd, html[data-bk] .tools-dd { background: transparent !important; }
+html .tools-dd button { margin: 0 0 2px; }
+@media (hover: none) { html .controls button:not(#auCycle):hover::before, html .tools-dd button:hover::before, html .quiz-container button:hover::before { opacity: 0; } }
+@media (hover: none) { html .controls button:not(#auCycle):active::before, html .tools-dd button:active::before, html .quiz-container button:active::before { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html .controls button:not(#auCycle), html .tools-dd button, html .quiz-container button, html .controls button:not(#auCycle)::before, html .tools-dd button::before, html .quiz-container button::before { transition: none; } }
+@media print { html .controls button:not(#auCycle)::before, html .tools-dd button::before, html .quiz-container button::before { display: none; } }
+</style>
+<!-- pearl-cr -->
 </head>
 <body>
 <div class="template-id-badge">LOG-CR-CLK-JA-EN</div>

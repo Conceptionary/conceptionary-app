@@ -2,7 +2,7 @@
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
 <!-- cal-cr --><!-- cal-cr2 -->
-<!-- Last updated: 2026-12-09 @ 12:37 p.m. -->
+<!-- Last updated: 2026-12-11 @ 11:27 a.m. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -565,6 +565,18 @@ html #info-panel .textBox:not([style*="display: none"]) { display: block; }
 #calEvDlg .msg { margin-top: 8px; font-size: 13px; min-height: 1.2em; }
 #calEvDlg .msg.err { color: #ff8a8a; }
 </style>
+<style id="pearl-cal-css">
+/* pearl-cal (2026-12-11): Conceptionary button standard - pearl finish; on hover / touch it fades smoothly to a light-blue-to-white pearl */
+:root { --pl-hover: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,1) 0%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 66%), linear-gradient(135deg, #ffffff 0%, #d6ecfc 40%, #a9d6f5 75%, #eaf6fe 100%); }
+.tools-button, .show-all-btn, .mode-toggle, .reset-btn, .tools-dropdown button { background: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.55) 0%, rgba(255,255,255,.16) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, var(--mb-top) 0%, var(--mb-mid) 55%, var(--mb-low) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -3px 5px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.3); }
+.tools-button::before, .show-all-btn::before, .mode-toggle::before, .reset-btn::before, .tools-dropdown button::before { background: var(--pl-hover); background-size: 100% 100%, 220% 220%; background-position: 0 0, 0% 0%; transition: opacity .45s ease, background-position .8s ease; }
+.tools-button:hover::before, .show-all-btn:hover::before, .mode-toggle:hover::before, .reset-btn:hover::before, .tools-dropdown button:hover::before, .tools-button:active::before, .show-all-btn:active::before, .mode-toggle:active::before, .reset-btn:active::before, .tools-dropdown button:active::before, .tools-button:focus-visible::before, .show-all-btn:focus-visible::before, .mode-toggle:focus-visible::before, .reset-btn:focus-visible::before, .tools-dropdown button:focus-visible::before { opacity: 1; background-position: 0 0, 100% 100%; }
+.tools-button:hover, .show-all-btn:hover, .mode-toggle:hover, .reset-btn:hover, .tools-dropdown button:hover, .tools-button:active, .show-all-btn:active, .mode-toggle:active, .reset-btn:active, .tools-dropdown button:active, .tools-button:focus-visible, .show-all-btn:focus-visible, .mode-toggle:focus-visible, .reset-btn:focus-visible, .tools-dropdown button:focus-visible { color: #0b2e4f; text-shadow: 0 1px 0 rgba(255,255,255,.7); border-color: #7fb4e0; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 5px rgba(80,140,200,.25), 0 2px 8px rgba(70,140,210,.35); }
+@media (hover: none) { .tools-button:hover::before, .show-all-btn:hover::before, .mode-toggle:hover::before, .reset-btn:hover::before, .tools-dropdown button:hover::before { opacity: 0; } .tools-button:active::before, .show-all-btn:active::before, .mode-toggle:active::before, .reset-btn:active::before, .tools-dropdown button:active::before { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tools-button::before, .show-all-btn::before, .mode-toggle::before, .reset-btn::before, .tools-dropdown button::before { transition: none; } }
+@media print { .tools-button::before, .show-all-btn::before, .mode-toggle::before, .reset-btn::before, .tools-dropdown button::before { display: none; } }
+</style>
+<!-- pearl-cal -->
 </head>
 <body>
 <div class="template-id-badge">LOG-CR-CAL-North</div>

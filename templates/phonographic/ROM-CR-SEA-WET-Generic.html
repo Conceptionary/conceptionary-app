@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-11-20 @ 11:53 a.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-11 @ 10:20 a.m. (Mangawhai, NZ) -->
 <html lang="en" data-scheme="night" data-bk="1">
 <head>
     <meta charset="UTF-8">
@@ -402,9 +402,6 @@ html[data-bk] body { background: #000 !important; }
 html[data-bk] .a4-page { background: #000 !important; border-color: #fff !important; }
 html[data-bk] .title-box { background: #000 !important; color: #fff !important; border-color: #333 !important; }
 html[data-bk] .drag-instruction { background: #000 !important; color: #fff !important; border-color: #333 !important; }
-html[data-bk] #cmpCtl .tb, html[data-bk] .tools-dd button { background: #151515 !important; background-image: none !important; color: #fff !important; border: 1px solid #3a3a3a !important; box-shadow: none !important; }
-html[data-bk] #cmpCtl .tb:hover, html[data-bk] .tools-dd button:hover { background: #2a2a2a !important; }
-html[data-bk] .tools-dd { background: #151515 !important; }
 html[data-bk] .circle-path { stroke: #fff !important; }
 html[data-bk] .q1-segment { fill: rgba(110,175,235,.62) !important; } html[data-bk] .q2-segment { fill: rgba(120,215,120,.55) !important; } html[data-bk] .q3-segment { fill: rgba(255,215,0,.5) !important; } html[data-bk] .q4-segment { fill: rgba(255,140,0,.52) !important; }
 html[data-bk] .segment-label, html[data-bk] #seaToday text { fill: #fff !important; }
@@ -436,6 +433,36 @@ html .seg-trans-label { font-size: 3px !important; text-anchor: middle; dominant
 @media (pointer: coarse) { #calSeasonTip { font-size: 12px; max-width: 92vw; padding: 6px 9px; } #calSeasonTip b { font-size: 13px; } }
 @media print { #calSeasonTip { display: none !important; } }
 </style>
+<style id="pearl-cr-css">
+/* pearl-cr (2026-12-11): Conceptionary button standard - pearl finish; on hover / touch it fades smoothly to a light-blue-to-white pearl */
+html { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 38%, rgba(255,255,255,0) 62%), linear-gradient(145deg, #ffffff 0%, #eaf2fb 50%, #d9e7f6 100%);
+  --pl-hover: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,1) 0%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 66%), linear-gradient(135deg, #ffffff 0%, #d6ecfc 40%, #a9d6f5 75%, #eaf6fe 100%);
+  --pl-text: #12304f; --pl-text-hover: #0b2e4f; --pl-edge: #9db6d3; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(90,120,170,.22), 0 1px 2px rgba(20,40,80,.25); }
+html[data-scheme="night"] { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, #34456d 0%, #26335a 55%, #1b2744 100%);
+  --pl-text: #f2f6ff; --pl-edge: #50629a; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 5px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.5); }
+html[data-bk] { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, #2c2f36 0%, #1a1c21 55%, #0d0e11 100%);
+  --pl-text: #f2f6ff; --pl-edge: #4a4d55; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -3px 5px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.6); }
+html #cmpCtl .tb, html .tools-dd button, html .quiz-container button { position: relative; isolation: isolate; overflow: hidden; background: var(--pl-base) !important; background-color: transparent !important; color: var(--pl-text) !important; border: 1px solid var(--pl-edge) !important; border-radius: 8px !important; box-shadow: var(--pl-shadow) !important; text-shadow: none; transition: color .45s ease, box-shadow .45s ease, border-color .45s ease, transform .15s ease; }
+html #cmpCtl .tb::before, html .tools-dd button::before, html .quiz-container button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--pl-hover); background-size: 100% 100%, 220% 220%; background-position: 0 0, 0% 0%; opacity: 0; transition: opacity .45s ease, background-position .8s ease; pointer-events: none; }
+html #cmpCtl .tb:hover, html #cmpCtl .tb:active, html #cmpCtl .tb:focus-visible, html .tools-dd button:hover, html .tools-dd button:active, html .tools-dd button:focus-visible, html .quiz-container button:hover, html .quiz-container button:active, html .quiz-container button:focus-visible { color: var(--pl-text-hover) !important; border-color: #7fb4e0 !important; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 5px rgba(80,140,200,.25), 0 2px 8px rgba(70,140,210,.35) !important; background-color: transparent !important; }
+html #cmpCtl .tb:hover::before, html #cmpCtl .tb:active::before, html #cmpCtl .tb:focus-visible::before, html .tools-dd button:hover::before, html .tools-dd button:active::before, html .tools-dd button:focus-visible::before, html .quiz-container button:hover::before, html .quiz-container button:active::before, html .quiz-container button:focus-visible::before { opacity: 1; background-position: 0 0, 100% 100%; }
+html #reset-btn svg { fill: currentColor; }
+html .tools-dd { background: transparent !important; box-shadow: 0 4px 14px rgba(0,0,0,.35); border-radius: 8px; overflow: visible; }
+html[data-scheme="night"] .tools-dd, html[data-bk] .tools-dd { background: transparent !important; }
+html .tools-dd button { margin: 0 0 2px; }
+@media (hover: none) { html #cmpCtl .tb:hover::before, html .tools-dd button:hover::before, html .quiz-container button:hover::before { opacity: 0; } }
+@media (hover: none) { html #cmpCtl .tb:active::before, html .tools-dd button:active::before, html .quiz-container button:active::before { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html #cmpCtl .tb, html .tools-dd button, html .quiz-container button, html #cmpCtl .tb::before, html .tools-dd button::before, html .quiz-container button::before { transition: none; } }
+@media print { html #cmpCtl .tb::before, html .tools-dd button::before, html .quiz-container button::before { display: none; } }
+/* Sky Blue: a real sky-blue page (#87CEEB) with dark navy words */
+html[data-sk] body { background: #87ceeb !important; }
+html[data-sk] .a4-page { background: #87ceeb !important; border-color: #0b3c5d !important; }
+html[data-sk] .title-box, html[data-sk] .drag-instruction { background: rgba(255,255,255,.55) !important; color: #0b2e4f !important; border-color: #0b3c5d !important; }
+html[data-sk] .textBox div { color: #0b2e4f !important; } html[data-sk] .textBox.learned div { color: #0b5c27 !important; }
+html[data-sk] .watermark { color: #0b2e4f !important; }
+html[data-sk] .compass-circle { stroke: #0b3c5d !important; } html[data-sk] .degree-label { fill: #0b2e4f !important; } html[data-sk] .degree-marker, html[data-sk] .major-marker { stroke: #0b3c5d !important; }
+</style>
+<!-- pearl-cr -->
 </head>
 <body>
 <div class="template-id-badge">ROM-CR-SEA-WET</div>
@@ -1484,10 +1511,10 @@ var textBoxElements = [];
   function syncTrans() { var on = cyc && /\+/.test(cyc.textContent), t = on ? UI.transOn : UI.transOff; if (trans.textContent !== t) trans.textContent = t; }
   if (cyc) new MutationObserver(syncTrans).observe(cyc, { childList: true, characterData: true, subtree: true }); syncTrans(); setTimeout(syncTrans, 300);
   var cb0 = $('colourBtn'), cb = cb0.cloneNode(true); cb0.parentNode.replaceChild(cb, cb0);   /* the old three-scheme handler is replaced */
-  var SCH = [['Black', 'night', 'bk'], ['White', '', 'wh'], ['Sky Blue', '', ''], ['Night', 'night', '']], ci = 0;
+  var SCH = [['Black', 'night', 'bk'], ['White', '', 'wh'], ['Sky Blue', '', 'sk'], ['Night', 'night', '']], ci = 0;
   function applyScheme(i) {
     var s = SCH[i]; if (s[1]) de.setAttribute('data-scheme', s[1]); else de.removeAttribute('data-scheme');
-    de.removeAttribute('data-bk'); de.removeAttribute('data-wh'); if (s[2] === 'bk') de.setAttribute('data-bk', '1'); if (s[2] === 'wh') de.setAttribute('data-wh', '1');
+    de.removeAttribute('data-bk'); de.removeAttribute('data-wh'); de.removeAttribute('data-sk'); if (s[2] === 'sk') de.setAttribute('data-sk', '1'); if (s[2] === 'bk') de.setAttribute('data-bk', '1'); if (s[2] === 'wh') de.setAttribute('data-wh', '1');
   }
   cb.textContent = 'Colours: ' + SCH[0][0]; applyScheme(0);
   cb.addEventListener('click', function (e) { e.stopPropagation(); ci = (ci + 1) % SCH.length; applyScheme(ci); cb.textContent = 'Colours: ' + SCH[ci][0]; });

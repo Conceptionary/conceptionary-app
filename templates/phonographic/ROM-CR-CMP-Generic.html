@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-11-21 @ 1:52 a.m. (Mangawhai, NZ) -->
-<html lang="en">
+<!-- Last updated: 2026-12-11 @ 10:06 a.m. (Mangawhai, NZ) -->
+<html lang="en" class="no-quiz" data-scheme="night" data-bk="1">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -316,9 +316,91 @@ html.kit-phone #swQuizDock > div { height: auto !important; }
 html.kit-phone #swQuizDock input { width: 100% !important; height: 46px; font-size: 16px !important; }
 @media (max-height: 520px) and (orientation: landscape) { html.kit-phone #swQuizDock.on { left: 8px; transform: none; bottom: 26px; width: min(44vw, 330px); } }
 body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
+
+/* sea-cr2 */
+.template-id-badge { position: fixed; top: 0; left: 0; right: 0; height: 12px; line-height: 12px; text-align: center; font-family: monospace; font-size: 10px; letter-spacing: .04em; color: #999; user-select: none; -webkit-user-select: none; pointer-events: none; z-index: 60; }
+@media print { .template-id-badge { display: none !important; } }
+/* a landscape phone: the buttons stand in a column at the left and the Tools menu ran off the bottom; it now opens to the right of its button and scrolls */
+@media (orientation: landscape) and (max-height: 520px) {
+  html .tools-dd { top: 0 !important; left: 100% !important; margin: 0 0 0 4px !important; max-height: calc(100vh - 110px); overflow-y: auto; }
+}
+#label-dry, #label-wet, #seaToday text { pointer-events: all; cursor: pointer; user-select: none; -webkit-user-select: none; }
+#seaToday text { font-family: var(--cx-font); font-size: 2.6px; font-weight: bold; fill: var(--cx-ink); text-anchor: middle; dominant-baseline: central; }
+#seaToday .tpt { fill: #FFD700; stroke: #7a5c00; stroke-width: .25; }
+#seaToday .tln { stroke: #FFD700; stroke-width: .5; stroke-linecap: round; }
+</style>
+
+<style id="cmp-ui2-css">
+/* cmp-ui2 (2026-12-10) (c) 2026 Alan William Preston: Black default, button row along the bottom, Tools menu opening upward, movable title box */
+@media screen {
+  html .a4-page { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) auto auto !important; }
+  html .a4-page > svg { grid-column: 1 !important; grid-row: 1 !important; }
+  html #cmpCtl { grid-column: 1 !important; grid-row: 2 !important; display: flex !important; flex-wrap: nowrap !important; justify-content: space-evenly !important; align-items: center !important; gap: 6px !important; margin: 4px 10px 2px !important; max-width: none !important; }
+  html #cmpCtl .tb { white-space: nowrap; }
+  html .a4-page > .watermark { grid-column: 1 !important; grid-row: 3 !important; text-align: center !important; margin: 0 !important; padding: 0 0 4px !important; }
+  html #cmpInfo { position: absolute !important; left: 12%; top: 9%; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; width: max-content; max-width: 46%; z-index: 6; touch-action: none; cursor: grab; grid-column: auto !important; grid-row: auto !important; }
+  html #cmpInfo.dragging { cursor: grabbing; }
+  html #cmpInfo .title-box { cursor: inherit; user-select: none; -webkit-user-select: none; }
+  html #cmpInfo .drag-instruction { display: block !important; }
+  html .tools-dd { left: auto !important; right: 0 !important; top: auto !important; bottom: 100% !important; margin: 0 0 6px 0 !important; max-height: calc(100vh - 90px); overflow-y: auto; }
+  html #audioWrap { position: fixed !important; left: 50%; bottom: 76px; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; margin: 0 !important; padding: 0 !important; }
+  html #reset-btn { padding: 7px 12px !important; min-width: 0; }
+  html #reset-btn svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+  html #textSizeBtn { display: none !important; }
+}
+@media screen and (max-width: 700px) and (min-height: 521px) { html #cmpInfo { left: 3%; top: 1.5%; max-width: 70%; } html #cmpCtl .tb { padding: 7px 9px !important; font-size: 13px !important; } html #cmpCtl { gap: 3px !important; margin: 4px 4px 2px !important; } }
+@media screen and (max-height: 520px) and (orientation: landscape) { html #cmpInfo { left: 2%; top: 3%; } html #cmpInfo .drag-instruction { display: none !important; } html #cmpCtl .tb { padding: 4px 10px !important; font-size: 12px !important; min-height: 28px; } html .tools-dd { max-height: calc(100vh - 60px); } }
+html.kit-phone #kitProgress { bottom: 64px !important; }
+@media screen and (max-height: 520px) and (orientation: landscape) { html.kit-phone #kitProgress { bottom: 48px !important; } }
+/* Black (the default) */
+html[data-bk] body { background: #000 !important; }
+html[data-bk] .a4-page { background: #000 !important; border-color: #fff !important; }
+html[data-bk] .title-box { background: #000 !important; color: #fff !important; border-color: #333 !important; }
+html[data-bk] .drag-instruction { background: #000 !important; color: #fff !important; border-color: #333 !important; }
+/* ===== Pearl buttons (Conceptionary button standard): pearl finish; on hover / touch it fades smoothly to a light-blue-to-white pearl ===== */
+html { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 38%, rgba(255,255,255,0) 62%), linear-gradient(145deg, #ffffff 0%, #eaf2fb 50%, #d9e7f6 100%);
+  --pl-hover: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,1) 0%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 66%), linear-gradient(135deg, #ffffff 0%, #d6ecfc 40%, #a9d6f5 75%, #eaf6fe 100%);
+  --pl-text: #12304f; --pl-text-hover: #0b2e4f; --pl-edge: #9db6d3; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(90,120,170,.22), 0 1px 2px rgba(20,40,80,.25); }
+html[data-scheme="night"] { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, #34456d 0%, #26335a 55%, #1b2744 100%);
+  --pl-text: #f2f6ff; --pl-edge: #50629a; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 5px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.5); }
+html[data-bk] { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, #2c2f36 0%, #1a1c21 55%, #0d0e11 100%);
+  --pl-edge: #4a4d55; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -3px 5px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.6); }
+html #cmpCtl .tb, html .tools-dd button, html .quiz-container button { position: relative; isolation: isolate; overflow: hidden; background: var(--pl-base) !important; background-color: transparent !important; color: var(--pl-text) !important; border: 1px solid var(--pl-edge) !important; border-radius: 8px !important; box-shadow: var(--pl-shadow) !important; text-shadow: none; transition: color .45s ease, box-shadow .45s ease, border-color .45s ease, transform .15s ease; }
+html #cmpCtl .tb::before, html .tools-dd button::before, html .quiz-container button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--pl-hover); background-size: 100% 100%, 220% 220%; background-position: 0 0, 0% 0%; opacity: 0; transition: opacity .45s ease, background-position .8s ease; pointer-events: none; }
+html #cmpCtl .tb:hover, html .tools-dd button:hover, html .quiz-container button:hover, html #cmpCtl .tb:active, html .tools-dd button:active, html .quiz-container button:active, html #cmpCtl .tb:focus-visible, html .tools-dd button:focus-visible { color: var(--pl-text-hover) !important; border-color: #7fb4e0 !important; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 5px rgba(80,140,200,.25), 0 2px 8px rgba(70,140,210,.35) !important; background-color: transparent !important; }
+html #cmpCtl .tb:hover::before, html .tools-dd button:hover::before, html .quiz-container button:hover::before, html #cmpCtl .tb:active::before, html .tools-dd button:active::before, html .quiz-container button:active::before, html #cmpCtl .tb:focus-visible::before, html .tools-dd button:focus-visible::before { opacity: 1; background-position: 0 0, 100% 100%; }
+html #cmpCtl .tb:active { transform: scale(.97); }
+html #reset-btn svg { fill: currentColor; }
+html[data-bk] .tools-dd, html[data-scheme="night"] .tools-dd { background: transparent !important; }
+html .tools-dd { background: transparent !important; box-shadow: 0 4px 14px rgba(0,0,0,.35); border-radius: 8px; overflow: visible; }
+html .tools-dd button { margin: 0 0 2px; border-radius: 8px !important; }
+@media (hover: none) { html #cmpCtl .tb:hover::before, html .tools-dd button:hover::before { opacity: 0; } html #cmpCtl .tb:active::before, html .tools-dd button:active::before { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html #cmpCtl .tb, html #cmpCtl .tb::before, html .tools-dd button, html .tools-dd button::before { transition: none; } }
+@media print { html #cmpCtl .tb::before { display: none; } }
+/* Sky Blue: a real sky-blue page (#87CEEB) with dark navy words */
+html[data-sk] body { background: #87ceeb !important; }
+html[data-sk] .a4-page { background: #87ceeb !important; border-color: #0b3c5d !important; }
+html[data-sk] .title-box, html[data-sk] .drag-instruction { background: rgba(255,255,255,.55) !important; color: #0b2e4f !important; border-color: #0b3c5d !important; }
+html[data-sk] .textBox div { color: #0b2e4f !important; } html[data-sk] .textBox.learned div { color: #0b5c27 !important; }
+html[data-sk] .watermark { color: #0b2e4f !important; }
+html[data-sk] .compass-circle { stroke: #0b3c5d !important; } html[data-sk] .degree-label { fill: #0b2e4f !important; } html[data-sk] .degree-marker, html[data-sk] .major-marker { stroke: #0b3c5d !important; }
+html[data-bk] .compass-circle { stroke: #fff !important; } html[data-bk] .degree-label { fill: #ddd !important; } html[data-bk] .degree-marker { stroke: #888 !important; } html[data-bk] .major-marker { stroke: #ddd !important; }
+/* White (printed) */
+html[data-wh] body { background: #fff !important; }
+html[data-wh] .a4-page { background: #fff !important; border-color: #000 !important; }
+/* the Tools tip */
+#seaTip { position: fixed; z-index: 100000; padding: 2px 6px; color: #fff; font: normal 19px/1.2 Arial, sans-serif; text-transform: uppercase; letter-spacing: .03em; text-shadow: 0 0 4px #000, 0 0 2px #000; display: none; cursor: pointer; text-align: center; white-space: nowrap; transition: opacity .8s ease; opacity: 1; }
+#seaTip.on { display: block; } #seaTip.fade { opacity: 0; } #seaTip b { display: block; font-weight: normal; } #seaTip i { display: block; font-style: normal; font-size: 22px; line-height: 1; margin-top: 3px; }
+#seaTip.shake { animation: seaShake .6s ease-in-out; }
+@keyframes seaShake { 0%,100% { transform: translateX(0); } 12% { transform: translateX(-9px) rotate(-1.5deg); } 28% { transform: translateX(9px) rotate(1.5deg); } 44% { transform: translateX(-7px) rotate(-1deg); } 60% { transform: translateX(7px) rotate(1deg); } 76% { transform: translateX(-3px); } 90% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { #seaTip.shake { animation: none; } }
+#toolsBtn.sea-tipring { outline: 3px solid #ffe600; outline-offset: 2px; animation: seaRing 1s ease-in-out infinite alternate; }
+@keyframes seaRing { from { outline-color: #ffe600; } to { outline-color: rgba(255,230,0,.2); } }
+@media print { #seaTip { display: none !important; } }
 </style>
 </head>
 <body>
+<div class="template-id-badge">ROM-CR-CMP-Generic</div>
     <div class="a4-page">
         <div id="cmpInfo">
         <div id="title-box" class="title-box">TITLE_PLACEHOLDER</div>
@@ -470,6 +552,7 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
         ]
     };
     // =====================================================================
+    window.LANG = LANG;   // sea-cr2: the kit code reads window.LANG
     // END OF LANGUAGE CONFIGURATION BLOCK
     // No language-specific content appears below this line.
     // =====================================================================
@@ -774,6 +857,13 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
     }
 
     let closedIdx = -1;
+    window.__seaQuizApi = { random: function () {   /* cmp-ui2: Tools > Random Quiz (a direction not yet learned) */
+        var c = [], i; for (i = 0; i < learnedItems.length; i++) if (!learnedItems[i]) c.push(i); if (!c.length) return false;
+        i = c[Math.floor(Math.random() * c.length)];
+        positionArrowOnDirection(i);
+        var tb = textBoxElements[i], d = tb && tb.querySelector('div');
+        if (d) { d.dataset.k = MODES.length - 1; d.textContent = directionsData[i][MODES[MODES.length - 1]]; applyTierStyle(d, i); cmpPlaceOne(i); }
+        window.showQuiz(i); return true; } };
     function checkQuizAnswer() {
         if (currentQuizIndex < 0) return;
         const userAnswer = document.getElementById("quizInput").value.trim();
@@ -1156,7 +1246,7 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
 
     // --- Pull a word out of the dial to inspect it: it follows the finger or mouse and grows (up to 300%); let go and it STAYS for 5 seconds, then snaps back ---
     (function () {
-        var MAXS = 3, HOLD_MS = 5000, svg = document.getElementById('svgCanvas');
+        var MAXS = 3, HOLD_MS = 10000, svg = document.getElementById('svgCanvas');
         var held = new Map();   // index -> { ghost, box, x, y, s, hx, hy, w, h, timer }
         var g = null, swallow = false;
         function tf(o) { return 'translate(calc(-50% + ' + o.x + 'px), calc(-50% + ' + o.y + 'px)) scale(' + o.s + ')'; }
@@ -1233,7 +1323,7 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
         var ctl = document.getElementById('cmpCtl'); if (!ctl || document.getElementById('auCycle')) return;
         var AB = { en: 'ENG', id: 'IND', ms: 'MSA', ja: 'JPN', ko: 'KOR', zh: '中文', fr: 'FRA', de: 'DEU', es: 'SPA', it: 'ITA', pt: 'POR', ru: 'RUS', ar: 'ARA', hi: 'HIN', th: 'THA', vi: 'VIE', mi: 'MRI', fil: 'FIL', tl: 'FIL', nl: 'NLD', sv: 'SWE', tr: 'TUR', pl: 'POL', el: 'ELL', he: 'HEB', sm: 'SMO', to: 'TON', fj: 'FIJ' };
         var AUDIO_API_URL = window.CONCEPTIONARY_AUDIO_API_URL || '';
-        var st = { mode: 0, vol: 0.8, last: '', lastT: 0, timer: null, cur: null, pt: 'mouse', seq: 0 };   // mode 0 = TL+SL, 1 = TL only, 2 = silent
+        var st = { mode: 1, vol: 0.8, last: '', lastT: 0, timer: null, cur: null, pt: 'mouse', seq: 0 };   // mode 0 = TL+SL, 1 = TL only, 2 = silent
         function tlCode() { return window.CONCEPTIONARY_AUDIO_LANG || ''; }
         function slCode() { return window.CONCEPTIONARY_AUDIO_SL_LANG || ''; }
         function abbr(code, fb, ov) { if (ov) return ov; if (!code) return fb; var b = code.toLowerCase().split(/[-_]/)[0]; return AB[b] || b.toUpperCase(); }
@@ -1267,7 +1357,7 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
             var c = code.toLowerCase(), base = c.split('-')[0], best = null, bs = -1;
             vs.forEach(function (v) {
                 var l = (v.lang || '').toLowerCase().replace('_', '-');
-                if (l !== c && l.split('-')[0] !== base) return;
+                if (l !== c && ({ 'in': 'id', 'iw': 'he', 'ji': 'yi' }[l.split('-')[0]] || l.split('-')[0]) !== base) return;   /* Android's old language codes */
                 var s = (l === c ? 4 : 0) + (/natural|neural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
                 if (s > bs) { best = v; bs = s; }
             });
@@ -1316,10 +1406,11 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
             (function next() { if (my !== st.seq || i >= items.length) return; var it = items[i++]; if (!it[0]) { next(); return; } speak1(it[0], it[1], function () { setTimeout(next, 150); }); })();
         }
         window.__cmpSpeak = function (i, force) { var d = directionsData[i]; if (!d) return; if (force) st.last = ''; speakItem({ id: i, tl: d[1], sl: d[0] }); };   // the TLR (romanised) line is never spoken
+        window.__cmpSpeakText = function (tl, sl, id) { if (!tl) return; speakItem({ id: id || ('t:' + tl), tl: String(tl), sl: sl || '' }); };   // sea-cr2
 
         cyc.addEventListener('click', function (e) {
             e.stopPropagation();
-            st.mode = (st.mode + 1) % 3; label(); if (st.mode === 2) stop();
+            st.mode = (st.mode === 0) ? 1 : 0; label();   /* cmp-ui2: Translations ON / OFF */
             if (window.speechSynthesis) speechSynthesis.getVoices();
             note(describe());
         });
@@ -1372,7 +1463,7 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
     return r || 36;
   }
   function tbe() { try { return textBoxElements; } catch (e) { return []; } }
-  function boxes() { return tbe().filter(function (fo) { return fo && fo.style.display !== 'none' && fo.getAttribute('width'); }); }
+  function boxes() { return tbe().filter(function (fo) { return fo && fo.getAttribute('width'); }); }   /* cmp-ui2: every word, shown or not, so the circle never changes size */
   function fit() {
     if (!svg || busy || !phone.matches || CFG.nofit) return;
     var cw = svg.clientWidth, ch = svg.clientHeight; if (!cw || !ch) return;
@@ -1485,7 +1576,8 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
 
   /* 5. THE QUIZ BOX: phone flag, drag anywhere (also by the answer box), stay above the on-screen keyboard ------------------------- */
   var QMQ = window.matchMedia('(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 520px) and (orientation: landscape)');
-  function syncPhone() { de.classList.toggle('kit-phone', QMQ.matches); if (!CFG.keepNoQuiz) de.classList.remove('no-quiz'); }
+  function syncPhone() { de.classList.toggle('kit-phone', QMQ.matches); de.classList.toggle('no-quiz', !window.__seaQuiz); }
+  window.__seaSyncQuiz = function () { syncPhone(); var q = document.getElementById('quizContainer'); if (!window.__seaQuiz && q && q.style.display === 'block') { q.style.display = 'none'; try { currentQuizIndex = -1; } catch (e) {} } };
   syncPhone(); if (QMQ.addEventListener) QMQ.addEventListener('change', syncPhone);
   var qc = document.querySelector('.quiz-container'), vv = window.visualViewport;
   if (qc) {
@@ -1597,6 +1689,137 @@ body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
     add('manualBtn', lab('manual_label', 'User Manual'), lab('manual_title', 'How to use these templates (opens the Conceptionary website)'), USER_MANUAL_URL);
     add('exercisesBtn', lab('exercises_label', 'Exercises & Tests'), lab('exercises_title', 'Practise this vocabulary (opens the Index of Exercises)'), EXERCISES_URL);
   })();
+})();
+</script>
+<!-- sea-cr2 -->
+<script>
+/* sea-cr2: TODAY on the dial. Dec 1 = 330 deg, 365 days round (29 Feb is not counted). LANG.today_tl / today_sl; click: TL <-> SL, with audio. */
+(function () {
+  var svg = document.getElementById('svgCanvas'), frame = document.getElementById('draggableFrame'); if (!svg || !frame) return;
+  function real(v) { return v && !/^[A-Z_]+$/.test(v); }
+  function todayAngle(now) {
+    var y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), sy = m === 11 ? y : y - 1;
+    var diff = Math.round((new Date(y, m, d) - new Date(sy, 11, 1)) / 864e5);
+    var fy = sy + 1, leap = (fy % 4 === 0 && fy % 100 !== 0) || fy % 400 === 0;
+    if (leap && ((m >= 2 && m <= 10) || (m === 1 && d === 29))) diff -= 1;
+    return (330 + diff * 360 / 365) % 360;
+  }
+  window.__seaTodayAngle = todayAngle;
+  var NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'g'); g.id = 'seaToday';
+  var a = todayAngle(new Date()), r = (a - 90) * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
+  function pt(rr) { return (50 + rr * ux).toFixed(3) + ' ' + (50 + rr * uy).toFixed(3); }
+  var ln = document.createElementNS(NS, 'line'); ln.setAttribute('class', 'tln');
+  ln.setAttribute('x1', 50 + 24 * ux); ln.setAttribute('y1', 50 + 24 * uy); ln.setAttribute('x2', 50 + 28.6 * ux); ln.setAttribute('y2', 50 + 28.6 * uy);
+  var tri = document.createElementNS(NS, 'path'); tri.setAttribute('class', 'tpt');
+  var px = -uy, py = ux;   // perpendicular
+  tri.setAttribute('d', 'M ' + pt(30.2) + ' L ' + (50 + 26.6 * ux + 1.6 * px).toFixed(3) + ' ' + (50 + 26.6 * uy + 1.6 * py).toFixed(3) + ' L ' + (50 + 26.6 * ux - 1.6 * px).toFixed(3) + ' ' + (50 + 26.6 * uy - 1.6 * py).toFixed(3) + ' Z');
+  var tl = LANG.today_tl, sl = LANG.today_sl, showSl = false, last = 0;
+  var tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', 50 + 19.5 * ux); tx.setAttribute('y', 50 + 19.5 * uy);
+  tx.textContent = real(tl) ? tl : (tl || 'TODAY');
+  function say() { if (window.__cmpSpeakText && real(tl)) window.__cmpSpeakText(tl, real(sl) ? sl : '', 'today'); }
+  ['mousedown', 'touchstart'].forEach(function (t) { tx.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+  tx.addEventListener('mouseenter', function () { if (Date.now() - last > 600) say(); });
+  tx.addEventListener('click', function (e) { e.stopPropagation(); last = Date.now(); if (sl) { showSl = !showSl; tx.textContent = showSl ? sl : tl; } say(); });
+  g.appendChild(ln); g.appendChild(tri); g.appendChild(tx);
+  svg.insertBefore(g, document.getElementById('seasonal-decorations') ? document.getElementById('seasonal-decorations').nextSibling : frame);
+})();
+</script>
+<!-- cmp-ui2 -->
+<script>
+/* cmp-ui2 (2026-12-10) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__seaUi2) return; window.__seaUi2 = true;
+  var $ = function (id) { return document.getElementById(id); }, de = document.documentElement;
+  var UI = { fullScreen: 'Full Screen', reset: 'Reset', manual: 'User Manual', concept: 'Concept Index', exercises: 'Exercises & Tests', transOn: 'Translations are ON', transOff: 'Translations are OFF', quizOn: 'Turn Quiz ON', quizOff: 'Turn Quiz OFF', random: 'Random Quiz', tipAdd: 'Turn on Translation', tipQuiz: 'and Quiz' };
+  if (window.CONCEPTIONARY_UI_LABELS) Object.keys(UI).forEach(function (k) { if (window.CONCEPTIONARY_UI_LABELS[k]) UI[k] = window.CONCEPTIONARY_UI_LABELS[k]; });
+  var ctl = $('cmpCtl'), menu = $('toolsMenu'), wrap = $('toolsWrap'), tb = $('toolsBtn'); if (!ctl || !menu || !wrap) return;
+  window.__seaQuiz = false; if (window.__seaSyncQuiz) window.__seaSyncQuiz();
+
+  /* ---- the button row: Full Screen | Reset (icon) | States/Transitions | Show All | Tools ---- */
+  var rb = $('reset-btn');
+  if (rb) { rb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.5 5.5 12 10V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-9z"/></svg>'; rb.title = UI.reset; rb.setAttribute('aria-label', UI.reset); }
+  var fs = $('fsBtn'), sa = $('show-all-toggle');
+  [fs, rb, $('mode-btn'), sa, wrap].forEach(function (el) { if (el) ctl.appendChild(el); });
+  var aw = $('audioWrap'); if (aw) ctl.appendChild(aw);
+  if (tb) tb.title = 'User Manual, Translations, Colours, Quiz, Print';
+
+  /* ---- the Tools menu ---- */
+  function mk(id, text, title, fn) { var b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.title = title || ''; b.addEventListener('click', function (e) { e.stopPropagation(); fn(b); }); return b; }
+  function closeMenu() { menu.classList.remove('active'); }
+  var concept = mk('conceptBtn', UI.concept, 'Open the Conceptionary index of concepts', function () { closeMenu(); window.open('https://conceptionary.github.io/conceptionary-app/', '_blank', 'noopener'); });
+  var cyc = $('auCycle');
+  var trans = mk('transBtn', UI.transOff, 'Translations ON: each word is also spoken in the source language', function () { if (cyc) cyc.click(); syncTrans(); });
+  function syncTrans() { var on = cyc && /\+/.test(cyc.textContent), t = on ? UI.transOn : UI.transOff; if (trans.textContent !== t) trans.textContent = t; }
+  if (cyc) new MutationObserver(syncTrans).observe(cyc, { childList: true, characterData: true, subtree: true }); syncTrans(); setTimeout(syncTrans, 300);
+  var cb0 = $('colourBtn'), cb = cb0.cloneNode(true); cb0.parentNode.replaceChild(cb, cb0);   /* the old three-scheme handler is replaced */
+  var SCH = [['Black', 'night', 'bk'], ['White', '', 'wh'], ['Sky Blue', '', 'sk'], ['Night', 'night', '']], ci = 0;
+  function applyScheme(i) {
+    var s = SCH[i]; if (s[1]) de.setAttribute('data-scheme', s[1]); else de.removeAttribute('data-scheme');
+    de.removeAttribute('data-bk'); de.removeAttribute('data-wh'); de.removeAttribute('data-sk'); if (s[2] === 'sk') de.setAttribute('data-sk', '1'); if (s[2] === 'bk') de.setAttribute('data-bk', '1'); if (s[2] === 'wh') de.setAttribute('data-wh', '1');
+  }
+  cb.textContent = 'Colours: ' + SCH[0][0]; applyScheme(0);
+  cb.addEventListener('click', function (e) { e.stopPropagation(); ci = (ci + 1) % SCH.length; applyScheme(ci); cb.textContent = 'Colours: ' + SCH[ci][0]; });
+  window.addEventListener('beforeprint', function () { applyScheme(1); });   /* paper is always printed on white */
+  window.addEventListener('afterprint', function () { applyScheme(ci); });
+  var quizB = mk('quizBtn', UI.quizOn, 'Turn the Quiz on or off', function () {
+    window.__seaQuiz = !window.__seaQuiz; quizB.textContent = window.__seaQuiz ? UI.quizOff : UI.quizOn; if (window.__seaSyncQuiz) window.__seaSyncQuiz();
+  });
+  var rq = mk('randomQuizBtn', UI.random, 'Quiz me on a word I have not learned yet', function () {
+    closeMenu(); if (!window.__seaQuiz) { window.__seaQuiz = true; quizB.textContent = UI.quizOff; if (window.__seaSyncQuiz) window.__seaSyncQuiz(); }
+    if (window.__seaQuizApi) window.__seaQuizApi.random();
+  });
+  var order = [$('manualBtn'), concept, $('exercisesBtn'), trans, cb, quizB, rq, $('display-mode-toggle'), $('filter-btn'), $('printBtn')];
+  order.forEach(function (el) { if (el) menu.appendChild(el); });
+  var ts = $('textSizeBtn'); if (ts) menu.appendChild(ts);
+  ['display-mode-toggle', 'filter-btn'].forEach(function (id) { var b = $(id); if (b) { b.classList.remove('tb'); b.addEventListener('click', function () { /* stays open */ }); } });
+  var rbReset = $('reset-btn');
+  if (rbReset) rbReset.addEventListener('click', function () { var ci2 = $('cmpInfo'); if (ci2) { ci2.style.left = ''; ci2.style.top = ''; } rearm(); });
+
+  /* ---- the title box: top-left by default, click-drag-and-drop anywhere (a click still changes its language) ---- */
+  (function () {
+    var info = $('cmpInfo'), page = document.querySelector('.a4-page'); if (!info || !page) return;
+    var st = null, swallow = false;
+    info.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = info.getBoundingClientRect(), p = page.getBoundingClientRect();
+      st = { id: e.pointerId, x0: e.clientX, y0: e.clientY, l0: r.left - p.left, t0: r.top - p.top, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      var dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+      if (!st.moved && Math.hypot(dx, dy) < 5) return;
+      if (!st.moved) { st.moved = true; info.classList.add('dragging'); try { info.setPointerCapture(st.id); } catch (er) {} }
+      var p = page.getBoundingClientRect(), r = info.getBoundingClientRect();
+      var l = Math.max(0, Math.min(p.width - r.width, st.l0 + dx)), t = Math.max(0, Math.min(p.height - r.height, st.t0 + dy));
+      info.style.left = (l / p.width * 100) + '%'; info.style.top = (t / p.height * 100) + '%'; e.preventDefault();
+    }, { passive: false });
+    function end(e) { if (!st || (e && e.pointerId !== st.id)) return; if (st.moved) { swallow = true; setTimeout(function () { swallow = false; }, 0); } info.classList.remove('dragging'); st = null; }
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+    info.addEventListener('click', function (e) { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+
+  /* ---- the Tools tip: once the sun has been all the way round ---- */
+  var tip = document.createElement('div'); tip.id = 'seaTip'; tip.setAttribute('role', 'status'); tip.innerHTML = '<b></b><b></b><i>▼</i>'; document.body.appendChild(tip);
+  var tbs = tip.getElementsByTagName('b'); tbs[0].textContent = UI.tipAdd; tbs[1].textContent = UI.tipQuiz;
+  var seen = {}, done = false, shown = false, timers = [];
+  function place() {
+    var r = tb.getBoundingClientRect(); tip.classList.add('on'); tip.style.left = '0px'; tip.style.top = '0px';
+    var w = tip.offsetWidth, ht = tip.offsetHeight;
+    tip.style.left = Math.round(Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - w / 2))) + 'px'; tip.style.top = Math.round(Math.max(4, r.top - ht - 14)) + 'px';
+  }
+  function clearT() { timers.forEach(clearTimeout); timers = []; }
+  function shake() { tip.classList.remove('shake'); void tip.offsetWidth; tip.classList.add('shake'); }
+  function hide() { tip.classList.remove('on', 'fade', 'shake'); shown = false; clearT(); tb.classList.remove('sea-tipring'); }
+  function show() { if (shown || done) return; shown = done = true; place(); tb.classList.add('sea-tipring'); clearT(); [[3000, shake], [6000, shake], [10000, function () { tip.classList.add('fade'); }], [10850, hide]].forEach(function (a) { timers.push(setTimeout(a[1], a[0])); }); }
+  function rearm() { hide(); done = false; seen = {}; }
+  tip.addEventListener('click', hide);
+  document.addEventListener('click', function (e) { if (shown && (e.target === tb || tb.contains(e.target))) hide(); }, true);
+  window.addEventListener('resize', function () { if (shown) place(); });
+  var di = $('direction-indicator');   /* the needle: count the 45-degree sectors it has visited, read from "word (123 deg)" */
+  if (di) new MutationObserver(function () {
+    var m = /\((\d+(?:\.\d+)?)\s*\u00b0\)/.exec(di.textContent); if (!m) return;
+    seen[Math.floor(((parseFloat(m[1]) % 360) + 360) % 360 / 45)] = 1; if (!done && Object.keys(seen).length >= 8) setTimeout(show, 250);
+  }).observe(di, { childList: true, characterData: true, subtree: true });
 })();
 </script>
 </body>
