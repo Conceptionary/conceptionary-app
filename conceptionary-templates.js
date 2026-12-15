@@ -6,7 +6,7 @@
    A link whose file does not exist in the repo is hidden automatically on the live site.
    (c) 2026 Alan William Preston */
 /* Shown after an Update so you can see the phone has the latest list. Change it whenever this list changes. */
-window.CONCEPTIONARY_LIST_DATE = '2026-12-09';
+window.CONCEPTIONARY_LIST_DATE = '2026-12-16';
 window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
   { name: 'Single Line', items: [
     { id: 'VL',      label: 'Vertical Line (VL)',         rom: 'ROM-VL-Generic',      log: 'LOG-VL-Generic' },
@@ -73,6 +73,7 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
      'intro' puts the big "Example templates" heading above the first group; 'anchor' is the id the top link jumps to. */
   { name: 'Indonesian for English speakers', intro: 'Example templates', anchor: 'examples', items: [
     { id: 'EX-ID-TDL', label: 'Daily Tidal Cycle (CR-TDL)',  rom: 'ROM-CR-TDL-ID-EN', log: null },
+    { id: 'EX-ID-TML', label: 'Monthly Tidal Cycle (CR-TML)', rom: 'ROM-CR-TML-ID-EN', log: null },
     { id: 'EX-ID-MOY', label: 'Months of the Year (CR-MOY)', rom: 'ROM-CR-MOY-ID-EN', log: null },
     { id: 'EX-ID-DOW', label: 'Days of the Week (CR-DOW)',   rom: 'ROM-CR-DOW-ID-EN', log: null },
     { id: 'EX-ID-RICE', label: 'Rice Growing Cycle (CR-RICE)', rom: 'ROM-CR-RICE-ID-EN', log: null },
@@ -81,19 +82,25 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
     { id: 'EX-ID-CMP', label: 'Navigational Compass (CR-CMP)', rom: 'ROM-CR-CMP-ID-EN', log: null },
     { id: 'EX-ID-DAY', label: 'Parts of the Day (CR-DAY)', rom: 'ROM-CR-DAY-ID-EN', log: null },
     { id: 'EX-ID-CLK', label: 'The Clock (CR-CLK)', rom: 'ROM-CR-CLK-ID-EN', log: null },
+    { id: 'EX-ID-TTT', label: 'Telling the Time (CR-TTT)', rom: 'ROM-CR-TTT-ID-EN', log: null },
+    { id: 'EX-ID-MEN', label: 'Menstrual Cycle (CR-MEN)', rom: 'ROM-CR-MEN-ID-EN', log: null },
     { id: 'EX-ID-H2O', label: 'States and Transitions of H2O (GTCV)', rom: 'ROM-GTCV-H2O-ID-EN', log: null },
 	{ id: 'EX-ID-CAL-N', label: 'Calendar, Northern Indonesia (CR-CAL-N)', rom: 'ROM-CR-CAL-N-ID-EN', log: null },
     { id: 'EX-ID-CAL-S', label: 'Calendar, Southern Indonesia (CR-CAL-S)', rom: 'ROM-CR-CAL-S-ID-EN', log: null }
-	
+
   ]},
   { name: 'Japanese for English speakers', items: [
     { id: 'EX-JA-TDL', label: 'Daily Tidal Cycle (CR-TDL)',  rom: null, log: 'LOG-CR-TDL-JA-EN' },
+    { id: 'EX-JA-TML', label: 'Monthly Tidal Cycle (CR-TML)', rom: null, log: 'LOG-CR-TML-JA-EN' },
     { id: 'EX-JA-MOY', label: 'Months of the Year (CR-MOY)', rom: null, log: 'LOG-CR-MOY-JA-EN' },
+    { id: 'EX-JA-DOW', label: 'Days of the Week (CR-DOW)', rom: null, log: 'LOG-CR-DOW-JA-EN' },
     { id: 'EX-JA-RICE', label: 'Rice Growing Cycle (CR-RICE)', rom: null, log: 'LOG-CR-RICE-JA-EN' },
     { id: 'EX-JA-SW', label: 'Driving Directions (CR-SW)', rom: null, log: 'LOG-CR-SW-JA-EN' },
     { id: 'EX-JA-CMP', label: 'Navigational Compass (CR-CMP)', rom: null, log: 'LOG-CR-CMP-JA-EN' },
     { id: 'EX-JA-DAY', label: 'Parts of the Day (CR-DAY)', rom: null, log: 'LOG-CR-DAY-JA-EN' },
     { id: 'EX-JA-CLK', label: 'The Clock (CR-CLK)', rom: null, log: 'LOG-CR-CLK-JA-EN' },
+    { id: 'EX-JA-TTT', label: 'Telling the Time (CR-TTT)', rom: null, log: 'LOG-CR-TTT-JA-EN' },
+    { id: 'EX-JA-MEN', label: 'Menstrual Cycle (CR-MEN)', rom: null, log: 'LOG-CR-MEN-JA-EN' },
     { id: 'EX-JA-H2O', label: 'States and Transitions of H2O (GTCV)', rom: null, log: 'LOG-GTCV-H2O-JA-EN' },
 	{ id: 'EX-JA-CAL', label: 'Calendar, Northern Hemisphere (CR-CAL)', rom: null, log: 'LOG-CR-CAL-N-JA-EN' }
   ]},
