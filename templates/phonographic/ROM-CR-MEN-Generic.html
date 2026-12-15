@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-12-15 @ 10:26 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-16 @ 11:27 a.m. (Mangawhai, NZ) -->
 <html lang="en" class="no-quiz" data-scheme="night" data-bk="1">
 <head>
     <meta charset="UTF-8">
@@ -540,7 +540,8 @@ html[data-sk] .title-box, html[data-sk] .drag-instruction { background: rgba(255
 html[data-sk] .textBox div { color: #0b2e4f !important; } html[data-sk] .textBox.learned div { color: #0b5c27 !important; }
 html[data-sk] .watermark { color: #0b2e4f !important; }
 html[data-sk] .day-marker { stroke: #0b3c5d !important; } html[data-sk] .circle-path { stroke: #0b3c5d !important; } html[data-sk] .compass-circle { stroke: #0b3c5d !important; } html[data-sk] .degree-label { fill: #0b2e4f !important; } html[data-sk] .degree-marker, html[data-sk] .major-marker { stroke: #0b3c5d !important; }
-html #draggableFrame, html #draggableFrame:hover, html #draggableFrame.dragging { filter: drop-shadow(0 0 1.2px rgba(255,200,235,.9)) !important; }\nhtml[data-bk] .day-marker { stroke: #bbb !important; } html[data-bk] .circle-path { stroke: #fff !important; } html[data-bk] .compass-circle { stroke: #fff !important; } html[data-bk] .degree-label { fill: #ddd !important; } html[data-bk] .degree-marker { stroke: #888 !important; } html[data-bk] .major-marker { stroke: #ddd !important; }
+html #draggableFrame, html #draggableFrame:hover, html #draggableFrame.dragging { filter: drop-shadow(0 0 1.2px rgba(255,200,235,.9)) !important; }
+html[data-bk] .day-marker { stroke: #bbb !important; } html[data-bk] .circle-path { stroke: #fff !important; } html[data-bk] .compass-circle { stroke: #fff !important; } html[data-bk] .degree-label { fill: #ddd !important; } html[data-bk] .degree-marker { stroke: #888 !important; } html[data-bk] .major-marker { stroke: #ddd !important; }
 /* White (printed) */
 html[data-wh] body { background: #fff !important; }
 html[data-wh] .a4-page { background: #fff !important; border-color: #000 !important; }
@@ -1637,6 +1638,16 @@ html[data-wh] .a4-page { background: #fff !important; border-color: #000 !import
         }
         function describe() { return st.mode === 0 ? 'Audio: hear the target language (' + tlName() + '), then the source language (' + slName() + ')' : st.mode === 1 ? 'Audio: target language (' + tlName() + ') only' : 'Audio: silent'; }
 
+        var FEM = ['female','woman','zira','hazel','susan','samantha','karen','moira','tessa','victoria','fiona','serena','allison','ava','kate','jenny','aria','libby','sonia','natasha','clara','emma','michelle','nanami','haruka','ayumi','sayaka','kyoko','o-ren','mizuki','ayaka','shiori','gadis','damayanti','google bahasa','google \u65e5\u672c\u8a9e','google us english','google uk english female'];
+        var MAL = ['male','david','mark','george','james','richard','ravi','alex','daniel','fred','guy','ryan','ichiro','keita','otoya','takumi','naoki','andika','ardi','arief','rizki','google uk english male'];
+        function voiceGender(name) {
+            var n = String(name || '').toLowerCase(), F = (window.LANG && LANG.voice_female) || FEM, M = (window.LANG && LANG.voice_male) || MAL, i;
+            if (/\bfemale\b/.test(n)) return 8;
+            if (/\bmale\b/.test(n)) return -8;
+            for (i = 0; i < F.length; i++) if (n.indexOf(String(F[i]).toLowerCase()) >= 0) return 8;
+            for (i = 0; i < M.length; i++) if (n.indexOf(String(M[i]).toLowerCase()) >= 0) return -8;
+            return 0;
+        }
         function pickVoice(code) {
             var vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
             if (!code) return null;
@@ -1645,6 +1656,7 @@ html[data-wh] .a4-page { background: #fff !important; border-color: #000 !import
                 var l = (v.lang || '').toLowerCase().replace('_', '-');
                 if (l !== c && ({ 'in': 'id', 'iw': 'he', 'ji': 'yi' }[l.split('-')[0]] || l.split('-')[0]) !== base) return;   /* Android's old language codes */
                 var s = (l === c ? 4 : 0) + (/natural|neural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+                s += voiceGender(v.name);   /* men-ui2: prefer a female voice where the device has one */
                 if (s > bs) { best = v; bs = s; }
             });
             return best;
