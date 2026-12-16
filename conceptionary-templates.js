@@ -84,6 +84,7 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
     { id: 'EX-ID-CLK', label: 'The Clock (CR-CLK)', rom: 'ROM-CR-CLK-ID-EN', log: null },
     { id: 'EX-ID-TTT', label: 'Telling the Time (CR-TTT)', rom: 'ROM-CR-TTT-ID-EN', log: null },
     { id: 'EX-ID-MEN', label: 'Menstrual Cycle (CR-MEN)', rom: 'ROM-CR-MEN-ID-EN', log: null },
+    { id: 'EX-ID-LUN', label: 'Lunar Cycle (CR-LUN)', rom: 'ROM-CR-LUN-ID-EN', log: null },
     { id: 'EX-ID-H2O', label: 'States and Transitions of H2O (GTCV)', rom: 'ROM-GTCV-H2O-ID-EN', log: null },
 	{ id: 'EX-ID-CAL-N', label: 'Calendar, Northern Indonesia (CR-CAL-N)', rom: 'ROM-CR-CAL-N-ID-EN', log: null },
     { id: 'EX-ID-CAL-S', label: 'Calendar, Southern Indonesia (CR-CAL-S)', rom: 'ROM-CR-CAL-S-ID-EN', log: null }
@@ -101,6 +102,7 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
     { id: 'EX-JA-CLK', label: 'The Clock (CR-CLK)', rom: null, log: 'LOG-CR-CLK-JA-EN' },
     { id: 'EX-JA-TTT', label: 'Telling the Time (CR-TTT)', rom: null, log: 'LOG-CR-TTT-JA-EN' },
     { id: 'EX-JA-MEN', label: 'Menstrual Cycle (CR-MEN)', rom: null, log: 'LOG-CR-MEN-JA-EN' },
+    { id: 'EX-JA-LUN', label: 'Lunar Cycle (CR-LUN)', rom: null, log: 'LOG-CR-LUN-JA-EN' },
     { id: 'EX-JA-H2O', label: 'States and Transitions of H2O (GTCV)', rom: null, log: 'LOG-GTCV-H2O-JA-EN' },
 	{ id: 'EX-JA-CAL', label: 'Calendar, Northern Hemisphere (CR-CAL)', rom: null, log: 'LOG-CR-CAL-N-JA-EN' }
   ]},
