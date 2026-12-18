@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!-- vl-ui2 -->
 <!-- gtcv-ui3 -->
-<!-- cal-cr --><!-- cal-cr2 -->
-<!-- Last updated: 2026-12-11 @ 11:27 a.m. -->
+<!-- cal-cr --><!-- cal-jfix --><!-- cal-cr2 -->
+<!-- Last updated: 2026-12-19 @ 12:25 p.m. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1594,7 +1594,8 @@ document.addEventListener('DOMContentLoaded', init);
       if (phone.matches || g) { x0 -= 1.5; x1 += 1.5; y0 -= 1.5; y1 += 1.5; }   /* the view box is centred on the ring AND its words, so a long word on one side does not shrink the ring on the other */
       var rsv = 0; if (window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches) { var sr = svg.getBoundingClientRect(), tp = 1e9; ['toggleFullscreen', 'resetBtn', 'showAllBtn', 'toolsButton'].forEach(function (id) { var b = document.getElementById(id); if (b && b.offsetParent) tp = Math.min(tp, b.getBoundingClientRect().top); }); if (tp < 1e9) rsv = Math.max(0, Math.min(ch * 0.4, sr.bottom - tp + 6)); }   /* cal-cr2 */
       var chA = ch - rsv, vw = Math.max(x1 - x0, (y1 - y0) * cw / chA), vh = vw * ch / cw, vb = ((x0 + x1) / 2 - vw / 2) + ' ' + ((y0 + y1) / 2 - (vw * chA / cw) / 2) + ' ' + vw + ' ' + vh;
-      if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
+      var ov = (svg.getAttribute('viewBox') || '').split(' ').map(Number), nv = vb.split(' ').map(Number);
+      if (ov.length !== 4 || ov.some(isNaN) || nv.some(function (v, k) { return Math.abs(v - ov[k]) > 0.01 * nv[2]; })) svg.setAttribute('viewBox', vb);   /* cal-jfix: a change under 1 percent is ignored */
     } finally { busy = false; }
   }
   function soon() { cancelAnimationFrame(pend); pend = requestAnimationFrame(fit); }
@@ -2664,11 +2665,10 @@ document.addEventListener('DOMContentLoaded', init);
     window.__calDeclutter = function () {
       if (!window.CONCEPTIONARY_DECLUTTER || busy) return; busy = true;
       try {
-        var m = svg.getScreenCTM(); if (!m) return; var inv = m.inverse();
-        function rectOf(el) { var r = el.getBoundingClientRect(); if (!r.width || !r.height) return null; var a = new DOMPoint(r.left, r.top).matrixTransform(inv), b = new DOMPoint(r.right, r.bottom).matrixTransform(inv); return { l: Math.min(a.x, b.x), t: Math.min(a.y, b.y), r: Math.max(a.x, b.x), b: Math.max(a.y, b.y) }; }
+        function rectOf(el) { var q; try { q = el.getBBox(); } catch (e) { return null; } if (!q.width || !q.height) return null; return { l: q.x, t: q.y, r: q.x + q.width, b: q.y + q.height }; }   /* cal-jfix: user units, not screen pixels, so the result does not depend on the view box */
         var els = Array.prototype.slice.call(document.querySelectorAll('#showAllLayer > *, #learnedLayer > *')), items = [];
-        els.forEach(function (el) { var r = rectOf(el); if (!r) return; var dx = el.__dx || 0, dy = el.__dy || 0; items.push({ el: el, l: r.l - dx, t: r.t - dy, r: r.r - dx, b: r.b - dy, dx: 0, dy: 0 }); });
-        var fixed = []; ['today-label'].forEach(function (id) { var e = $(id), r = e && e.getBoundingClientRect().width ? rectOf(e) : null; if (r) fixed.push(r); });
+        els.forEach(function (el) { var r = rectOf(el); if (!r) return; items.push({ el: el, l: r.l, t: r.t, r: r.r, b: r.b, dx: 0, dy: 0 }); });
+        var fixed = []; ['today-label'].forEach(function (id) { var e = $(id), r = e ? rectOf(e) : null; if (r) fixed.push(r); });
         var G = 0.6, RR = 40 + 1.4;
         for (var pass = 0; pass < 120; pass++) {
           var moved = false;
@@ -2695,6 +2695,7 @@ document.addEventListener('DOMContentLoaded', init);
           if (!moved) break;
         }
         items.forEach(function (it) {
+          var ox0 = it.el.__dx || 0, oy0 = it.el.__dy || 0; if (Math.abs(it.dx - ox0) < 0.6 && Math.abs(it.dy - oy0) < 0.6 && (it.el.__dset)) { it.dx = ox0; it.dy = oy0; } it.el.__dset = 1;   /* cal-jfix */
           var dx = Math.round(it.dx * 20) / 20, dy = Math.round(it.dy * 20) / 20, tr = (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) ? null : 'translate(' + dx + ' ' + dy + ')';
           if ((it.el.__dx || 0) === dx && (it.el.__dy || 0) === dy) return;
           it.el.__dx = dx; it.el.__dy = dy; if (tr) it.el.setAttribute('transform', tr); else it.el.removeAttribute('transform');
