@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-12-20 @ 4.10 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-20 @ 6.23 p.m. (Mangawhai, NZ) -->
 <html lang="en" data-mode="adult">
 <head>
 <meta charset="UTF-8">
@@ -22,16 +22,16 @@ a{color:var(--accent)}
 html[data-mode="junior"] .btn{border-radius:14px;border-width:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:var(--pad)}
 .muted{color:var(--muted)}
-header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;min-height:64px;padding:8px 24px;background:#fff;border-bottom:1px solid var(--line)}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-height:64px;padding:8px 24px;background:#fff;border-bottom:1px solid var(--line)}
 .brand{font-weight:700;font-size:1.25rem}
 .top nav{display:flex;gap:16px}
 .top nav a{color:var(--muted);text-decoration:none}
 .chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
 .grow{flex:1}
 .seg{display:flex;border:1px solid var(--accent);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:#fff;color:var(--accent);padding:8px 14px;min-height:var(--tap)}
+.seg button{border:0;background:#fff;color:var(--accent);padding:8px 11px;min-height:var(--tap)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.slot{border:1px dashed #8a857a;border-radius:8px;padding:10px 14px;color:var(--muted)}
+.slot{border:1px dashed #8a857a;border-radius:8px;padding:8px 10px;color:var(--muted)}
 main{max-width:1280px;margin:0 auto;padding:20px 24px 12px;display:flex;flex-direction:column;gap:20px}
 .stages{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .stages li{flex:1 1 140px}
@@ -80,6 +80,20 @@ footer{max-width:1280px;margin:0 auto;padding:12px 24px 28px;display:flex;justif
 .narrowTip{display:none}
 @media (max-width:700px){.narrowTip{display:block}}
 .visually{position:absolute;left:-9999px}
+ruby{ruby-position:under}
+rt{font-size:.58em;color:var(--muted);font-weight:400;line-height:1.1;padding:0 .35em}
+.gw{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;border-bottom:2px dotted var(--accent);cursor:help;min-height:0;border-radius:0}
+.glossLine{min-height:1.5em;color:var(--accent);font-weight:600}
+.en{background:#f6f4ee;border-radius:8px;padding:8px 12px;font-style:italic}
+.bank button .sub{display:block;font-size:.72em;color:var(--muted);font-weight:400}
+.lvl button{padding:8px 10px}
+.glossU{line-height:2.4}
+.slot{white-space:nowrap}
+#pin{position:absolute;display:none;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent);pointer-events:none}
+#placeLayer{position:absolute;left:0;top:0;right:0;height:84%;display:none;cursor:crosshair;background:rgba(35,79,166,.07);touch-action:manipulation}
+#placeLayer.on{display:block}
+.placeMsg{font-weight:600}
+select{min-height:var(--tap);padding:6px 10px;border:1px solid var(--ink);border-radius:8px;background:#fff;max-width:100%}
 @media (max-width:980px){
  .layout{grid-template-columns:minmax(0,1fr)}
  .lower{grid-template-columns:minmax(0,1fr)}
@@ -101,6 +115,11 @@ footer{max-width:1280px;margin:0 auto;padding:12px 24px 28px;display:flex;justif
   <button type="button" id="modeJunior" aria-pressed="false">Younger</button>
   <button type="button" id="modeAdult" aria-pressed="true">Adult</button>
  </div>
+ <div class="seg lvl" role="group" aria-label="My level in this language" title="How much help with meaning you want">
+  <button type="button" id="lvlB" aria-pressed="false">Beginner</button>
+  <button type="button" id="lvlI" aria-pressed="true">Intermediate</button>
+  <button type="button" id="lvlA" aria-pressed="false">Advanced</button>
+ </div>
  <button type="button" class="btn" id="nbBtn">My notebook (<span id="nbCount">0</span>)</button>
  <div class="slot small" title="Reserved for a later teacher view. It will read the same saved records as My notebook.">Teacher view: reserved</div>
 </header>
@@ -111,7 +130,7 @@ footer{max-width:1280px;margin:0 auto;padding:12px 24px 28px;display:flex;justif
    <li><button type="button" data-stage="explore">1 Explore</button></li>
    <li><button type="button" disabled title="Coming next">2 Notice</button></li>
    <li><button type="button" data-stage="cloze" aria-current="step">3 Cloze</button></li>
-   <li><button type="button" disabled title="Coming next">4 Listen and place</button></li>
+   <li><button type="button" data-stage="listen">4 Listen and place</button></li>
    <li><button type="button" disabled title="Coming next">5 Speak</button></li>
    <li><button type="button" disabled title="Coming next">6 Review</button></li>
   </ol>
@@ -123,7 +142,9 @@ footer{max-width:1280px;margin:0 auto;padding:12px 24px 28px;display:flex;justif
    <div class="frameHead"><strong>Template</strong><span class="muted small" id="frameName"></span></div>
    <div class="frameWrap" id="frameWrap">
     <iframe id="tpl" title="Conceptionary template" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    <div id="placeLayer" role="presentation"></div>
     <div id="ring" aria-hidden="true"></div>
+    <div id="pin" aria-hidden="true"></div>
    </div>
    <p class="muted small" id="frameNote" style="margin:8px 0 0" role="status"></p>
    <p class="muted small narrowTip" style="margin:6px 0 0">On a phone, turn it sideways or press Full Screen in the template for a bigger view.</p>
@@ -180,15 +201,288 @@ footer{max-width:1280px;margin:0 auto;padding:12px 24px 28px;display:flex;justif
   "pair": "Indonesian to English",
   "audio_lang": "id-ID",
   "cloze": [
-   {"id":"h2o-c1","text":"Es di gelas itu mulai ___ karena udara panas.","answers":["meleleh","mencair"],"word":"meleleh","sl":"melting","kind":"transition","bank":["meleleh","membeku","menguap"],"note":"Mencair (thawing out) is also right. It sits earlier on the curve than meleleh (melting).","review":"awaiting"},
-   {"id":"h2o-c2","text":"Kecilkan apinya! Airnya sudah ___.","answers":["mendidih pelan"],"word":"mendidih pelan","sl":"simmering","kind":"transition","bank":["mendidih pelan","mencair","menguap","membeku"],"note":"Mendidih pelan is simmering. Mendidih, boiling, comes a little later on the curve.","review":"awaiting"},
-   {"id":"h2o-c3","text":"Setelah semalam di freezer, air di botol itu ___.","answers":["membeku"],"word":"membeku","sl":"freezing up","kind":"transition","bank":["membeku","mencair","memanas"],"note":"Membeku is freezing up, near the cold end on the cooling side.","review":"awaiting"},
-   {"id":"h2o-c4","text":"Bayi tidak boleh mandi dengan air panas. Pakai air ___.","answers":["hangat kuku","air hangat kuku"],"word":"air hangat kuku","sl":"lukewarm water","kind":"state","bank":["hangat kuku","sedingin es","panas sekali"],"note":"Air hangat kuku is lukewarm water. It appears on both sides of the curve, warming and cooling.","review":"awaiting"}
+   {
+    "id": "h2o-c1",
+    "text": "Es di gelas itu mulai ___ karena udara panas.",
+    "answers": [
+     "meleleh",
+     "mencair"
+    ],
+    "word": "meleleh",
+    "sl": "melting",
+    "kind": "transition",
+    "bank": [
+     "meleleh",
+     "membeku",
+     "menguap"
+    ],
+    "note": "Mencair (thawing out) is also right. It sits earlier on the curve than meleleh (melting).",
+    "review": "awaiting",
+    "gloss": {
+     "es": "ice",
+     "di": "in, at",
+     "gelas": "glass",
+     "itu": "that",
+     "mulai": "to start",
+     "karena": "because",
+     "udara": "air, weather",
+     "panas": "hot"
+    },
+    "en": "The ice in that glass is starting to melt because the air is hot.",
+    "bank_en": [
+     "melting",
+     "freezing up",
+     "evaporating"
+    ],
+    "audio": "audio/id/h2o-c1.mp3"
+   },
+   {
+    "id": "h2o-c2",
+    "text": "Kecilkan apinya! Airnya sudah ___.",
+    "answers": [
+     "mendidih pelan"
+    ],
+    "word": "mendidih pelan",
+    "sl": "simmering",
+    "kind": "transition",
+    "bank": [
+     "mendidih pelan",
+     "mencair",
+     "menguap",
+     "membeku"
+    ],
+    "note": "Mendidih pelan is simmering. Mendidih, boiling, comes a little later on the curve.",
+    "review": "awaiting",
+    "gloss": {
+     "kecilkan": "make it smaller (turn it down)",
+     "apinya": "the flame",
+     "airnya": "the water",
+     "sudah": "already"
+    },
+    "en": "Turn the heat down! The water is already simmering.",
+    "bank_en": [
+     "simmering",
+     "thawing out",
+     "evaporating",
+     "freezing up"
+    ],
+    "audio": "audio/id/h2o-c2.mp3"
+   },
+   {
+    "id": "h2o-c3",
+    "text": "Setelah semalam di freezer, air di botol itu ___.",
+    "answers": [
+     "membeku"
+    ],
+    "word": "membeku",
+    "sl": "freezing up",
+    "kind": "transition",
+    "bank": [
+     "membeku",
+     "mencair",
+     "memanas"
+    ],
+    "note": "Membeku is freezing up, near the cold end on the cooling side.",
+    "review": "awaiting",
+    "gloss": {
+     "setelah": "after",
+     "semalam": "all night",
+     "di": "in, at",
+     "freezer": "freezer",
+     "air": "water",
+     "botol": "bottle",
+     "itu": "that"
+    },
+    "en": "After a night in the freezer, the water in that bottle has frozen.",
+    "bank_en": [
+     "freezing up",
+     "thawing out",
+     "heating up"
+    ],
+    "audio": "audio/id/h2o-c3.mp3"
+   },
+   {
+    "id": "h2o-c4",
+    "text": "Bayi tidak boleh mandi dengan air panas. Pakai air ___.",
+    "answers": [
+     "hangat kuku",
+     "air hangat kuku"
+    ],
+    "word": "air hangat kuku",
+    "sl": "lukewarm water",
+    "kind": "state",
+    "bank": [
+     "hangat kuku",
+     "sedingin es",
+     "panas sekali"
+    ],
+    "note": "Air hangat kuku is lukewarm water. It appears on both sides of the curve, warming and cooling.",
+    "review": "awaiting",
+    "gloss": {
+     "bayi": "baby",
+     "tidak": "not",
+     "boleh": "allowed to",
+     "mandi": "to bathe",
+     "dengan": "with",
+     "air": "water",
+     "panas": "hot",
+     "pakai": "use"
+    },
+    "en": "Babies must not bathe in hot water. Use lukewarm water.",
+    "bank_en": [
+     "lukewarm",
+     "ice-cold",
+     "scalding hot"
+    ],
+    "audio": "audio/id/h2o-c4.mp3"
+   }
   ],
   "beyond": [
-   {"id":"h2o-b1","requires":["partner"],"text":"Ask someone how to say it: Bagaimana mengatakan 'slush' dalam Bahasa Indonesia?"},
-   {"id":"h2o-b2","requires":["partner"],"text":"Ask someone what a word means: Apa artinya 'meleleh'?"},
-   {"id":"h2o-b3","requires":["immersed"],"text":"Next time you see ice melting or a pot starting to boil, say out loud in Indonesian what is happening."}
+   {
+    "id": "h2o-b1",
+    "requires": [
+     "partner"
+    ],
+    "text": "Ask someone how to say it: Bagaimana mengatakan 'slush' dalam Bahasa Indonesia?"
+   },
+   {
+    "id": "h2o-b2",
+    "requires": [
+     "partner"
+    ],
+    "text": "Ask someone what a word means: Apa artinya 'meleleh'?"
+   },
+   {
+    "id": "h2o-b3",
+    "requires": [
+     "immersed"
+    ],
+    "text": "Next time you see ice melting or a pot starting to boil, say out loud in Indonesian what is happening."
+   }
+  ],
+  "listen_note": "The left side of the curve is warming up. The right side is cooling down. The top is steam.",
+  "audio_note": "Provisional machine voice (eSpeak NG). Replace with a native speaker recording.",
+  "listen": [
+   {
+    "id": "h2o-l1",
+    "kind": "state",
+    "side": "warming",
+    "text": "Air di panci baru dipanaskan. Sekarang airnya suam.",
+    "en": "The water in the pot has just been heated. Now the water is tepid.",
+    "word": "air suam",
+    "sl": "tepid water",
+    "audio": "audio/id/h2o-l1.mp3",
+    "gloss": {
+     "air": "water",
+     "di": "in, at",
+     "panci": "pot",
+     "baru": "just",
+     "dipanaskan": "was heated",
+     "sekarang": "now",
+     "airnya": "the water",
+     "suam": "tepid"
+    },
+    "cue": "Baru dipanaskan means has just been heated, so the water is warming up. That is the left side of the curve.",
+    "note": "Suam is tepid: a little warmer than cool. It sits on both sides of the curve.",
+    "review": "awaiting"
+   },
+   {
+    "id": "h2o-l2",
+    "kind": "state",
+    "side": "cooling",
+    "text": "Air mandi tadi panas sekali. Sekarang airnya sudah suam.",
+    "en": "The bath water was very hot earlier. Now the water is already tepid.",
+    "word": "air suam",
+    "sl": "tepid water",
+    "audio": "audio/id/h2o-l2.mp3",
+    "gloss": {
+     "air": "water",
+     "mandi": "bath",
+     "tadi": "earlier",
+     "panas": "hot",
+     "sekali": "very",
+     "sekarang": "now",
+     "airnya": "the water",
+     "sudah": "already",
+     "suam": "tepid"
+    },
+    "cue": "Tadi panas sekali means it was very hot earlier, so the water is cooling down. That is the right side of the curve.",
+    "note": "The same word, suam, but now the water is cooling, so it sits on the right side.",
+    "review": "awaiting"
+   },
+   {
+    "id": "h2o-l3",
+    "kind": "transition",
+    "text": "Es di gelas itu meleleh.",
+    "en": "The ice in that glass is melting.",
+    "word": "meleleh",
+    "sl": "melting",
+    "audio": "audio/id/h2o-l3.mp3",
+    "gloss": {
+     "es": "ice",
+     "di": "in, at",
+     "gelas": "glass",
+     "itu": "that",
+     "meleleh": "melting"
+    },
+    "note": "Meleleh is melting. It is near the left end, where ice is just starting to change.",
+    "review": "awaiting"
+   },
+   {
+    "id": "h2o-l4",
+    "kind": "state",
+    "side": "warming",
+    "text": "Airnya sudah mendidih.",
+    "en": "The water is already boiling.",
+    "word": "air mendidih",
+    "sl": "boiling water",
+    "audio": "audio/id/h2o-l4.mp3",
+    "gloss": {
+     "airnya": "the water",
+     "sudah": "already",
+     "mendidih": "boiling"
+    },
+    "cue": "Boiling water is high on the warming side, close to the top.",
+    "note": "Air mendidih is boiling water. Air mendidih pelan, simmering, is a little lower.",
+    "review": "awaiting"
+   },
+   {
+    "id": "h2o-l5",
+    "kind": "transition",
+    "text": "Uap air mengembun di kaca jendela.",
+    "en": "Water vapour condenses on the window glass.",
+    "word": "mengembun",
+    "sl": "condensing",
+    "audio": "audio/id/h2o-l5.mp3",
+    "gloss": {
+     "uap": "steam, vapour",
+     "air": "water",
+     "mengembun": "condensing",
+     "di": "on, at",
+     "kaca": "glass (pane)",
+     "jendela": "window"
+    },
+    "note": "Mengembun is condensing: steam turning back into water, just past the top of the curve.",
+    "review": "awaiting"
+   },
+   {
+    "id": "h2o-l6",
+    "kind": "transition",
+    "text": "Airnya mulai membeku di freezer.",
+    "en": "The water is starting to freeze in the freezer.",
+    "word": "membeku",
+    "sl": "freezing up",
+    "audio": "audio/id/h2o-l6.mp3",
+    "gloss": {
+     "airnya": "the water",
+     "mulai": "to start",
+     "membeku": "freezing up",
+     "di": "in, at",
+     "freezer": "freezer"
+    },
+    "note": "Membeku is freezing up. It is near the cold end on the cooling side.",
+    "review": "awaiting"
+   }
   ]
  }
 }
@@ -252,6 +546,7 @@ function logEvent(o) {
   o.tpl = T;
   if (pack && pack.cc) o.cc = pack.cc;
   o.mode = mode;
+  o.level = level;
   events.push(o); save(); renderNotebook();
 }
 
@@ -278,8 +573,31 @@ var STR = {
   junior: { ok: 'Well done!', no: 'Not quite. Tap Help me to see where this word sits on the curve.', last: 'The answer is', done: 'All done' }
 };
 
+/* ---------- learner level: how much help with meaning ---------- */
+var level = 'intermediate';
+(function () {
+  var q = params.get('level');
+  if (q === 'beginner' || q === 'intermediate' || q === 'advanced') sset('level', q);
+  var v = sget('level'); level = (v === 'beginner' || v === 'advanced') ? v : 'intermediate';
+})();
+function applyLevel() {
+  [['lvlB', 'beginner'], ['lvlI', 'intermediate'], ['lvlA', 'advanced']].forEach(function (p) { $(p[0]).setAttribute('aria-pressed', level === p[1]); });
+}
+function setLevel(l) {
+  if (l === level) return;
+  level = l; sset('level', l); applyLevel();
+  cz.showBank = (l === 'beginner');
+  logEvent({ act: 'level', text: l });
+  if (stage === 'listen' && !ls.done) { ls.showText = (l === 'beginner'); }
+  if (stage === 'listen') prepFrame(curListen());
+  renderPanel();
+}
+$('lvlB').addEventListener('click', function () { setLevel('beginner'); });
+$('lvlI').addEventListener('click', function () { setLevel('intermediate'); });
+$('lvlA').addEventListener('click', function () { setLevel('advanced'); });
+
 /* ---------- the template frame ---------- */
-var frame = $('tpl'), frameOK = false, tplWords = null, seenLearned = {};
+var frame = $('tpl'), frameOK = false, tplWords = null, tplPct = null, showAllBase = null, seenLearned = {};
 if (pack) { $('lessonTitle').textContent = pack.title; if (pack.pair) { $('pairChip').textContent = pack.pair; $('pairChip').classList.remove('hidden'); } }
 else { $('lessonTitle').textContent = T; }
 $('frameName').textContent = T;
@@ -294,8 +612,12 @@ frame.addEventListener('load', function () {
   seenLearned = {}; tplWords = null;
   var s = peek('conceptData.concat(extensionData).map(function(r){return [r[0],r[1]]})');
   var t = peek('transitionsData.concat(extension1TransitionData,extension2TransitionData).map(function(r){return [r[0],r[1]]})');
+  var sp = peek('conceptData.map(function(r){return r[3]})'), tp = peek('transitionsData.map(function(r){return r[3]})');
+  tplPct = (sp && tp) ? { states: sp, transitions: tp } : null;
+  var d0 = tplDoc(), sb = d0 && d0.getElementById('showAllBtn'); showAllBase = sb ? sb.textContent.trim() : null;
   if (s && t) {
     frameOK = true; tplWords = { states: s, transitions: t };
+    if (stage === 'listen') setTimeout(function () { prepFrame(curListen()); renderPanel(); }, 400);
     $('frameNote').textContent = 'Words you master in the template are saved to My words.';
   } else {
     frameOK = false;
@@ -361,7 +683,7 @@ function showOnCurve(item) {
   showRing(m.a * pt.x + m.c * pt.y + m.e, m.b * pt.x + m.d * pt.y + m.f);
   return (statesNow ? 'This word is a transition. Press Show Transitions in the template to see it. ' : '') + 'The ring shows roughly where it sits.';
 }
-window.addEventListener('resize', hideRing);
+window.addEventListener('resize', function () { hideRing(); hidePin(); });
 
 /* ---------- speech (this device's own voices) ---------- */
 var voices = [];
@@ -374,7 +696,7 @@ function pickVoice(lang) {
   var loose = voices.filter(function (v) { var l = norm(v); return l.indexOf(base) === 0 || (base === 'id' && l.indexOf('in') === 0 && l.indexOf('in-id') === 0); });
   return exact[0] || loose[0] || null;
 }
-function speakParts(parts, lang) {
+function speakParts(parts, lang, slow) {
   if (!('speechSynthesis' in window)) return 'This browser cannot speak.';
   loadVoices();
   var v = pickVoice(lang);
@@ -383,7 +705,7 @@ function speakParts(parts, lang) {
   var i = 0;
   (function next() {
     if (i >= parts.length) return;
-    var u = new SpeechSynthesisUtterance(parts[i]); u.voice = v; u.lang = v.lang;
+    var u = new SpeechSynthesisUtterance(parts[i]); u.voice = v; u.lang = v.lang; u.rate = slow ? 0.7 : 1;
     window.__lessonUtt = u;
     i++;
     u.onend = function () { if (i < parts.length) setTimeout(next, 900); };
@@ -392,15 +714,52 @@ function speakParts(parts, lang) {
   return '';
 }
 
+/* ---------- meaning help (glosses) ---------- */
+function glossMode() { return level === 'beginner' ? 'under' : (level === 'intermediate' ? 'tap' : 'none'); }
+function glossed(text, gloss, id) {
+  var frag = document.createDocumentFragment(), gm = glossMode();
+  var toks = String(text || '').match(/[\p{L}\p{N}'\u2019-]+|[^\p{L}\p{N}'\u2019-]+/gu) || [];
+  toks.forEach(function (t) {
+    var g = (gloss && /[\p{L}\p{N}]/u.test(t)) ? gloss[t.toLowerCase()] : null;
+    if (!g || gm === 'none') { frag.appendChild(document.createTextNode(t)); return; }
+    if (gm === 'under') frag.appendChild(el('ruby', {}, [t, el('rt', { lang: 'en', text: g })]));
+    else frag.appendChild(el('button', { type: 'button', class: 'gw', title: g, 'aria-label': t + ', meaning: ' + g, text: t, onclick: function () { showGloss(t, g, id); } }));
+  });
+  return frag;
+}
+function showGloss(w, g, id) {
+  var gl = $('glossLine'); if (gl) { gl.textContent = w + ' = ' + g; gl.classList.remove('muted'); }
+  logEvent({ act: 'help', kind: 'gloss', item: id, text: w });
+}
+function glossLine() { return el('div', { class: 'glossLine small muted', id: 'glossLine', 'aria-live': 'polite', text: 'Tap an underlined word to see what it means.' }); }
+
+/* ---------- recorded sentences ---------- */
+var au = null;
+function stopAudio() {
+  try { if (au) au.pause(); } catch (e) {}
+  au = null;
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+}
+function playFile(src, slow, fallback) {
+  stopAudio();
+  var a = new Audio(src), failed = false; au = a; a.playbackRate = slow ? 0.75 : 1;
+  function fail() { if (failed || au !== a) return; failed = true; au = null; if (fallback) fallback(); }
+  a.addEventListener('error', fail);
+  var pr; try { pr = a.play(); } catch (e) { fail(); return; }
+  if (pr && pr.catch) pr.catch(fail);
+}
+
 /* ---------- Cloze ---------- */
 var stage = 'cloze';
 var cz = { idx: 0, tries: 0, hint: false, done: false, resultFirst: 0, finished: false, showBank: false, picked: '', msg: '', msgBad: false, note: '', reporting: false };
 function normText(s) { return String(s || '').toLowerCase().normalize('NFC').replace(/[\u2018\u2019]/g, "'").replace(/[.,!?;:"\u201c\u201d()]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function curItem() { return pack && pack.cloze[cz.idx]; }
-function resetItem() { cz.tries = 0; cz.hint = false; cz.done = false; cz.picked = ''; cz.msg = ''; cz.msgBad = false; cz.note = ''; cz.reporting = false; hideRing(); }
+function resetItem() { cz.tries = 0; cz.hint = false; cz.done = false; cz.picked = ''; cz.msg = ''; cz.msgBad = false; cz.note = ''; cz.reporting = false; cz.enOpen = false; hideRing(); }
 
 function renderPanel() {
   var p = $('panel'); clear(p); hideRing();
+  if (stage !== 'listen') { layerOn(false); hidePin(); }
+  if (stage === 'listen') { renderListen(); return; }
   if (stage === 'explore') {
     p.appendChild(el('h2', { text: 'Explore' }));
     p.appendChild(el('p', { text: 'Move through the template. Words you master there are kept in My words. When you are ready, try the Cloze stage.' }));
@@ -422,13 +781,20 @@ function renderPanel() {
   }
   var it = curItem(), parts = it.text.split('___');
   p.appendChild(el('div', { class: 'row', style: 'justify-content:space-between;align-items:baseline' }, [el('h2', { text: mode === 'junior' ? 'Fill the gap' : 'Cloze' }), el('span', { class: 'muted', text: 'Item ' + (cz.idx + 1) + ' of ' + n })]));
-  var blank = el('span', { class: 'blank' + (cz.done ? ' filled' : ''), 'aria-label': 'blank' }, [cz.done ? it.answers[0] : '\u00a0\u00a0\u00a0\u00a0\u00a0']);
-  p.appendChild(el('p', { class: 'sentence', lang: 'id' }, [parts[0], blank, parts[1] || '']));
+  var blankCore = el('span', { class: 'blank' + (cz.done ? ' filled' : ''), 'aria-label': 'blank' }, [cz.done ? it.answers[0] : '\u00a0\u00a0\u00a0\u00a0\u00a0']);
+  var bgl = ((it.bank_en && it.bank) ? it.bank_en[it.bank.indexOf(it.answers[0])] : '') || it.sl;
+  var blank = (level === 'beginner' && bgl) ? el('ruby', {}, [blankCore, el('rt', { lang: 'en', text: bgl })]) : blankCore;
+  var sent = el('p', { class: 'sentence' + (glossMode() === 'under' ? ' glossU' : ''), lang: 'id' });
+  sent.appendChild(glossed(parts[0], it.gloss, it.id)); sent.appendChild(blank); sent.appendChild(glossed(parts[1] || '', it.gloss, it.id));
+  p.appendChild(sent);
+  if (glossMode() === 'tap') p.appendChild(glossLine());
+  if (it.en && (level === 'beginner' || cz.enOpen || cz.done)) p.appendChild(el('div', { class: 'en', lang: 'en', text: it.en }));
 
   var tools = el('div', { class: 'row' });
   tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: mode === 'junior' ? 'Listen' : 'Hear it', onclick: function () {
     var say = cz.done ? [it.text.replace('___', it.answers[0])] : [parts[0], parts[1] || ''];
-    var m = speakParts(say, pack.audio_lang || 'id-ID'); if (m) { cz.msg = m; cz.msgBad = false; renderFeedbackOnly(); }
+    var viaVoice = function () { var m = speakParts(say, pack.audio_lang || 'id-ID'); if (m) { cz.msg = m; cz.msgBad = false; renderFeedbackOnly(); } };
+    if (cz.done && it.audio) playFile(it.audio, false, viaVoice); else viaVoice();
   } }));
   if (mode === 'junior') {
     tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Help me', onclick: function () { doHint(true); doCurve(); } }));
@@ -436,6 +802,7 @@ function renderPanel() {
     tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Show on curve', onclick: doCurve }));
     tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Hint', onclick: function () { doHint(false); } }));
   }
+  if (level === 'intermediate' && it.en && !cz.done) tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: cz.enOpen ? 'Hide English' : 'English', onclick: function () { cz.enOpen = !cz.enOpen; if (cz.enOpen) logEvent({ act: 'help', kind: 'sentence', item: it.id }); renderPanel(); } }));
   p.appendChild(tools);
 
   if (cz.hint && !cz.done) p.appendChild(el('div', { class: 'hintline', 'aria-label': 'Hint: first letter and length', text: hintText(it) }));
@@ -444,8 +811,8 @@ function renderPanel() {
   if (!cz.done) {
     if (useBank) {
       var bank = el('div', { class: 'bank', role: 'group', 'aria-label': 'Word bank' });
-      it.bank.forEach(function (w) {
-        bank.appendChild(el('button', { type: 'button', 'aria-pressed': String(cz.picked === w), text: w, lang: 'id', onclick: function () { cz.picked = w; renderPanel(); } }));
+      it.bank.forEach(function (w, bi) {
+        bank.appendChild(el('button', { type: 'button', 'aria-pressed': String(cz.picked === w), lang: 'id', onclick: function () { cz.picked = w; renderPanel(); } }, [w, (level === 'beginner' && it.bank_en && it.bank_en[bi]) ? el('span', { class: 'sub', lang: 'en', text: it.bank_en[bi] }) : null]));
       });
       p.appendChild(bank);
     } else {
@@ -508,13 +875,192 @@ function doCheck() {
   if (!cz.done) { var i2 = $('ans'); if (i2) { i2.focus(); i2.select(); } }
 }
 
+/* ---------- Listen and place ---------- */
+var ls = { idx: 0, tries: 0, done: false, hint: false, showText: false, enOpen: false, msg: '', msgBad: false, note: '', finished: false, resultFirst: 0, reporting: false, reveal: false };
+function curListen() { return pack && pack.listen && pack.listen[ls.idx]; }
+function hidePin() { $('pin').style.display = 'none'; }
+function layerOn(on) { $('placeLayer').classList.toggle('on', !!on); }
+function resetListen() { ls.tries = 0; ls.done = false; ls.hint = false; ls.showText = (level === 'beginner'); ls.enOpen = false; ls.msg = ''; ls.msgBad = false; ls.note = ''; ls.reporting = false; ls.reveal = false; hidePin(); hideRing(); stopAudio(); }
+
+function ensureMode(kind) {
+  var cur = peek('isStatesMode'); if (cur === null) return;
+  if (cur !== (kind === 'state')) { var d = tplDoc(), b = d && d.getElementById('modeToggle'); if (b) b.click(); }
+}
+function setLabels(on) {
+  var d = tplDoc(), b = d && d.getElementById('showAllBtn'); if (!b) return;
+  var n = 0;
+  (function step() {
+    var txt = b.textContent.trim(), ok = on ? /\(TL\)/.test(txt) : (showAllBase !== null && txt === showAllBase);
+    if (ok || n++ >= 5) return;
+    b.click(); setTimeout(step, 160);
+  })();
+}
+function prepFrame(it) {
+  if (!frameOK || !it) return;
+  ensureMode(it.kind);
+  setTimeout(function () { setLabels(level !== 'advanced'); }, 500);
+}
+function cands(kind) {
+  if (!tplWords || !tplPct) return [];
+  var st = kind === 'state', arr = st ? tplWords.states : tplWords.transitions, pc = st ? tplPct.states : tplPct.transitions;
+  return pc.map(function (v, i) { return { i: i, word: arr[i][0], sl: arr[i][1], pct: v, side: v < 50 ? 'warming' : (v > 50 ? 'cooling' : 'top') }; });
+}
+function targetIdx(it, C) {
+  var w = it.word.toLowerCase(), best = -1;
+  C.forEach(function (c) { if (best >= 0 || c.word.toLowerCase() !== w) return; if (it.side && c.side !== it.side) return; best = c.i; });
+  return best;
+}
+function mainPath() { var d = tplDoc(); return d && d.getElementById('gradualChangePath'); }
+function pathPoint(pct) {
+  var path = mainPath(); if (!path) return null;
+  var m = path.getScreenCTM(), q = path.getPointAtLength(path.getTotalLength() * pct / 100);
+  return { x: m.a * q.x + m.c * q.y + m.e, y: m.b * q.x + m.d * q.y + m.f };
+}
+function project(path, x, y) {
+  var m = path.getScreenCTM(), L = path.getTotalLength(), N = 600, best = { d: 1e9, f: 0 };
+  for (var k = 0; k <= N; k++) {
+    var q = path.getPointAtLength(L * k / N), X = m.a * q.x + m.c * q.y + m.e, Y = m.b * q.x + m.d * q.y + m.f, d = Math.hypot(X - x, Y - y);
+    if (d < best.d) best = { d: d, f: 100 * k / N };
+  }
+  return best;
+}
+function showPinAt(pct) {
+  var pt = pathPoint(pct), e = $('pin'); if (!pt) return;
+  e.style.left = pt.x + 'px'; e.style.top = pt.y + 'px'; e.style.display = 'block';
+}
+function lsFill() {
+  var fb = $('fb'); if (!fb) return;
+  fb.className = 'fb' + (ls.msgBad ? ' bad' : ''); clear(fb);
+  if (ls.msg) fb.appendChild(document.createTextNode(ls.msg));
+  if (ls.note) { fb.appendChild(document.createElement('br')); fb.appendChild(document.createTextNode(ls.note)); }
+}
+function playListen(it, slow) {
+  var viaVoice = function () {
+    var m = speakParts([it.text], pack.audio_lang || 'id-ID', slow);
+    if (m) { ls.msg = m + ' The sentence is shown so you can read it.'; ls.msgBad = false; ls.showText = true; renderListen(); }
+  };
+  if (it.audio) playFile(it.audio, slow, viaVoice); else viaVoice();
+}
+$('placeLayer').addEventListener('click', function (ev) {
+  var it = curListen(); if (!it || ls.done || stage !== 'listen') return;
+  var path = mainPath(); if (!frameOK || !path) return;
+  var sn = peek('isStatesMode');
+  if (sn !== null && sn !== (it.kind === 'state')) {
+    ensureMode(it.kind); setTimeout(function () { setLabels(level !== 'advanced'); }, 600);
+    ls.msg = 'The template was showing the other view, so I switched it. Click the curve again.'; ls.msgBad = false; lsFill(); return;
+  }
+  var fr = frame.getBoundingClientRect(), pr = project(path, ev.clientX - fr.left, ev.clientY - fr.top);
+  if (pr.d > Math.max(40, fr.width * 0.06)) { ls.msg = 'That is away from the curve. Click on the line itself.'; ls.msgBad = true; lsFill(); return; }
+  var C = cands(it.kind), ni = 0, bd = 1e9;
+  C.forEach(function (c) { var dd = Math.abs(c.pct - pr.f); if (dd < bd) { bd = dd; ni = c.i; } });
+  placeAt(ni);
+});
+function placeAt(ni) {
+  var it = curListen(); if (!it || ls.done) return;
+  var C = cands(it.kind); if (!C.length || !C[ni]) return;
+  var ti = targetIdx(it, C);
+  if (ti < 0) { ls.msg = 'This item cannot be checked in this view of the template.'; ls.msgBad = true; renderListen(); return; }
+  var ch = C[ni], tg = C[ti], S = STR[mode];
+  ls.tries++;
+  showPinAt(ch.pct);
+  var ok = ni === ti;
+  logEvent({ act: 'listen', item: it.id, word: it.word, sl: it.sl, kind: it.kind, ok: ok, n: ls.tries, resp: ch.word + (it.kind === 'state' ? ' (' + ch.side + ')' : ''), hint: ls.hint ? 1 : 0 });
+  if (ok) {
+    var result = (ls.tries === 1 && !ls.hint) ? 'first' : 'later';
+    if (result === 'first') ls.resultFirst++;
+    logEvent({ act: 'listen-done', item: it.id, word: it.word, sl: it.sl, kind: it.kind, result: result });
+    ls.done = true; ls.msg = S.ok; ls.msgBad = false; ls.note = it.note || '';
+  } else if (ls.tries >= 2) {
+    logEvent({ act: 'listen-done', item: it.id, word: it.word, sl: it.sl, kind: it.kind, result: 'revealed' });
+    ls.done = true; ls.reveal = true; ls.msgBad = true; ls.note = it.note || '';
+    ls.msg = 'The word was ' + it.word + ' (' + it.sl + ')' + (it.kind === 'state' ? ', on the ' + tg.side + ' side.' : '.');
+  } else {
+    var same = it.kind === 'state' && ch.word.toLowerCase() === it.word.toLowerCase();
+    if (same) ls.msg = 'Right word, wrong side. ' + (it.cue || 'Listen again for a clue about heating up or cooling down.');
+    else if (Math.abs(ni - ti) === 1) ls.msg = 'Close. You chose ' + ch.word + ' (' + ch.sl + '). The word you heard is right next to it. Listen again.';
+    else ls.msg = 'You chose ' + ch.word + ' (' + ch.sl + '). Listen again and try once more.';
+    ls.msgBad = true;
+  }
+  renderListen();
+}
+function renderListen() {
+  var p = $('panel'); clear(p); hideRing();
+  if (!pack || !pack.listen || !pack.listen.length) {
+    layerOn(false);
+    p.appendChild(el('h2', { text: 'Listen and place' }));
+    p.appendChild(el('p', { class: 'muted', text: 'There are no listening items for this template yet.' }));
+    return;
+  }
+  var n = pack.listen.length, S = STR[mode];
+  if (ls.finished) {
+    layerOn(false); hidePin();
+    p.appendChild(el('h2', { text: S.done }));
+    p.appendChild(el('p', { text: 'Placed first time: ' + ls.resultFirst + ' of ' + n + '.' }));
+    p.appendChild(el('p', { class: 'muted', text: 'My words shows when each word is next due for review.' }));
+    p.appendChild(el('button', { type: 'button', class: 'btn primary', text: 'Do them again', onclick: function () { ls.idx = 0; ls.finished = false; ls.resultFirst = 0; resetListen(); prepFrame(curListen()); renderListen(); } }));
+    return;
+  }
+  var it = curListen(), C = cands(it.kind);
+  layerOn(!ls.done && frameOK);
+  p.appendChild(el('div', { class: 'row', style: 'justify-content:space-between;align-items:baseline' }, [el('h2', { text: mode === 'junior' ? 'Listen and tap' : 'Listen and place' }), el('span', { class: 'muted', text: 'Item ' + (ls.idx + 1) + ' of ' + n })]));
+  p.appendChild(el('p', { class: 'small', style: 'margin:0', text: (mode === 'junior' ? 'Press Listen. Then tap the curve where the word belongs.' : 'Press Play and listen. Then click the curve where the key word belongs.') + ' ' + (pack.listen_note || '') }));
+  if (!frameOK) p.appendChild(el('div', { class: 'fb bad', text: 'This page cannot read the template here, so placing on the curve is switched off. Open the page from the website, not as a file.' }));
+
+  var tools = el('div', { class: 'row' });
+  tools.appendChild(el('button', { type: 'button', class: 'btn primary', text: mode === 'junior' ? 'Listen' : 'Play', onclick: function () { playListen(it, false); } }));
+  tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Slower', onclick: function () { playListen(it, true); } }));
+  tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: (ls.showText || ls.done) ? 'Hide text' : 'Show text', disabled: ls.done ? 'disabled' : null, onclick: function () { ls.showText = !ls.showText; renderListen(); } }));
+  if (!ls.done && level !== 'advanced' && it.en) tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: ls.enOpen ? 'Hide English' : 'English', onclick: function () { ls.enOpen = !ls.enOpen; if (ls.enOpen) logEvent({ act: 'help', kind: 'sentence', item: it.id }); renderListen(); } }));
+  if (!ls.done) tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Hint', onclick: function () { ls.hint = true; renderListen(); } }));
+  p.appendChild(tools);
+
+  if (ls.showText || ls.done) {
+    var sp = el('p', { class: 'sentence' + (glossMode() === 'under' ? ' glossU' : ''), lang: 'id' }); sp.appendChild(glossed(it.text, it.gloss, it.id)); p.appendChild(sp);
+    if (glossMode() === 'tap') p.appendChild(glossLine());
+  }
+  if (it.en && (ls.enOpen || ls.done)) p.appendChild(el('div', { class: 'en', lang: 'en', text: it.en }));
+  if (ls.hint && !ls.done) p.appendChild(el('div', { class: 'fb', text: 'Hint: ' + (it.kind === 'state' ? (it.cue || 'This word is a state, a condition of the water.') : 'This word is a change (a transition), not a state.') }));
+  if (!ls.done) p.appendChild(el('p', { class: 'placeMsg small', style: 'margin:0', text: 'Try ' + Math.min(ls.tries + 1, 2) + ' of 2: ' + (mode === 'junior' ? 'tap' : 'click') + ' the curve.' }));
+
+  var fb = el('div', { class: 'fb' + (ls.msgBad ? ' bad' : ''), id: 'fb', role: 'status', 'aria-live': 'polite' }); p.appendChild(fb); lsFill();
+
+  if (!ls.done && C.length) {
+    var sel = el('select', { id: 'placeSel', 'aria-label': 'Word on the curve' });
+    C.forEach(function (c) { sel.appendChild(el('option', { value: String(c.i), text: c.word + ' (' + c.sl + ')' + (it.kind === 'state' ? ' - ' + c.side + (c.side === 'top' ? '' : ' side') : '') })); });
+    p.appendChild(el('details', { class: 'small' }, [el('summary', { text: 'Cannot click? Choose from a list instead' }), el('div', { class: 'row', style: 'margin-top:8px' }, [sel, el('button', { type: 'button', class: 'btn', text: 'Place it', onclick: function () { placeAt(+sel.value); } })])]));
+  }
+
+  var nav = el('div', { class: 'row', style: 'justify-content:space-between' });
+  nav.appendChild(el('button', { type: 'button', class: 'btn', text: 'Previous', disabled: ls.idx === 0 ? 'disabled' : null, onclick: function () { if (ls.idx > 0) { ls.idx--; resetListen(); prepFrame(curListen()); renderListen(); } } }));
+  nav.appendChild(el('button', { type: 'button', class: 'btn' + (ls.done ? ' primary' : ''), text: ls.idx === n - 1 ? 'Finish' : 'Next', onclick: function () { if (ls.idx === n - 1) { ls.finished = true; resetListen(); } else { ls.idx++; resetListen(); prepFrame(curListen()); } renderListen(); } }));
+  p.appendChild(nav);
+
+  var foot = el('div', { class: 'row small', style: 'justify-content:space-between;align-items:center' });
+  foot.appendChild(el('button', { type: 'button', class: 'linkbtn', text: 'Flag this word for review', onclick: function () { logEvent({ act: 'flag', word: it.word, sl: it.sl, item: it.id, on: true }); ls.msg = 'Flagged. It is at the top of My words.'; ls.msgBad = false; lsFill(); } }));
+  foot.appendChild(el('button', { type: 'button', class: 'linkbtn', text: 'Report a problem', onclick: function () { ls.reporting = !ls.reporting; renderListen(); } }));
+  foot.appendChild(el('span', { class: 'muted', text: it.review === 'reviewed' ? 'Reviewed' : 'Draft, awaiting review' }));
+  p.appendChild(foot);
+  if (ls.reporting) {
+    var ta = el('textarea', { id: 'rep', 'aria-label': 'Describe the problem', style: 'min-height:70px' });
+    p.appendChild(ta);
+    p.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn', text: 'Save report', onclick: function () {
+      var v = ta.value.trim(); if (!v) return;
+      logEvent({ act: 'report', item: it.id, word: it.word, text: v.slice(0, 500) });
+      ls.reporting = false; ls.msg = 'Saved in your notebook. It goes with your export.'; ls.msgBad = false; renderListen();
+    } })]));
+  }
+  if (ls.reveal && ls.done) { var tix = targetIdx(it, C); if (tix >= 0) { var pt = pathPoint(C[tix].pct); if (pt) showRing(pt.x, pt.y); } }
+}
+
 /* ---------- stages ---------- */
 function setStage(s) {
+  stopAudio();
   stage = s;
   document.querySelectorAll('#stages button[data-stage]').forEach(function (b) {
     if (b.getAttribute('data-stage') === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
-  $('stageLine').textContent = s === 'cloze' ? 'Stage 3 of 6. Fill the gap with the word that fits. Stages can be taken in any order.' : 'Stage 1 of 6. Look around the template first.';
+  $('stageLine').textContent = s === 'cloze' ? 'Stage 3 of 6. Fill the gap with the word that fits. Stages can be taken in any order.' : (s === 'listen' ? 'Stage 4 of 6. Listen to a sentence, then place its key word on the curve. Stages can be taken in any order.' : 'Stage 1 of 6. Look around the template first.');
+  if (s === 'listen') { resetListen(); prepFrame(curListen()); }
   renderPanel();
 }
 document.querySelectorAll('#stages button[data-stage]').forEach(function (b) { b.addEventListener('click', function () { setStage(b.getAttribute('data-stage')); }); });
@@ -528,7 +1074,7 @@ function derive() {
     var k = e.word.toLowerCase(), w = W[k] || (W[k] = { tl: e.word, sl: '', box: 0, due: 0, flag: false, seen: false, tries: 0 });
     if (e.sl) w.sl = e.sl;
     var ts = Date.parse(e.t) || 0;
-    if (e.act === 'cloze-done') {
+    if (e.act === 'cloze-done' || e.act === 'listen-done') {
       w.tries++;
       if (e.result === 'first') w.box = Math.min(5, w.box + 1);
       else if (e.result === 'later') w.box = Math.max(1, w.box);
@@ -588,7 +1134,7 @@ $('importFile').addEventListener('change', function () {
     d.events.slice(0, MAX_EVENTS).forEach(function (e) {
       if (!e || typeof e.t !== 'string' || typeof e.act !== 'string' || isNaN(Date.parse(e.t))) return;
       var clean = {};
-      ['t', 'act', 'item', 'word', 'sl', 'kind', 'result', 'tpl', 'cc', 'mode', 'resp', 'text'].forEach(function (k) { if (typeof e[k] === 'string') clean[k] = e[k].slice(0, 500); });
+      ['t', 'act', 'item', 'word', 'sl', 'kind', 'result', 'tpl', 'cc', 'mode', 'level', 'resp', 'text'].forEach(function (k) { if (typeof e[k] === 'string') clean[k] = e[k].slice(0, 500); });
       ['ok', 'on'].forEach(function (k) { if (typeof e[k] === 'boolean') clean[k] = e[k]; });
       ['n', 'hint'].forEach(function (k) { if (typeof e[k] === 'number' && isFinite(e[k])) clean[k] = e[k]; });
       var key = [clean.t, clean.act, clean.item, clean.word, clean.n].join('|');
@@ -625,6 +1171,8 @@ $('optPartner').addEventListener('change', renderBeyond);
 $('optImmersed').addEventListener('change', renderBeyond);
 
 /* ---------- start ---------- */
+applyLevel();
+cz.showBank = (level === 'beginner');
 applyMode();
 setStage('cloze');
 renderNotebook();
