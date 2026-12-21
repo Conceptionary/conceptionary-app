@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-12-20 @ 6.23 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-21 @ 11.40 p.m. (Mangawhai, NZ) -->
 <html lang="en" data-mode="adult">
 <head>
 <meta charset="UTF-8">
@@ -101,6 +101,26 @@ select{min-height:var(--tap);padding:6px 10px;border:1px solid var(--ink);border
  main{padding:16px}
  .sentence{font-size:1.3rem}
 }
+@media (orientation:landscape) and (max-height:540px){
+ :root{--tap:38px}
+ header.top{min-height:0;padding:4px 12px;gap:6px 10px}
+ .top nav,.slot,#pairChip,#lessonTitle{display:none}
+ .brand{font-size:1rem}
+ .seg button{padding:4px 8px;min-height:34px;font-size:.85rem}
+ #nbBtn{min-height:34px;padding:4px 10px;font-size:.85rem}
+ main{padding:8px 12px;gap:8px}
+ .stages li{flex:1 1 90px}
+ .stages button{min-height:34px;padding:4px 8px;font-size:.85rem}
+ .layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+ .frameBox{padding:8px}
+ .frameHead{display:none}
+ .panel{max-height:calc(100vh - 16px);overflow:auto;position:sticky;top:4px}
+ .lower{grid-template-columns:minmax(0,1fr)}
+ .narrowTip{display:none}
+}
+body.typing header.top,body.typing .frameBox,body.typing #stages,body.typing #stageLine,body.typing .lower,body.typing footer{display:none}
+body.typing main{padding:8px 12px;gap:8px}
+body.typing .panel{border-width:1px}
 </style>
 </head>
 <body>
@@ -147,7 +167,7 @@ select{min-height:var(--tap);padding:6px 10px;border:1px solid var(--ink);border
     <div id="pin" aria-hidden="true"></div>
    </div>
    <p class="muted small" id="frameNote" style="margin:8px 0 0" role="status"></p>
-   <p class="muted small narrowTip" style="margin:6px 0 0">On a phone, turn it sideways or press Full Screen in the template for a bigger view.</p>
+   <p class="muted small narrowTip" style="margin:6px 0 0">On a phone, turn it sideways for a bigger view. The template's own Full Screen button hides this page until you press Exit Full Screen.</p>
   </section>
 
   <section class="card panel" id="panel" aria-live="off"></section>
@@ -361,7 +381,8 @@ select{min-height:var(--tap);padding:6px 10px;border:1px solid var(--ink);border
    }
   ],
   "listen_note": "The left side of the curve is warming up. The right side is cooling down. The top is steam.",
-  "audio_note": "Provisional machine voice (eSpeak NG). Replace with a native speaker recording.",
+  "audio_kind": "synthetic",
+  "audio_note": "Provisional machine voice (eSpeak NG). Replace with a native speaker recording, then set audio_kind to native.",
   "listen": [
    {
     "id": "h2o-l1",
@@ -740,6 +761,10 @@ function stopAudio() {
   au = null;
   try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
 }
+function voiceFirst() {   /* a synthetic clip is only a stand-in: prefer a real device voice when there is one */
+  if (!pack || pack.audio_kind !== 'synthetic') return false;
+  loadVoices(); return !!pickVoice(pack.audio_lang || 'id-ID');
+}
 function playFile(src, slow, fallback) {
   stopAudio();
   var a = new Audio(src), failed = false; au = a; a.playbackRate = slow ? 0.75 : 1;
@@ -794,7 +819,7 @@ function renderPanel() {
   tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: mode === 'junior' ? 'Listen' : 'Hear it', onclick: function () {
     var say = cz.done ? [it.text.replace('___', it.answers[0])] : [parts[0], parts[1] || ''];
     var viaVoice = function () { var m = speakParts(say, pack.audio_lang || 'id-ID'); if (m) { cz.msg = m; cz.msgBad = false; renderFeedbackOnly(); } };
-    if (cz.done && it.audio) playFile(it.audio, false, viaVoice); else viaVoice();
+    if (cz.done && it.audio && !voiceFirst()) playFile(it.audio, false, viaVoice); else viaVoice();
   } }));
   if (mode === 'junior') {
     tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Help me', onclick: function () { doHint(true); doCurve(); } }));
@@ -845,7 +870,13 @@ function renderPanel() {
     } })]));
   }
   var inp = $('ans');
-  if (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') doCheck(); }); }
+  if (inp) {
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') doCheck(); });
+    inp.addEventListener('focus', function () {
+      if (window.innerWidth <= 700 || window.innerHeight <= 540) { document.body.classList.add('typing'); setTimeout(function () { try { inp.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60); }
+    });
+    inp.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== inp) document.body.classList.remove('typing'); }, 450); });
+  }
 }
 function hintText(it) { var a = it.answers[0]; return a.split('').map(function (c, i) { return c === ' ' ? '\u00a0\u00a0' : (i === 0 ? c : '_'); }).join(' '); }
 function fillFeedback(fb) { clear(fb); if (cz.msg) fb.appendChild(document.createTextNode(cz.msg)); if (cz.note) { fb.appendChild(document.createElement('br')); fb.appendChild(document.createTextNode(cz.note)); } }
@@ -939,7 +970,7 @@ function playListen(it, slow) {
     var m = speakParts([it.text], pack.audio_lang || 'id-ID', slow);
     if (m) { ls.msg = m + ' The sentence is shown so you can read it.'; ls.msgBad = false; ls.showText = true; renderListen(); }
   };
-  if (it.audio) playFile(it.audio, slow, viaVoice); else viaVoice();
+  if (it.audio && !voiceFirst()) playFile(it.audio, slow, function () { viaVoice(); }); else viaVoice();
 }
 $('placeLayer').addEventListener('click', function (ev) {
   var it = curListen(); if (!it || ls.done || stage !== 'listen') return;
@@ -1054,7 +1085,7 @@ function renderListen() {
 
 /* ---------- stages ---------- */
 function setStage(s) {
-  stopAudio();
+  stopAudio(); document.body.classList.remove('typing');
   stage = s;
   document.querySelectorAll('#stages button[data-stage]').forEach(function (b) {
     if (b.getAttribute('data-stage') === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
