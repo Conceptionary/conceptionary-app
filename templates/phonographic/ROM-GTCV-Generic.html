@@ -1,5 +1,5 @@
 <!-- gtcv-ui3 -->
-<!-- Last updated: 2026-11-27 @ 5:07 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-22 @ 10:40 a.m. (Mangawhai, NZ) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2082,8 +2082,10 @@ html[style*="--cx-env"] .watermark { text-shadow: none; }
             }
         }
 
+        let lastToggleT = 0;   /* gtcv-touchfix: a phone sends touchend AND click for one tap: only the first counts */
         function toggleTextFormat(e) {
             if (isStatesMode || isDraggingText || hasMovedDuringDrag) return;
+            if (Date.now() - lastToggleT < 400) return; lastToggleT = Date.now();
 
             const item = getTransitionItem(currentPath, currentOffset);
 
@@ -4499,6 +4501,7 @@ html[style*="--cx-env"] .watermark { text-shadow: none; }
     window.addEventListener('load', label); label();
     vol.style.setProperty('--p', vol.value + '%'); vol.addEventListener('input', function () { vol.style.setProperty('--p', vol.value + '%'); });
     window.__auCycle = { get mode() { return st.mode; }, label: label };
+    window.__auSpeak = speakEl;   /* gtcv-touchfix */
 })();
 
 // 2026-10-28 audio cycle + tick + timing ------------------------------------------------------------------------------------------------------------
@@ -4615,6 +4618,11 @@ html[style*="--cx-env"] .watermark { text-shadow: none; }
     function keyOf(box) { return (box.classList.contains('showall-word') ? 'sa' : 'tb') + '|' + box.getAttribute('data-index') + '|' + (box.getAttribute('data-extension-index') || ''); }
     function usable(box) { var cs = getComputedStyle(box); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.05 && cs.pointerEvents !== 'none'; }
 
+    document.addEventListener('pointerdown', function (e) {   /* gtcv-touchfix: a tap / click anywhere off an enlarged word puts it back at once */
+      var t = e.target; if (t.closest && t.closest('.gt-ghost')) return;
+      var own = t.closest && t.closest('.textBox, .showall-word'), ok = own ? keyOf(own) : null;
+      Array.from(held.keys()).forEach(function (k) { var o = held.get(k); if (k !== ok && o && !o.pending) snapBack(k); });
+    }, true);
     document.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       var gh = e.target.closest && e.target.closest('.gt-ghost'), box = null, key = null;
@@ -4982,6 +4990,14 @@ html[style*="--cx-env"] .watermark { text-shadow: none; }
       gh.style.transition = 'transform .3s cubic-bezier(.34,1.56,.64,1)'; gh.style.transform = 'translate(-50%, -50%) rotate(' + o.a0 + 'deg) scale(1)';
       setTimeout(function () { if (gh.parentNode) gh.parentNode.removeChild(gh); txt.style.visibility = ''; }, 330);
     }
+    function flipLifted() {   /* gtcv-touchfix: a tap on the lifted word moves it on to the other language (and speaks it when Translations are ON) */
+      if (!out) return; var o = out;
+      try { if (!isStatesMode) { slidingTextMode = (slidingTextMode === 0) ? 1 : 0; updateTextContent(); if (typeof updateLevelIndicator === 'function') updateLevelIndicator(); } } catch (_) {}
+      o.gh.textContent = (txt.textContent || '').replace(/\s+/g, ' ').trim();
+      o.w = o.gh.offsetWidth; o.h = o.gh.offsetHeight; o.s = Math.min(o.s, (innerWidth - 8) / o.w, (innerHeight - 8) / o.h); o.gh.style.transform = tf(o);
+      try { if (window.__auSpeak) window.__auSpeak(txt); } catch (_) {}
+      clearTimeout(o.timer); o.timer = setTimeout(function () { close(false); }, HOLD_SHOW);
+    }
     function lift(how, e) {
       if (!p || p.lifted) return; p.lifted = true; p.how = how;
       var r = txt.getBoundingClientRect(), k = svg.getScreenCTM().a, fs = parseFloat(getComputedStyle(txt).fontSize) || 6;
@@ -5007,6 +5023,7 @@ html[style*="--cx-env"] .watermark { text-shadow: none; }
       if (typeof isStatesMode !== 'undefined' && isStatesMode) return;
       var onGhost = e.target.closest && e.target.closest('.gt-slideghost');
       if (onGhost && out) { clearTimeout(out.timer); p = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lifted: true, how: 'again', o: out, ox: out.x, oy: out.y, again: true, moved: false }; try { onGhost.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); return; }
+      if (out) close(false);   /* gtcv-touchfix: a tap / click anywhere off the enlarged word puts it back at once */
       if (!(e.target.closest && e.target.closest('#interactiveText'))) return;
       close(true);
       var fs = (parseFloat(getComputedStyle(txt).fontSize) || 6) * svg.getScreenCTM().a;
@@ -5036,7 +5053,7 @@ html[style*="--cx-env"] .watermark { text-shadow: none; }
     function up(e) {
       if (!p || e.pointerId !== p.id) return;
       clearTimeout(p.t); var cur = p; p = null;
-      if (cur.again && !cur.moved) { close(false); return; }                 /* a tap on the lifted word puts it back */
+      if (cur.again && !cur.moved) { flipLifted(); return; }                 /* gtcv-touchfix: a tap on the lifted word moves it on to the other language */
       if (cur.lifted && out) { clearTimeout(out.timer); out.timer = setTimeout(function () { close(false); }, HOLD_SHOW); }
     }
     document.addEventListener('pointerdown', down, true);
