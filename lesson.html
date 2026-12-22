@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-12-21 @ 11.40 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-22 @ 2.05 p.m. (Mangawhai, NZ) -->
 <html lang="en" data-mode="adult">
 <head>
 <meta charset="UTF-8">
@@ -152,7 +152,7 @@ body.typing .panel{border-width:1px}
    <li><button type="button" data-stage="cloze" aria-current="step">3 Cloze</button></li>
    <li><button type="button" data-stage="listen">4 Listen and place</button></li>
    <li><button type="button" disabled title="Coming next">5 Speak</button></li>
-   <li><button type="button" disabled title="Coming next">6 Review</button></li>
+   <li><button type="button" data-stage="review">6 Review</button></li>
   </ol>
   <p class="muted small" id="stageLine" style="margin:8px 0 0"></p>
  </div>
@@ -785,6 +785,7 @@ function renderPanel() {
   var p = $('panel'); clear(p); hideRing();
   if (stage !== 'listen') { layerOn(false); hidePin(); }
   if (stage === 'listen') { renderListen(); return; }
+  if (stage === 'review') { renderReview(); return; }
   if (stage === 'explore') {
     p.appendChild(el('h2', { text: 'Explore' }));
     p.appendChild(el('p', { text: 'Move through the template. Words you master there are kept in My words. When you are ready, try the Cloze stage.' }));
@@ -1083,6 +1084,157 @@ function renderListen() {
   if (ls.reveal && ls.done) { var tix = targetIdx(it, C); if (tix >= 0) { var pt = pathPoint(C[tix].pct); if (pt) showRing(pt.x, pt.y); } }
 }
 
+
+/* ---------- Review: words that are due come back ---------- */
+var rv = { queue: [], idx: 0, tries: 0, done: false, hint: false, enOpen: false, msg: '', msgBad: false, note: '', picked: '', started: false, finished: false, resultFirst: 0, early: false, nothing: false, nextDue: 0, noItem: 0, reporting: false };
+function reviewItemFor(word, lastAct) {
+  var k = String(word).toLowerCase(), c = null, l = null;
+  (pack.cloze || []).forEach(function (x) { if (!c && x.word.toLowerCase() === k) c = x; });
+  (pack.listen || []).forEach(function (x) { if (!l && x.word.toLowerCase() === k) l = x; });
+  if (c && l) return (lastAct === 'cloze-done' || lastAct === 'cloze') ? { type: 'listen', it: l } : { type: 'cloze', it: c };
+  if (c) return { type: 'cloze', it: c };
+  if (l) return { type: 'listen', it: l };
+  return null;
+}
+function startReview(practise) {
+  rv.queue = []; rv.idx = 0; rv.finished = false; rv.resultFirst = 0; rv.early = !!practise; rv.nothing = false; rv.noItem = 0; rv.started = true; rvReset();
+  if (!pack) return;
+  var W = derive(), now = Date.now(), last = {};
+  events.forEach(function (e) { if (e && e.word && /^(cloze-done|listen-done|review-done)$/.test(e.act)) last[e.word.toLowerCase()] = e.act === 'review-done' ? (e.kind === 'listen' ? 'listen-done' : 'cloze-done') : e.act; });
+  var list = Object.keys(W).map(function (k) { return W[k]; }).filter(function (w) { return w.box > 0; });
+  var due = list.filter(function (w) { return practise ? true : w.due <= now; });
+  due.sort(function (a, b) { return (b.flag - a.flag) || (a.due - b.due); });
+  var seen = {};
+  due.forEach(function (w) {
+    var r = reviewItemFor(w.tl, last[w.tl.toLowerCase()]);
+    if (!r) { rv.noItem++; return; }
+    if (seen[w.tl.toLowerCase()] || rv.queue.length >= 8) return; seen[w.tl.toLowerCase()] = 1;
+    rv.queue.push({ type: r.type, it: r.it, w: w });
+  });
+  if (!rv.queue.length) {
+    rv.nothing = true; rv.nextDue = 0;
+    list.forEach(function (w) { if (w.due > now && (!rv.nextDue || w.due < rv.nextDue)) rv.nextDue = w.due; });
+  }
+}
+function rvReset() { rv.tries = 0; rv.done = false; rv.hint = false; rv.enOpen = false; rv.msg = ''; rv.msgBad = false; rv.note = ''; rv.picked = ''; rv.reporting = false; }
+function rvItem() { return rv.queue[rv.idx]; }
+function renderReview() {
+  var p = $('panel'); clear(p); hideRing(); layerOn(false); hidePin();
+  p.appendChild(el('h2', { text: 'Review' }));
+  if (!pack) { p.appendChild(el('p', { class: 'muted', text: 'There are no practice items for this template yet.' })); return; }
+  if (!rv.started) startReview(false);
+  if (rv.finished) {
+    p.appendChild(el('h2', { text: STR[mode].done }));
+    p.appendChild(el('p', { text: 'Right first time: ' + rv.resultFirst + ' of ' + rv.queue.length + '.' }));
+    p.appendChild(el('p', { class: 'muted', text: 'My words shows when each word is next due.' }));
+    p.appendChild(el('button', { type: 'button', class: 'btn primary', text: 'Check what is due now', onclick: function () { startReview(false); renderReview(); } }));
+    return;
+  }
+  if (rv.nothing) {
+    var now = Date.now(), left = el('p', {});
+    if (!rv.nextDue) left.textContent = 'You have no words in My words yet. Try the Explore or Cloze stage first, then come back.';
+    else { var d = Math.max(1, Math.ceil((rv.nextDue - now) / DAY)); left.textContent = 'Nothing is due today. The next word is due in ' + d + ' day' + (d === 1 ? '' : 's') + '.'; }
+    p.appendChild(left);
+    if (rv.noItem) p.appendChild(el('p', { class: 'muted small', text: rv.noItem + ' of your words have no practice item yet, so they are not here.' }));
+    if (rv.nextDue) p.appendChild(el('button', { type: 'button', class: 'btn', text: 'Practise anyway', onclick: function () { startReview(true); renderReview(); } }));
+    return;
+  }
+  var q = rvItem(), it = q.it, S = STR[mode], n = rv.queue.length;
+  p.appendChild(el('p', { class: 'muted small', text: 'Word ' + (rv.idx + 1) + ' of ' + n + (rv.early ? ', extra practice (the box and date will not change)' : ', due now') }));
+  var inp = null;
+  if (q.type === 'cloze') {
+    var parts = it.text.split('___');
+    var blankCore = el('span', { class: 'blank' + (rv.done ? ' filled' : ''), 'aria-label': 'blank' }, [rv.done ? it.answers[0] : '\u00a0\u00a0\u00a0\u00a0\u00a0']);
+    var bgl = ((it.bank_en && it.bank) ? it.bank_en[it.bank.indexOf(it.answers[0])] : '') || it.sl;
+    var blank = (level === 'beginner' && bgl) ? el('ruby', {}, [blankCore, el('rt', { lang: 'en', text: bgl })]) : blankCore;
+    var sent = el('p', { class: 'sentence' + (glossMode() === 'under' ? ' glossU' : ''), lang: 'id' });
+    sent.appendChild(glossed(parts[0], it.gloss, it.id)); sent.appendChild(blank); sent.appendChild(glossed(parts[1] || '', it.gloss, it.id));
+    p.appendChild(sent);
+    if (glossMode() === 'tap') p.appendChild(glossLine());
+    if (it.en && (level === 'beginner' || rv.enOpen || rv.done)) p.appendChild(el('div', { class: 'en', lang: 'en', text: it.en }));
+  } else {
+    p.appendChild(el('p', { text: 'Listen, then type the word you hear.' }));
+    if (level === 'beginner' || rv.done) p.appendChild(el('div', { class: 'en', lang: 'en', text: 'Meaning: ' + it.sl }));
+    if (rv.done) p.appendChild(el('p', { class: 'sentence', lang: 'id', text: it.text }));
+  }
+  var tools = el('div', { class: 'row' });
+  tools.appendChild(el('button', { type: 'button', class: 'btn primary', text: mode === 'junior' ? 'Listen' : 'Hear it', onclick: function () {
+    var say = q.type === 'cloze' ? (rv.done ? [it.text.replace('___', it.answers[0])] : [it.text.split('___')[0], it.text.split('___')[1] || '']) : [it.text];
+    var viaVoice = function () { var m = speakParts(say, pack.audio_lang || 'id-ID'); if (m) { rv.msg = m; rv.msgBad = false; rvFill(); } };
+    if (it.audio && !voiceFirst() && (q.type === 'listen' || rv.done)) playFile(it.audio, false, viaVoice); else viaVoice();
+  } }));
+  if (q.type === 'cloze' && level === 'intermediate' && it.en && !rv.done) tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: rv.enOpen ? 'Hide English' : 'English', onclick: function () { rv.enOpen = !rv.enOpen; if (rv.enOpen) logEvent({ act: 'help', kind: 'sentence', item: it.id }); renderReview(); } }));
+  if (q.type === 'listen' && level === 'intermediate' && !rv.done) tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: rv.enOpen ? 'Hide meaning' : 'Meaning', onclick: function () { rv.enOpen = !rv.enOpen; if (rv.enOpen) logEvent({ act: 'help', kind: 'meaning', item: it.id }); renderReview(); } }));
+  if (!rv.done) tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Hint', onclick: function () { rv.hint = true; renderReview(); } }));
+  p.appendChild(tools);
+  if (q.type === 'listen' && rv.enOpen && !rv.done && level !== 'beginner') p.appendChild(el('div', { class: 'en', lang: 'en', text: 'Meaning: ' + it.sl }));
+  if (rv.hint && !rv.done) p.appendChild(el('div', { class: 'hintline', 'aria-label': 'Hint: first letter and length', text: hintText({ answers: [q.type === 'cloze' ? it.answers[0] : it.word] }) }));
+  if (!rv.done) {
+    if (mode === 'junior' && q.type === 'cloze' && it.bank) {
+      var bank = el('div', { class: 'bank', role: 'group', 'aria-label': 'Word bank' });
+      it.bank.forEach(function (w, bi) { bank.appendChild(el('button', { type: 'button', 'aria-pressed': String(rv.picked === w), lang: 'id', onclick: function () { rv.picked = w; renderReview(); } }, [w, (level === 'beginner' && it.bank_en && it.bank_en[bi]) ? el('span', { class: 'sub', lang: 'en', text: it.bank_en[bi] }) : null])); });
+      p.appendChild(bank);
+    } else {
+      p.appendChild(el('div', { class: 'field' }, [el('label', { for: 'ans', text: 'Your answer' }), el('input', { type: 'text', id: 'ans', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', lang: 'id', value: rv.picked })]));
+    }
+    p.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn primary', id: 'checkBtn', text: 'Check', onclick: rvCheck })]));
+  }
+  var fb = el('div', { class: 'fb' + (rv.msgBad ? ' bad' : ''), id: 'fb', role: 'status', 'aria-live': 'polite' }); p.appendChild(fb); rvFill();
+  var nav = el('div', { class: 'row', style: 'justify-content:space-between' });
+  nav.appendChild(el('span'));
+  nav.appendChild(el('button', { type: 'button', class: 'btn' + (rv.done ? ' primary' : ''), text: rv.idx === n - 1 ? 'Finish' : 'Next', onclick: function () { if (rv.idx === n - 1) rv.finished = true; else rv.idx++; rvReset(); renderReview(); } }));
+  p.appendChild(nav);
+  var foot = el('div', { class: 'row small', style: 'justify-content:space-between;align-items:center' });
+  foot.appendChild(el('button', { type: 'button', class: 'linkbtn', text: 'Flag this word for review', onclick: function () { logEvent({ act: 'flag', word: it.word, sl: it.sl, item: it.id, on: true }); rv.msg = 'Flagged. It is at the top of My words.'; rv.msgBad = false; rvFill(); } }));
+  foot.appendChild(el('button', { type: 'button', class: 'linkbtn', text: 'Report a problem', onclick: function () { rv.reporting = !rv.reporting; renderReview(); } }));
+  foot.appendChild(el('span', { class: 'muted', text: it.review === 'reviewed' ? 'Reviewed' : 'Draft, awaiting review' }));
+  p.appendChild(foot);
+  if (rv.reporting) {
+    var ta = el('textarea', { id: 'rep', 'aria-label': 'Describe the problem', style: 'min-height:70px' });
+    p.appendChild(ta);
+    p.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn', text: 'Save report', onclick: function () {
+      var v = ta.value.trim(); if (!v) return;
+      logEvent({ act: 'report', item: it.id, word: it.word, text: v.slice(0, 500) });
+      rv.reporting = false; rv.msg = 'Saved in your notebook. It goes with your export.'; rv.msgBad = false; renderReview();
+    } })]));
+  }
+  inp = $('ans');
+  if (inp) {
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') rvCheck(); });
+    inp.addEventListener('focus', function () {
+      if (window.innerWidth <= 700 || window.innerHeight <= 540) { document.body.classList.add('typing'); setTimeout(function () { try { inp.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60); }
+    });
+    inp.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== inp) document.body.classList.remove('typing'); }, 450); });
+  }
+}
+function rvFill() {
+  var fb = $('fb'); if (!fb) return;
+  fb.className = 'fb' + (rv.msgBad ? ' bad' : ''); clear(fb);
+  if (rv.msg) fb.appendChild(document.createTextNode(rv.msg));
+  if (rv.note) { fb.appendChild(document.createElement('br')); fb.appendChild(document.createTextNode(rv.note)); }
+}
+function rvCheck() {
+  var q = rvItem(); if (!q || rv.done) return; var it = q.it;
+  var inp = $('ans'), typed = inp ? inp.value : rv.picked, S = STR[mode];
+  if (!normText(typed)) { rv.msg = mode === 'junior' ? 'Pick a word first.' : 'Type your answer first.'; rv.msgBad = true; rvFill(); return; }
+  rv.tries++;
+  var good = q.type === 'cloze' ? it.answers : [it.word];
+  var ok = good.some(function (a) { return normText(a) === normText(typed); });
+  var base = { item: it.id, word: it.word, sl: it.sl, kind: q.type };
+  logEvent({ act: 'review', item: it.id, word: it.word, sl: it.sl, kind: q.type, ok: ok, n: rv.tries, resp: String(typed).slice(0, 80), hint: rv.hint ? 1 : 0 });
+  var res = null;
+  if (ok) { res = (rv.tries === 1 && !rv.hint) ? 'first' : 'later'; if (res === 'first') rv.resultFirst++; rv.msg = S.ok; rv.msgBad = false; }
+  else if (rv.tries >= 2) { res = 'revealed'; rv.msg = S.last + ' ' + good[0] + '.'; rv.msgBad = true; }
+  else { rv.msg = S.no.replace(', or use Hint', '').replace(' Tap Help me to see where this word sits on the curve.', ''); rv.msgBad = true; rv.picked = typed; }
+  if (res) {
+    var ev = { act: 'review-done', item: it.id, word: it.word, sl: it.sl, kind: q.type, result: res };
+    if (rv.early) ev.early = 1;
+    logEvent(ev); rv.done = true; rv.note = it.note || '';
+  }
+  renderReview();
+  if (!rv.done) { var i2 = $('ans'); if (i2) { i2.focus(); i2.select(); } }
+}
+
 /* ---------- stages ---------- */
 function setStage(s) {
   stopAudio(); document.body.classList.remove('typing');
@@ -1090,8 +1242,9 @@ function setStage(s) {
   document.querySelectorAll('#stages button[data-stage]').forEach(function (b) {
     if (b.getAttribute('data-stage') === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
-  $('stageLine').textContent = s === 'cloze' ? 'Stage 3 of 6. Fill the gap with the word that fits. Stages can be taken in any order.' : (s === 'listen' ? 'Stage 4 of 6. Listen to a sentence, then place its key word on the curve. Stages can be taken in any order.' : 'Stage 1 of 6. Look around the template first.');
+  $('stageLine').textContent = s === 'review' ? 'Stage 6 of 6. Words that are due come back, one at a time. Stages can be taken in any order.' : s === 'cloze' ? 'Stage 3 of 6. Fill the gap with the word that fits. Stages can be taken in any order.' : (s === 'listen' ? 'Stage 4 of 6. Listen to a sentence, then place its key word on the curve. Stages can be taken in any order.' : 'Stage 1 of 6. Look around the template first.');
   if (s === 'listen') { resetListen(); prepFrame(curListen()); }
+  if (s === 'review') startReview(false);
   renderPanel();
 }
 document.querySelectorAll('#stages button[data-stage]').forEach(function (b) { b.addEventListener('click', function () { setStage(b.getAttribute('data-stage')); }); });
@@ -1105,8 +1258,9 @@ function derive() {
     var k = e.word.toLowerCase(), w = W[k] || (W[k] = { tl: e.word, sl: '', box: 0, due: 0, flag: false, seen: false, tries: 0 });
     if (e.sl) w.sl = e.sl;
     var ts = Date.parse(e.t) || 0;
-    if (e.act === 'cloze-done' || e.act === 'listen-done') {
+    if (e.act === 'cloze-done' || e.act === 'listen-done' || e.act === 'review-done') {
       w.tries++;
+      if (e.early) return;   /* practised before it was due: counted, but the box and date stay as they are */
       if (e.result === 'first') w.box = Math.min(5, w.box + 1);
       else if (e.result === 'later') w.box = Math.max(1, w.box);
       else w.box = 1;
@@ -1167,7 +1321,7 @@ $('importFile').addEventListener('change', function () {
       var clean = {};
       ['t', 'act', 'item', 'word', 'sl', 'kind', 'result', 'tpl', 'cc', 'mode', 'level', 'resp', 'text'].forEach(function (k) { if (typeof e[k] === 'string') clean[k] = e[k].slice(0, 500); });
       ['ok', 'on'].forEach(function (k) { if (typeof e[k] === 'boolean') clean[k] = e[k]; });
-      ['n', 'hint'].forEach(function (k) { if (typeof e[k] === 'number' && isFinite(e[k])) clean[k] = e[k]; });
+      ['n', 'hint', 'early'].forEach(function (k) { if (typeof e[k] === 'number' && isFinite(e[k])) clean[k] = e[k]; });
       var key = [clean.t, clean.act, clean.item, clean.word, clean.n].join('|');
       if (have[key]) return; have[key] = 1; events.push(clean); added++;
     });
