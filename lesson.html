@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-12-22 @ 2.30 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-22 @ 4.50 p.m. (Mangawhai, NZ) -->
 <html lang="en" data-mode="adult">
 <head>
 <meta charset="UTF-8">
@@ -118,6 +118,22 @@ select{min-height:var(--tap);padding:6px 10px;border:1px solid var(--ink);border
  .lower{grid-template-columns:minmax(0,1fr)}
  .narrowTip{display:none}
 }
+
+/* ---- phone: the text stages put the words first; the template opens in the page (Expand) ---- */
+.xpOpen,.xpBar,.xpTurn{display:none}
+html.phone body:not(.xp):not(.st-explore):not(.st-listen) .frameBox{display:none}
+html.phone .xpOpen{display:inline-flex}
+html.phone body.st-explore .xpOpen,html.phone body.st-listen .xpOpen{display:inline-flex}
+html.phone body:not(.st-explore):not(.st-listen) .xpOpen{display:none}
+body.xp{overflow:hidden}
+body.xp .frameBox{display:flex!important;flex-direction:column;position:fixed;inset:0;z-index:60;background:#fff;border-radius:0;border:0;padding:6px;gap:6px}
+body.xp .frameHead,body.xp .narrowTip,body.xp #frameNote,body.xp .xpOpen{display:none!important}
+body.xp .frameWrap{flex:1 1 auto;aspect-ratio:auto;min-height:0}
+body.xp .xpBar{display:flex;flex-direction:column;gap:6px}
+.xpBar .row{align-items:center}
+.xpMsg{font-size:.95rem;line-height:1.35;min-height:1.35em;color:var(--ink)}
+.xpMsg.bad{color:#8a3b00}
+@media (orientation:portrait){html.phone body.xp:not(.xpPortrait) .xpTurn{display:flex;position:absolute;inset:0;z-index:5;background:rgba(255,255,255,.96);flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;font-size:1.15rem}}
 body.typing header.top,body.typing .frameBox,body.typing #stages,body.typing #stageLine,body.typing .lower,body.typing footer{display:none}
 body.typing main{padding:8px 12px;gap:8px}
 body.typing .panel{border-width:1px}
@@ -159,15 +175,18 @@ body.typing .panel{border-width:1px}
 
  <div class="layout">
   <section class="card frameBox" aria-label="Template">
+   <div class="xpBar" id="xpBar"></div>
    <div class="frameHead"><strong>Template</strong><span class="muted small" id="frameName"></span></div>
    <div class="frameWrap" id="frameWrap">
     <iframe id="tpl" title="Conceptionary template" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    <div class="xpTurn" id="xpTurn"><div>Turn your phone sideways for a bigger view.</div><button type="button" class="btn" id="xpStay">Use it upright anyway</button></div>
     <div id="placeLayer" role="presentation"></div>
     <div id="ring" aria-hidden="true"></div>
     <div id="pin" aria-hidden="true"></div>
    </div>
    <p class="muted small" id="frameNote" style="margin:8px 0 0" role="status"></p>
-   <p class="muted small narrowTip" style="margin:6px 0 0">On a phone, turn it sideways for a bigger view. The template's own Full Screen button hides this page until you press Exit Full Screen.</p>
+   <button type="button" class="btn alt xpOpen" id="xpOpen" style="margin-top:8px;width:100%;justify-content:center">Expand the template</button>
+   <p class="muted small narrowTip" style="margin:6px 0 0">On a phone, press Expand for a bigger view and turn the phone sideways. Expand keeps your task on screen. The template's own Full Screen button hides this page until you press Exit Full Screen.</p>
   </section>
 
   <section class="card panel" id="panel" aria-live="off"></section>
@@ -852,7 +871,7 @@ function playFile(src, slow, fallback) {
 }
 
 /* ---------- Cloze ---------- */
-var stage = 'cloze';
+var stage = 'cloze'; document.body.classList.add('st-cloze');
 var cz = { idx: 0, tries: 0, hint: false, done: false, resultFirst: 0, finished: false, showBank: false, picked: '', msg: '', msgBad: false, note: '', reporting: false };
 function normText(s) { return String(s || '').toLowerCase().normalize('NFC').replace(/[\u2018\u2019]/g, "'").replace(/[.,!?;:"\u201c\u201d()]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function curItem() { return pack && pack.cloze[cz.idx]; }
@@ -961,7 +980,11 @@ function hintText(it) { var a = it.answers[0]; return a.split('').map(function (
 function fillFeedback(fb) { clear(fb); if (cz.msg) fb.appendChild(document.createTextNode(cz.msg)); if (cz.note) { fb.appendChild(document.createElement('br')); fb.appendChild(document.createTextNode(cz.note)); } }
 function renderFeedbackOnly() { var fb = $('fb'); if (fb) { fb.className = 'fb' + (cz.msgBad ? ' bad' : ''); fillFeedback(fb); } }
 function doHint(silent) { cz.hint = true; renderPanel(); }
-function doCurve() { var it = curItem(); var m = showOnCurve(it); if (m) { cz.msg = m; cz.msgBad = false; renderFeedbackOnly(); } }
+function doCurve() {
+  var it = curItem();
+  if (phoneMQ.matches && !document.body.classList.contains('xp')) { openXp('The ring shows where the word sits. Press Back to the task when you have seen it.'); setTimeout(function () { var m2 = showOnCurve(it); if (m2) { xpMsg = m2; xpBarBuild(); } }, 350); return; }
+  var m = showOnCurve(it); if (m) { cz.msg = m; cz.msgBad = false; renderFeedbackOnly(); }
+}
 function doCheck() {
   var it = curItem(); if (!it || cz.done) return;
   var inp = $('ans'), typed = inp ? inp.value : cz.picked;
@@ -1039,6 +1062,7 @@ function showPinAt(pct) {
   e.style.left = pt.x + 'px'; e.style.top = pt.y + 'px'; e.style.display = 'block';
 }
 function lsFill() {
+  if (typeof xpBarBuild === 'function') xpBarBuild();
   var fb = $('fb'); if (!fb) return;
   fb.className = 'fb' + (ls.msgBad ? ' bad' : ''); clear(fb);
   if (ls.msg) fb.appendChild(document.createTextNode(ls.msg));
@@ -1405,10 +1429,47 @@ function rvCheck() {
   if (!rv.done) { var i2 = $('ans'); if (i2) { i2.focus(); i2.select(); } }
 }
 
+
+/* ---------- phone layout: text stages first, template expands inside the page ---------- */
+var phoneMQ = window.matchMedia('(max-width: 700px), (max-height: 540px) and (orientation: landscape) and (pointer: coarse)');
+function syncPhone() { document.documentElement.classList.toggle('phone', phoneMQ.matches); if (!phoneMQ.matches) closeXp(); }
+if (phoneMQ.addEventListener) phoneMQ.addEventListener('change', syncPhone);
+var xpMsg = '';
+function xpBarBuild() {
+  var bar = $('xpBar'); if (!bar || !document.body.classList.contains('xp')) return; clear(bar);
+  var row = el('div', { class: 'row' });
+  row.appendChild(el('button', { type: 'button', class: 'btn primary', text: stage === 'explore' ? 'Done' : 'Back to the task', onclick: closeXp }));
+  var line = xpMsg;
+  if (stage === 'listen' && pack && pack.listen && pack.listen.length && !ls.finished) {
+    var it = curListen(), n = pack.listen.length;
+    row.appendChild(el('button', { type: 'button', class: 'btn alt', text: mode === 'junior' ? 'Listen' : 'Play', onclick: function () { playListen(it, false); } }));
+    row.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Slower', onclick: function () { playListen(it, true); } }));
+    if (!ls.done) row.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Hint', onclick: function () { ls.hint = true; renderListen(); } }));
+    else row.appendChild(el('button', { type: 'button', class: 'btn primary', text: ls.idx === n - 1 ? 'Finish' : 'Next', onclick: function () { if (ls.idx === n - 1) { ls.finished = true; resetListen(); closeXp(); } else { ls.idx++; resetListen(); prepFrame(curListen()); } renderListen(); } }));
+    line = ls.msg || ('Item ' + (ls.idx + 1) + ' of ' + n + '. Play, then touch the curve where the word belongs.');
+    bar.appendChild(row); bar.appendChild(el('div', { class: 'xpMsg' + (ls.msgBad ? ' bad' : ''), role: 'status', 'aria-live': 'polite', text: line }));
+    return;
+  }
+  bar.appendChild(row);
+  if (line) bar.appendChild(el('div', { class: 'xpMsg', role: 'status', text: line }));
+}
+function openXp(msg) {
+  if (!phoneMQ.matches) return;
+  xpMsg = msg || ''; document.body.classList.add('xp'); xpBarBuild(); hideRing();
+  var t = $('xpTurn'); if (t) t.setAttribute('aria-hidden', 'false');
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+function closeXp() { document.body.classList.remove('xp'); document.body.classList.remove('xpPortrait'); hideRing(); xpMsg = ''; }
+$('xpOpen').addEventListener('click', function () { openXp(''); });
+$('xpStay').addEventListener('click', function () { document.body.classList.add('xpPortrait'); });
+new MutationObserver(function () { xpBarBuild(); }).observe($('panel'), { childList: true });
+syncPhone();
+
 /* ---------- stages ---------- */
 function setStage(s) {
-  stopAudio(); document.body.classList.remove('typing');
+  stopAudio(); document.body.classList.remove('typing'); closeXp();
   stage = s;
+  ['explore','notice','cloze','listen','review'].forEach(function (k) { document.body.classList.toggle('st-' + k, k === s); });
   document.querySelectorAll('#stages button[data-stage]').forEach(function (b) {
     if (b.getAttribute('data-stage') === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
