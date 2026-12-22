@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-12-22 @ 2.05 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-22 @ 2.30 p.m. (Mangawhai, NZ) -->
 <html lang="en" data-mode="adult">
 <head>
 <meta charset="UTF-8">
@@ -148,7 +148,7 @@ body.typing .panel{border-width:1px}
  <div>
   <ol class="stages" id="stages" aria-label="Lesson stages">
    <li><button type="button" data-stage="explore">1 Explore</button></li>
-   <li><button type="button" disabled title="Coming next">2 Notice</button></li>
+   <li><button type="button" data-stage="notice">2 Notice</button></li>
    <li><button type="button" data-stage="cloze" aria-current="step">3 Cloze</button></li>
    <li><button type="button" data-stage="listen">4 Listen and place</button></li>
    <li><button type="button" disabled title="Coming next">5 Speak</button></li>
@@ -213,8 +213,7 @@ body.typing .panel{border-width:1px}
  <div>&copy; 2026 Alan William Preston</div>
 </footer>
 
-<script type="application/json" id="packs">
-{
+<script type="application/json" id="packs">{
  "ROM-GTCV-H2O-ID-EN": {
   "cc": "CC-PENDING-H2O",
   "title": "States of H2O",
@@ -504,10 +503,88 @@ body.typing .panel{border-width:1px}
     "note": "Membeku is freezing up. It is near the cold end on the cooling side.",
     "review": "awaiting"
    }
+  ],
+  "notice": [
+   {
+    "id": "h2o-n1",
+    "kind": "choose",
+    "prompt": "These four words all describe a change in water. What do they have in common?",
+    "lines": [
+     "mencair",
+     "meleleh",
+     "membeku",
+     "mengembun"
+    ],
+    "gloss": {
+     "mencair": "thawing out",
+     "meleleh": "melting",
+     "membeku": "freezing up",
+     "mengembun": "condensing"
+    },
+    "options": [
+     "They all begin with me-",
+     "They all end in -kan",
+     "They all begin with ter-"
+    ],
+    "answer": 0,
+    "cue": "Look at the first two letters of each word.",
+    "note": "Each word starts with me-. In Indonesian, me- very often turns a word for a thing or a state into a verb: to become it, or to do it. cair (liquid) gives mencair, beku (frozen) gives membeku, embun (dew) gives mengembun. So you can often guess a new me- word.",
+    "review": "awaiting"
+   },
+   {
+    "id": "h2o-n2",
+    "kind": "choose",
+    "prompt": "The word on the left is inside the word on the right. Sometimes the front part is mem-, sometimes men-, sometimes meng-. What decides which one?",
+    "lines": [
+     "beku → membeku",
+     "cair → mencair",
+     "dingin → mendingin",
+     "didih → mendidih",
+     "uap → menguap",
+     "embun → mengembun"
+    ],
+    "gloss": {
+     "beku": "frozen",
+     "cair": "liquid",
+     "dingin": "cold",
+     "didih": "to boil",
+     "uap": "steam",
+     "embun": "dew",
+     "membeku": "freezing up",
+     "mencair": "thawing out",
+     "mendingin": "cooling down",
+     "mendidih": "boiling",
+     "menguap": "evaporating",
+     "mengembun": "condensing"
+    },
+    "options": [
+     "The first letter of the word inside",
+     "How long the word is",
+     "Whether it is hot or cold"
+    ],
+    "answer": 0,
+    "cue": "Compare beku, cair and uap. What is different at the very start of each?",
+    "note": "It depends on the first letter of the word inside. b goes with mem- (membeku). c and d go with men- (mencair, mendingin, mendidih). A vowel goes with meng- (menguap, mengembun).",
+    "review": "awaiting"
+   },
+   {
+    "id": "h2o-n3",
+    "kind": "open",
+    "prompt": "mencair and meleleh sit next to each other on the curve. What do you think is different about them? Write your idea, then see what to notice.",
+    "lines": [
+     "mencair",
+     "meleleh"
+    ],
+    "gloss": {
+     "mencair": "thawing out",
+     "meleleh": "melting"
+    },
+    "note": "Mencair is the general word for turning from solid to liquid. Meleleh is melting and dripping, like a candle, chocolate or ice cream. When two words sit close together, ask what each one is used for.",
+    "review": "awaiting"
+   }
   ]
  }
-}
-</script>
+}</script>
 
 <script>
 (function () {
@@ -786,6 +863,7 @@ function renderPanel() {
   if (stage !== 'listen') { layerOn(false); hidePin(); }
   if (stage === 'listen') { renderListen(); return; }
   if (stage === 'review') { renderReview(); return; }
+  if (stage === 'notice') { renderNotice(); return; }
   if (stage === 'explore') {
     p.appendChild(el('h2', { text: 'Explore' }));
     p.appendChild(el('p', { text: 'Move through the template. Words you master there are kept in My words. When you are ready, try the Cloze stage.' }));
@@ -1085,6 +1163,98 @@ function renderListen() {
 }
 
 
+/* ---------- Notice: spot the pattern before it is explained ---------- */
+var nt = { idx: 0, tries: 0, done: false, picked: -1, msg: '', msgBad: false, finished: false, reporting: false, saved: false };
+function ntReset() { nt.tries = 0; nt.done = false; nt.picked = -1; nt.msg = ''; nt.msgBad = false; nt.reporting = false; nt.saved = false; }
+function ntFill() {
+  var fb = $('fb'); if (!fb) return;
+  fb.className = 'fb' + (nt.msgBad ? ' bad' : ''); clear(fb);
+  if (nt.msg) fb.appendChild(document.createTextNode(nt.msg));
+}
+function renderNotice() {
+  var p = $('panel'); clear(p); hideRing(); layerOn(false); hidePin();
+  var list = (pack && pack.notice) || [];
+  if (!list.length) { p.appendChild(el('h2', { text: 'Notice' })); p.appendChild(el('p', { class: 'muted', text: 'There are no notice tasks for this template yet.' })); return; }
+  var n = list.length;
+  if (nt.finished) {
+    p.appendChild(el('h2', { text: STR[mode].done }));
+    p.appendChild(el('p', { text: 'You looked closely at ' + n + ' pattern' + (n === 1 ? '' : 's') + '. Next time you meet a new word, look for the same clues.' }));
+    p.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn primary', text: 'Go to Cloze', onclick: function () { setStage('cloze'); } }), el('button', { type: 'button', class: 'btn', text: 'Look again', onclick: function () { nt.idx = 0; nt.finished = false; ntReset(); renderNotice(); } })]));
+    return;
+  }
+  var it = list[nt.idx], open = it.kind === 'open';
+  p.appendChild(el('div', { class: 'row', style: 'justify-content:space-between;align-items:baseline' }, [el('h2', { text: 'Notice' }), el('span', { class: 'muted', text: 'Pattern ' + (nt.idx + 1) + ' of ' + n })]));
+  p.appendChild(el('p', { text: it.prompt }));
+  var box = el('div', { class: 'sentence' + (glossMode() === 'under' ? ' glossU' : ''), lang: 'id', style: 'line-height:2' });
+  it.lines.forEach(function (ln) { var d = el('div'); d.appendChild(glossed(ln, it.gloss, it.id)); box.appendChild(d); });
+  p.appendChild(box);
+  if (glossMode() === 'tap') p.appendChild(glossLine());
+  var tools = el('div', { class: 'row' });
+  tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: mode === 'junior' ? 'Listen' : 'Hear them', onclick: function () {
+    var say = it.lines.map(function (l) { return l.replace(/→/g, ', '); });
+    var m = speakParts(say, pack.audio_lang || 'id-ID'); if (m) { nt.msg = m; nt.msgBad = false; ntFill(); }
+  } }));
+  if (level !== 'advanced' && !nt.done && it.gloss) tools.appendChild(el('button', { type: 'button', class: 'btn alt', text: 'Show meanings', onclick: function () {
+    nt.msg = Object.keys(it.gloss).map(function (k) { return k + ' = ' + it.gloss[k]; }).join(', '); nt.msgBad = false; logEvent({ act: 'help', kind: 'meaning', item: it.id }); ntFill();
+  } }));
+  p.appendChild(tools);
+  var ta = null;
+  if (!nt.done) {
+    if (open) {
+      p.appendChild(el('div', { class: 'field' }, [el('label', { for: 'ntxt', text: 'What do you notice?' }), el('textarea', { id: 'ntxt', style: 'min-height:70px', lang: 'en' })]));
+      p.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn primary', text: 'Show what to notice', onclick: function () {
+        var v = ($('ntxt').value || '').trim();
+        logEvent({ act: 'notice', item: it.id, kind: 'open', ok: true, n: 1, resp: v.slice(0, 300) });
+        logEvent({ act: 'notice-done', item: it.id, kind: 'open', result: v ? 'wrote' : 'skipped' });
+        nt.done = true; nt.saved = false; renderNotice();
+      } })]));
+    } else {
+      var grp = el('div', { class: 'bank', role: 'group', 'aria-label': 'Choices' });
+      it.options.forEach(function (o, i) { grp.appendChild(el('button', { type: 'button', 'aria-pressed': String(nt.picked === i), onclick: function () { nt.picked = i; renderNotice(); } }, [o])); });
+      p.appendChild(grp);
+      p.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn primary', text: 'Check', onclick: function () {
+        if (nt.picked < 0) { nt.msg = 'Pick one first.'; nt.msgBad = true; ntFill(); return; }
+        nt.tries++;
+        var ok = nt.picked === it.answer;
+        logEvent({ act: 'notice', item: it.id, kind: 'choose', ok: ok, n: nt.tries, resp: String(it.options[nt.picked]).slice(0, 120) });
+        if (ok) { logEvent({ act: 'notice-done', item: it.id, kind: 'choose', result: nt.tries === 1 ? 'first' : 'later' }); nt.done = true; nt.msg = STR[mode].ok; nt.msgBad = false; }
+        else if (nt.tries >= 2) { logEvent({ act: 'notice-done', item: it.id, kind: 'choose', result: 'revealed' }); nt.done = true; nt.msg = 'The answer is: ' + it.options[it.answer] + '.'; nt.msgBad = true; }
+        else { nt.msg = 'Not quite. ' + (it.cue || 'Look again.'); nt.msgBad = true; }
+        renderNotice();
+      } })]));
+    }
+  }
+  var fb = el('div', { class: 'fb' + (nt.msgBad ? ' bad' : ''), id: 'fb', role: 'status', 'aria-live': 'polite' }); p.appendChild(fb); ntFill();
+  if (nt.done) {
+    p.appendChild(el('div', { class: 'en', lang: 'en', text: it.note }));
+    p.appendChild(el('div', { class: 'field' }, [el('label', { for: 'nnote', text: 'In my words (optional, saved in My notes)' }), el('textarea', { id: 'nnote', style: 'min-height:60px', lang: 'en' })]));
+    p.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn', text: nt.saved ? 'Saved' : 'Save to My notes', disabled: nt.saved ? 'disabled' : null, onclick: function () {
+      var v = ($('nnote').value || '').trim(); if (!v) return;
+      var line = '[Notice] ' + v.slice(0, 400);
+      notesBox.value = notesBox.value ? notesBox.value + '\n' + line : line; sset('notes', notesBox.value.slice(0, 20000));
+      logEvent({ act: 'notice-note', item: it.id, text: v.slice(0, 400) });
+      nt.saved = true; nt.msg = 'Saved in My notes.'; nt.msgBad = false; renderNotice();
+    } })]));
+  }
+  var nav = el('div', { class: 'row', style: 'justify-content:space-between' });
+  nav.appendChild(el('button', { type: 'button', class: 'btn', text: 'Previous', disabled: nt.idx === 0 ? 'disabled' : null, onclick: function () { if (nt.idx > 0) { nt.idx--; ntReset(); renderNotice(); } } }));
+  nav.appendChild(el('button', { type: 'button', class: 'btn' + (nt.done ? ' primary' : ''), text: nt.idx === n - 1 ? 'Finish' : 'Next', onclick: function () { if (nt.idx === n - 1) nt.finished = true; else nt.idx++; ntReset(); renderNotice(); } }));
+  p.appendChild(nav);
+  var foot = el('div', { class: 'row small', style: 'justify-content:space-between;align-items:center' });
+  foot.appendChild(el('button', { type: 'button', class: 'linkbtn', text: 'Report a problem', onclick: function () { nt.reporting = !nt.reporting; renderNotice(); } }));
+  foot.appendChild(el('span', { class: 'muted', text: it.review === 'reviewed' ? 'Reviewed' : 'Draft, awaiting review' }));
+  p.appendChild(foot);
+  if (nt.reporting) {
+    var rt = el('textarea', { id: 'rep', 'aria-label': 'Describe the problem', style: 'min-height:70px' });
+    p.appendChild(rt);
+    p.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn', text: 'Save report', onclick: function () {
+      var v = rt.value.trim(); if (!v) return;
+      logEvent({ act: 'report', item: it.id, text: v.slice(0, 500) });
+      nt.reporting = false; nt.msg = 'Saved in your notebook. It goes with your export.'; nt.msgBad = false; renderNotice();
+    } })]));
+  }
+}
+
 /* ---------- Review: words that are due come back ---------- */
 var rv = { queue: [], idx: 0, tries: 0, done: false, hint: false, enOpen: false, msg: '', msgBad: false, note: '', picked: '', started: false, finished: false, resultFirst: 0, early: false, nothing: false, nextDue: 0, noItem: 0, reporting: false };
 function reviewItemFor(word, lastAct) {
@@ -1242,9 +1412,10 @@ function setStage(s) {
   document.querySelectorAll('#stages button[data-stage]').forEach(function (b) {
     if (b.getAttribute('data-stage') === s) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
-  $('stageLine').textContent = s === 'review' ? 'Stage 6 of 6. Words that are due come back, one at a time. Stages can be taken in any order.' : s === 'cloze' ? 'Stage 3 of 6. Fill the gap with the word that fits. Stages can be taken in any order.' : (s === 'listen' ? 'Stage 4 of 6. Listen to a sentence, then place its key word on the curve. Stages can be taken in any order.' : 'Stage 1 of 6. Look around the template first.');
+  $('stageLine').textContent = s === 'notice' ? 'Stage 2 of 6. Look for a pattern before you are told. Stages can be taken in any order.' : s === 'review' ? 'Stage 6 of 6. Words that are due come back, one at a time. Stages can be taken in any order.' : s === 'cloze' ? 'Stage 3 of 6. Fill the gap with the word that fits. Stages can be taken in any order.' : (s === 'listen' ? 'Stage 4 of 6. Listen to a sentence, then place its key word on the curve. Stages can be taken in any order.' : 'Stage 1 of 6. Look around the template first.');
   if (s === 'listen') { resetListen(); prepFrame(curListen()); }
   if (s === 'review') startReview(false);
+  if (s === 'notice') { nt.idx = 0; nt.finished = false; ntReset(); }
   renderPanel();
 }
 document.querySelectorAll('#stages button[data-stage]').forEach(function (b) { b.addEventListener('click', function () { setStage(b.getAttribute('data-stage')); }); });
