@@ -508,33 +508,33 @@ html[data-wh] .a4-page { background: #fff !important; border-color: #000 !import
 
 const LANG = {
   // --- Title (click it to change language) -------------------------------
-  title_tlr: "Relative Positions and Directions",   // e.g. "doko e ikimasu ka"  (shown first)
-  title_tl: "Relative Positions and Directions",   // e.g. "Tell me where to go"
-  title_sl: "Relative Positions and Directions",   // e.g. "Show me the way"
+  title_tlr: "TLR_TITLE",   // e.g. "doko e ikimasu ka"  (shown first)
+  title_tl: "TL_TITLE",   // e.g. "Tell me where to go"
+  title_sl: "SL_TITLE",   // e.g. "Show me the way"
 
   // --- Instructions (click to change language; they fade after 15 seconds) ---
-  instr_disappear_tlr: "(This will disappear in 15 seconds)",
-  instr_disappear_tl: "(This will disappear in 15 seconds)", // e.g. "(This will disappear in 15 seconds)"
-  instr_disappear_sl: "(This will disappear in 15 seconds)",
-  instr_body_tlr: "Drag round the person to turn them. Tap a dot or an arrow to see its word.",
-  instr_body_tl: "Drag round the person to turn them. Tap a dot or an arrow to see its word.", // e.g. "Grab either white circle and turn the wheel..."
-  instr_body_sl: "Drag round the person to turn them. Tap a dot or an arrow to see its word.",
+  instr_disappear_tlr: "INSTR_DISAPPEAR_TLR",
+  instr_disappear_tl: "INSTR_DISAPPEAR_TL", // e.g. "(This will disappear in 15 seconds)"
+  instr_disappear_sl: "INSTR_DISAPPEAR_SL",
+  instr_body_tlr: "INSTR_BODY_TLR",
+  instr_body_tl: "INSTR_BODY_TL", // e.g. "Grab either white circle and turn the wheel..."
+  instr_body_sl: "INSTR_BODY_SL",
 
   // --- Buttons ---------------------------------------------------------------
-  reset_label:     "Reset",      // e.g. "Reset"
-  show_all_label:  "Show All",   // e.g. "Show All"
-  hide_all_label:  "Hide All",   // e.g. "Hide All"
-  show_tlr_label:  "Show: TLR",   // e.g. "Show: TLR"  (the layer button; leave as is to keep the English label)
-  show_tl_label:   "Show: TL",    // e.g. "Show: TL"
-  show_sl_label:   "Show: SL",    // e.g. "Show: SL"
+  reset_label:     "RESET_LABEL",      // e.g. "Reset"
+  show_all_label:  "SHOW_ALL_LABEL",   // e.g. "Show All"
+  hide_all_label:  "HIDE_ALL_LABEL",   // e.g. "Hide All"
+  show_tlr_label:  "SHOW_TLR_LABEL",   // e.g. "Show: TLR"  (the layer button; leave as is to keep the English label)
+  show_tl_label:   "SHOW_TL_LABEL",    // e.g. "Show: TL"
+  show_sl_label:   "SHOW_SL_LABEL",    // e.g. "Show: SL"
 
   // --- Quiz strings -------------------------------------------------------
-  quiz_placeholder: "Type the word", // e.g. "Type the romanized reading..."
-  quiz_correct:     "Correct! ✓",     // e.g. "Correct! ✓"
-  quiz_wrong:       "Try again!",       // e.g. "Try again!"
+  quiz_placeholder: "QUIZ_PLACEHOLDER", // e.g. "Type the romanized reading..."
+  quiz_correct:     "QUIZ_CORRECT",     // e.g. "Correct! ✓"
+  quiz_wrong:       "QUIZ_WRONG",       // e.g. "Try again!"
 
   // --- Diacritic / romanization normalization ----------------------------
-  diacritic_instructions: "",
+  diacritic_instructions: "DIACRITIC_INSTRUCTIONS",
   // e.g. "Tip: macrons (ā→a, ō→o) may be typed as plain vowels."
   diacritic_map: [
       // ["ā","a"], ["ī","i"], ["ū","u"], ["ē","e"], ["ō","o"]
@@ -544,69 +544,69 @@ const LANG = {
   collapse_double_vowels: false,
 
   // --- The three view buttons (top right) ---
-  view_pos: "Positions", view_dir: "Directions", view_clock: "Clock",   // e.g. "Positions", "Directions", "Clock"
+  view_pos: "VIEW_POSITIONS", view_dir: "VIEW_DIRECTIONS", view_clock: "VIEW_CLOCK",   // e.g. "Positions", "Directions", "Clock"
 
   // --- Vocabulary data: 26 positions (front 8, back 6, left 6, right 6), 12 clock positions, 21 directions. Each is placed by its id; do not change the ids. ---
   V: [
-    {id:"JustInFront", tl:"just in front of me", tlr:"just in front of me", sl:"just in front of me"},
-    {id:"RightInFront", tl:"right in front of me", tlr:"right in front of me", sl:"right in front of me"},
-    {id:"DirectlyInFront", tl:"directly in front of me", tlr:"directly in front of me", sl:"directly in front of me"},
-    {id:"StraightInFront", tl:"straight in front of me", tlr:"straight in front of me", sl:"straight in front of me"},
-    {id:"AheadOfMe", tl:"ahead of me", tlr:"ahead of me", sl:"ahead of me"},
-    {id:"BeforeMe", tl:"before me", tlr:"before me", sl:"before me"},
-    {id:"UpAhead", tl:"up ahead", tlr:"up ahead", sl:"up ahead"},
-    {id:"WayUpInDistance", tl:"way up in the distance", tlr:"way up in the distance", sl:"way up in the distance"},
-    {id:"JustBehind", tl:"just behind me", tlr:"just behind me", sl:"just behind me"},
-    {id:"ToMyRear", tl:"to my rear", tlr:"to my rear", sl:"to my rear"},
-    {id:"BackBehind", tl:"back behind me", tlr:"back behind me", sl:"back behind me"},
-    {id:"ToBackOfMe", tl:"to the back of me", tlr:"to the back of me", sl:"to the back of me"},
-    {id:"RightBehind", tl:"right behind me", tlr:"right behind me", sl:"right behind me"},
-    {id:"WayBackBehind", tl:"way back behind me", tlr:"way back behind me", sl:"way back behind me"},
-    {id:"OnMyLeftHandSide", tl:"on my left hand side", tlr:"on my left hand side", sl:"on my left hand side"},
-    {id:"ToMyLeft", tl:"to my left", tlr:"to my left", sl:"to my left"},
-    {id:"ToLeftOfMe", tl:"to the left of me", tlr:"to the left of me", sl:"to the left of me"},
-    {id:"PortSide", tl:"port side", tlr:"port side", sl:"port side"},
-    {id:"OverToMyLeft", tl:"over to my left", tlr:"over to my left", sl:"over to my left"},
-    {id:"OverThereL", tl:"over there", tlr:"over there", sl:"over there"},
-    {id:"OnMyRightHandSide", tl:"on my right hand side", tlr:"on my right hand side", sl:"on my right hand side"},
-    {id:"ToMyRight", tl:"to my right", tlr:"to my right", sl:"to my right"},
-    {id:"ToRightOfMe", tl:"to the right of me", tlr:"to the right of me", sl:"to the right of me"},
-    {id:"StarboardSide", tl:"starboard side", tlr:"starboard side", sl:"starboard side"},
-    {id:"OverToMyRight", tl:"over to my right", tlr:"over to my right", sl:"over to my right"},
-    {id:"OverThereR", tl:"over there", tlr:"over there", sl:"over there"},
-    {id:"Clock12", tl:"at 12 o'clock", tlr:"at 12 o'clock", sl:"at 12 o'clock"},
-    {id:"Clock1", tl:"at 1 o'clock", tlr:"at 1 o'clock", sl:"at 1 o'clock"},
-    {id:"Clock2", tl:"at 2 o'clock", tlr:"at 2 o'clock", sl:"at 2 o'clock"},
-    {id:"Clock3", tl:"at 3 o'clock", tlr:"at 3 o'clock", sl:"at 3 o'clock"},
-    {id:"Clock4", tl:"at 4 o'clock", tlr:"at 4 o'clock", sl:"at 4 o'clock"},
-    {id:"Clock5", tl:"at 5 o'clock", tlr:"at 5 o'clock", sl:"at 5 o'clock"},
-    {id:"Clock6", tl:"at 6 o'clock", tlr:"at 6 o'clock", sl:"at 6 o'clock"},
-    {id:"Clock7", tl:"at 7 o'clock", tlr:"at 7 o'clock", sl:"at 7 o'clock"},
-    {id:"Clock8", tl:"at 8 o'clock", tlr:"at 8 o'clock", sl:"at 8 o'clock"},
-    {id:"Clock9", tl:"at 9 o'clock", tlr:"at 9 o'clock", sl:"at 9 o'clock"},
-    {id:"Clock10", tl:"at 10 o'clock", tlr:"at 10 o'clock", sl:"at 10 o'clock"},
-    {id:"Clock11", tl:"at 11 o'clock", tlr:"at 11 o'clock", sl:"at 11 o'clock"},
-    {id:"MoveForward", tl:"move forward", tlr:"move forward", sl:"move forward"},
-    {id:"GoStraightAhead", tl:"go straight ahead", tlr:"go straight ahead", sl:"go straight ahead"},
-    {id:"GoForward", tl:"go forward", tlr:"go forward", sl:"go forward"},
-    {id:"WalkStraightAhead", tl:"walk straight ahead", tlr:"walk straight ahead", sl:"walk straight ahead"},
-    {id:"Advance", tl:"advance", tlr:"advance", sl:"advance"},
-    {id:"VeerLeft", tl:"veer to the left", tlr:"veer to the left", sl:"veer to the left"},
-    {id:"VeerRight", tl:"veer to the right", tlr:"veer to the right", sl:"veer to the right"},
-    {id:"TurnLeft", tl:"turn left", tlr:"turn left", sl:"turn left"},
-    {id:"TurnRight", tl:"turn right", tlr:"turn right", sl:"turn right"},
-    {id:"GoAroundLeft", tl:"go around to the left", tlr:"go around to the left", sl:"go around to the left"},
-    {id:"GoAroundRight", tl:"go around to the right", tlr:"go around to the right", sl:"go around to the right"},
-    {id:"MoveOverLeft", tl:"move over to the left", tlr:"move over to the left", sl:"move over to the left"},
-    {id:"MoveOverRight", tl:"move over to the right", tlr:"move over to the right", sl:"move over to the right"},
-    {id:"MoveSideways", tl:"move sideways", tlr:"move sideways", sl:"move sideways"},
-    {id:"MoveOver", tl:"move over", tlr:"move over", sl:"move over"},
-    {id:"LookBackLeft", tl:"look back over my left shoulder", tlr:"look back over my left shoulder", sl:"look back over my left shoulder"},
-    {id:"LookBackRight", tl:"look back over my right shoulder", tlr:"look back over my right shoulder", sl:"look back over my right shoulder"},
-    {id:"WalkBack", tl:"walk back", tlr:"walk back", sl:"walk back"},
-    {id:"GoBack", tl:"go back", tlr:"go back", sl:"go back"},
-    {id:"GoBackwards", tl:"go backwards", tlr:"go backwards", sl:"go backwards"},
-    {id:"Retreat", tl:"retreat", tlr:"retreat", sl:"retreat"}
+    {id:"JustInFront", tl:"TL-JustInFront", tlr:"TLR-JustInFront", sl:"SL-JustInFront"},
+    {id:"RightInFront", tl:"TL-RightInFront", tlr:"TLR-RightInFront", sl:"SL-RightInFront"},
+    {id:"DirectlyInFront", tl:"TL-DirectlyInFront", tlr:"TLR-DirectlyInFront", sl:"SL-DirectlyInFront"},
+    {id:"StraightInFront", tl:"TL-StraightInFront", tlr:"TLR-StraightInFront", sl:"SL-StraightInFront"},
+    {id:"AheadOfMe", tl:"TL-AheadOfMe", tlr:"TLR-AheadOfMe", sl:"SL-AheadOfMe"},
+    {id:"BeforeMe", tl:"TL-BeforeMe", tlr:"TLR-BeforeMe", sl:"SL-BeforeMe"},
+    {id:"UpAhead", tl:"TL-UpAhead", tlr:"TLR-UpAhead", sl:"SL-UpAhead"},
+    {id:"WayUpInDistance", tl:"TL-WayUpInDistance", tlr:"TLR-WayUpInDistance", sl:"SL-WayUpInDistance"},
+    {id:"JustBehind", tl:"TL-JustBehind", tlr:"TLR-JustBehind", sl:"SL-JustBehind"},
+    {id:"ToMyRear", tl:"TL-ToMyRear", tlr:"TLR-ToMyRear", sl:"SL-ToMyRear"},
+    {id:"BackBehind", tl:"TL-BackBehind", tlr:"TLR-BackBehind", sl:"SL-BackBehind"},
+    {id:"ToBackOfMe", tl:"TL-ToBackOfMe", tlr:"TLR-ToBackOfMe", sl:"SL-ToBackOfMe"},
+    {id:"RightBehind", tl:"TL-RightBehind", tlr:"TLR-RightBehind", sl:"SL-RightBehind"},
+    {id:"WayBackBehind", tl:"TL-WayBackBehind", tlr:"TLR-WayBackBehind", sl:"SL-WayBackBehind"},
+    {id:"OnMyLeftHandSide", tl:"TL-OnMyLeftHandSide", tlr:"TLR-OnMyLeftHandSide", sl:"SL-OnMyLeftHandSide"},
+    {id:"ToMyLeft", tl:"TL-ToMyLeft", tlr:"TLR-ToMyLeft", sl:"SL-ToMyLeft"},
+    {id:"ToLeftOfMe", tl:"TL-ToLeftOfMe", tlr:"TLR-ToLeftOfMe", sl:"SL-ToLeftOfMe"},
+    {id:"PortSide", tl:"TL-PortSide", tlr:"TLR-PortSide", sl:"SL-PortSide"},
+    {id:"OverToMyLeft", tl:"TL-OverToMyLeft", tlr:"TLR-OverToMyLeft", sl:"SL-OverToMyLeft"},
+    {id:"OverThereL", tl:"TL-OverThereL", tlr:"TLR-OverThereL", sl:"SL-OverThereL"},
+    {id:"OnMyRightHandSide", tl:"TL-OnMyRightHandSide", tlr:"TLR-OnMyRightHandSide", sl:"SL-OnMyRightHandSide"},
+    {id:"ToMyRight", tl:"TL-ToMyRight", tlr:"TLR-ToMyRight", sl:"SL-ToMyRight"},
+    {id:"ToRightOfMe", tl:"TL-ToRightOfMe", tlr:"TLR-ToRightOfMe", sl:"SL-ToRightOfMe"},
+    {id:"StarboardSide", tl:"TL-StarboardSide", tlr:"TLR-StarboardSide", sl:"SL-StarboardSide"},
+    {id:"OverToMyRight", tl:"TL-OverToMyRight", tlr:"TLR-OverToMyRight", sl:"SL-OverToMyRight"},
+    {id:"OverThereR", tl:"TL-OverThereR", tlr:"TLR-OverThereR", sl:"SL-OverThereR"},
+    {id:"Clock12", tl:"TL-Clock12", tlr:"TLR-Clock12", sl:"SL-Clock12"},
+    {id:"Clock1", tl:"TL-Clock1", tlr:"TLR-Clock1", sl:"SL-Clock1"},
+    {id:"Clock2", tl:"TL-Clock2", tlr:"TLR-Clock2", sl:"SL-Clock2"},
+    {id:"Clock3", tl:"TL-Clock3", tlr:"TLR-Clock3", sl:"SL-Clock3"},
+    {id:"Clock4", tl:"TL-Clock4", tlr:"TLR-Clock4", sl:"SL-Clock4"},
+    {id:"Clock5", tl:"TL-Clock5", tlr:"TLR-Clock5", sl:"SL-Clock5"},
+    {id:"Clock6", tl:"TL-Clock6", tlr:"TLR-Clock6", sl:"SL-Clock6"},
+    {id:"Clock7", tl:"TL-Clock7", tlr:"TLR-Clock7", sl:"SL-Clock7"},
+    {id:"Clock8", tl:"TL-Clock8", tlr:"TLR-Clock8", sl:"SL-Clock8"},
+    {id:"Clock9", tl:"TL-Clock9", tlr:"TLR-Clock9", sl:"SL-Clock9"},
+    {id:"Clock10", tl:"TL-Clock10", tlr:"TLR-Clock10", sl:"SL-Clock10"},
+    {id:"Clock11", tl:"TL-Clock11", tlr:"TLR-Clock11", sl:"SL-Clock11"},
+    {id:"MoveForward", tl:"TL-MoveForward", tlr:"TLR-MoveForward", sl:"SL-MoveForward"},
+    {id:"GoStraightAhead", tl:"TL-GoStraightAhead", tlr:"TLR-GoStraightAhead", sl:"SL-GoStraightAhead"},
+    {id:"GoForward", tl:"TL-GoForward", tlr:"TLR-GoForward", sl:"SL-GoForward"},
+    {id:"WalkStraightAhead", tl:"TL-WalkStraightAhead", tlr:"TLR-WalkStraightAhead", sl:"SL-WalkStraightAhead"},
+    {id:"Advance", tl:"TL-Advance", tlr:"TLR-Advance", sl:"SL-Advance"},
+    {id:"VeerLeft", tl:"TL-VeerLeft", tlr:"TLR-VeerLeft", sl:"SL-VeerLeft"},
+    {id:"VeerRight", tl:"TL-VeerRight", tlr:"TLR-VeerRight", sl:"SL-VeerRight"},
+    {id:"TurnLeft", tl:"TL-TurnLeft", tlr:"TLR-TurnLeft", sl:"SL-TurnLeft"},
+    {id:"TurnRight", tl:"TL-TurnRight", tlr:"TLR-TurnRight", sl:"SL-TurnRight"},
+    {id:"GoAroundLeft", tl:"TL-GoAroundLeft", tlr:"TLR-GoAroundLeft", sl:"SL-GoAroundLeft"},
+    {id:"GoAroundRight", tl:"TL-GoAroundRight", tlr:"TLR-GoAroundRight", sl:"SL-GoAroundRight"},
+    {id:"MoveOverLeft", tl:"TL-MoveOverLeft", tlr:"TLR-MoveOverLeft", sl:"SL-MoveOverLeft"},
+    {id:"MoveOverRight", tl:"TL-MoveOverRight", tlr:"TLR-MoveOverRight", sl:"SL-MoveOverRight"},
+    {id:"MoveSideways", tl:"TL-MoveSideways", tlr:"TLR-MoveSideways", sl:"SL-MoveSideways"},
+    {id:"MoveOver", tl:"TL-MoveOver", tlr:"TLR-MoveOver", sl:"SL-MoveOver"},
+    {id:"LookBackLeft", tl:"TL-LookBackLeft", tlr:"TLR-LookBackLeft", sl:"SL-LookBackLeft"},
+    {id:"LookBackRight", tl:"TL-LookBackRight", tlr:"TLR-LookBackRight", sl:"SL-LookBackRight"},
+    {id:"WalkBack", tl:"TL-WalkBack", tlr:"TLR-WalkBack", sl:"SL-WalkBack"},
+    {id:"GoBack", tl:"TL-GoBack", tlr:"TLR-GoBack", sl:"SL-GoBack"},
+    {id:"GoBackwards", tl:"TL-GoBackwards", tlr:"TLR-GoBackwards", sl:"SL-GoBackwards"},
+    {id:"Retreat", tl:"TL-Retreat", tlr:"TLR-Retreat", sl:"SL-Retreat"}
   ]
 };
 
