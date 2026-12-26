@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<!-- Last updated: 2026-12-26 @ 3:01 p.m. (Mangawhai, NZ) -->
+<html lang="en" class="no-quiz" data-scheme="night" data-bk="1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relative Positions and Directions — Logographic — Generic</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #c4eaf8; overflow: hidden; }
+        .a4-page { width: 90vw; height: 88vh; border: 5px solid black; background-color: #c4eaf8; box-sizing: border-box; position: relative; touch-action: none; z-index: 1; overflow: hidden; }
+        .watermark { position: absolute; bottom: 5px; width: 100%; text-align: center; font-size: 11px; color: rgba(0,0,0,0.3); font-weight: bold; pointer-events: none; user-select: none; z-index: 0; }
+        svg { width: 100%; height: 100%; overflow: visible; }
+        .title-box { position: absolute; top: 10px; left: 10px; font-size: 1em; font-weight: bold; text-align: center; cursor: pointer; border: 1px solid black; padding: 10px; background-color: white; color: #0d2d42; z-index: 2; font-family: Arial, sans-serif; }
+        .drag-instruction { position: absolute; top: 60px; right: 10px; font-size: 0.9em; padding: 5px 10px; background-color: rgba(255,255,255,0.9); border: 1px solid #ccc; border-radius: 4px; z-index: 3; opacity: 1; transition: opacity 3s ease; }
+        .drag-instruction.fade { opacity: 0; }
+    /* 2026-11-06 Phone layout, Audio, Print, Full Screen, Tools menu and no Quiz on the Compass */
+    .a4-page { height: 86vh; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; }
+    .a4-page > svg { grid-column: 1 / 3; grid-row: 2; min-height: 0; width: 100%; height: 100%; }
+    #cmpInfo { position: static; grid-column: 1; grid-row: 1; z-index: 3; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px; }
+    #cmpInfo .title-box { position: static; transform: none; left: auto; top: auto; }
+    #cmpInfo .title-box.hidden { transform: scale(0.9); }
+    #cmpInfo .day-indicator, #cmpInfo .drag-instruction { position: static; transform: none; left: auto; top: auto; min-width: 0; white-space: normal; }
+    #cmpCtl { position: static; grid-column: 2; grid-row: 1; z-index: 200; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; align-items: flex-start; margin: 10px; }
+    .a4-page > .watermark { position: static; grid-column: 1 / 3; grid-row: 3; padding: 0 0 4px; }
+    #cmpCtl .tb { position: static; transform: none; left: auto; top: auto; min-width: 0; font-weight: normal; background: #3366cc; color: #fff; border: 0; border-radius: 4px; padding: 7px 12px; font: 14px Arial, sans-serif; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+    #cmpCtl .tb:hover { background: #254e9c; }
+    #printList { display: none; }
+    .textBox { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.audio-wrap { position: relative; display: flex; flex-direction: column; align-items: stretch; width: 104px; box-sizing: border-box; background-color: #3366cc; color: #fff; border-radius: 4px; padding: 3px 6px 2px; }
+    .audio-wrap:hover { background-color: #254e9c; }
+    .audio-wrap #auCycle { background: transparent; border: 0; color: inherit; font: inherit; font-size: 14px; padding: 4px 0 1px; margin: 0; cursor: pointer; white-space: nowrap; text-align: center; -webkit-tap-highlight-color: transparent; }
+    .controls .audio-wrap #auCycle:hover { background: transparent; }
+    .audio-wrap #auVol2 { width: 100%; height: 14px; margin: 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none; touch-action: none; cursor: pointer; --p: 80%; }
+    .audio-wrap #auVol2::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(to right, #007FFF 0, #007FFF var(--p), #B0E0E6 var(--p), #B0E0E6 100%); }
+    .audio-wrap #auVol2::-moz-range-track { height: 5px; border-radius: 3px; background: #B0E0E6; }
+    .audio-wrap #auVol2::-moz-range-progress { height: 5px; border-radius: 3px; background: #007FFF; }
+    .audio-wrap #auVol2::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -4.5px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c8fbff 0%, #2fd0e8 38%, #7fb8f0 68%, #ff9cc8 100%); box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+    .audio-wrap #auVol2::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c8fbff 0%, #2fd0e8 38%, #7fb8f0 68%, #ff9cc8 100%); box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+    @media (pointer: coarse) { .audio-wrap { width: 112px; } .audio-wrap #auVol2 { height: 20px; } .audio-wrap #auVol2::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -6.5px; } .audio-wrap #auVol2::-moz-range-thumb { width: 18px; height: 18px; } }
+    @media (max-height: 520px) and (orientation: landscape) { .audio-wrap { width: 86px; padding: 1px 5px 0; } .audio-wrap #auCycle { font-size: 11px; padding: 2px 0 0; } .audio-wrap #auVol2 { height: 13px; } }
+    #auToast { position: fixed; z-index: 1100; background: rgba(40,40,40,.92); color: #fff; font: 14px Arial, sans-serif; padding: 7px 12px; border-radius: 8px; max-width: min(92vw, 360px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+    .tools-wrap { position: relative; }
+    #toolsBtn { min-width: 74px; }
+    .tools-dd { display: none; position: absolute; top: 100%; left: 0; margin-top: 4px; min-width: 9.5em; background: #3366cc; border-radius: 6px; overflow: hidden; z-index: 400; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+    .tools-dd.active { display: block; }
+    .tools-dd button { display: block; width: 100%; text-align: left; background: #3366cc; color: #fff; border: 0; border-bottom: 1px solid rgba(255,255,255,.35); padding: 9px 14px; font: 14px Arial, sans-serif; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+    .tools-dd button:last-child { border-bottom: 0; }
+    .tools-dd button:hover { background: #254e9c; }
+    html[data-scheme="nocolour"] body { background: #e6e6e6; }
+    html[data-scheme="nocolour"] .a4-page { filter: grayscale(1); }
+    @media screen {
+      html[data-scheme="night"] body { background: #0b1330; }
+      html[data-scheme="night"] .a4-page { background: #14213d; border-color: #8a96b8; }
+      html[data-scheme="night"] .circle-path { stroke: #aab4d0; }
+      html[data-scheme="night"] .segment-label { fill: #c5cce0; }
+      html[data-scheme="night"] .textBox div { color: #fff !important; text-shadow: none !important; }
+      html[data-scheme="night"] .title-box, html[data-scheme="night"] .day-indicator { background: #1f2f55; color: #e8eefc; border-color: #8a96b8; }
+      html[data-scheme="night"] .watermark { color: rgba(255,255,255,.45); }
+    }
+    /* Phone held upright: title and direction, buttons, the compass as large as fits, then the watermark */
+    @media (max-width: 700px) and (min-height: 521px) {
+      html, body { overflow: hidden; }
+      body { display: block; height: 100vh; height: 100dvh; padding: 0; }
+      .a4-page { width: 100vw; height: 100vh; height: 100dvh; border: 0; display: grid; grid-template-columns: 100%; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+      #cmpInfo { grid-column: 1; grid-row: 1; justify-content: center; max-width: 96%; margin: 6px 0 0; gap: 4px 6px; }
+      #cmpInfo .title-box { padding: 6px 12px; font-size: .95em; text-align: center; }
+      #cmpInfo .day-indicator { font-size: .95em; padding: 4px 10px; }
+      #cmpInfo .drag-instruction { font-size: .8em; max-width: 92vw; text-align: center; }
+      #cmpCtl { grid-column: 1; grid-row: 2; justify-content: center; margin: 6px 4px; }
+      #cmpCtl .tb { padding: 7px 10px; font-size: 13px; }
+      .a4-page > svg { grid-column: 1; grid-row: 3; }
+      .a4-page > .watermark { grid-column: 1; grid-row: 4; }
+    }
+    /* Phone held sideways (or any short window, e.g. inside the viewer, about 690 x 200): text column on the left, compass at full height on the right */
+    @media (max-height: 520px) and (orientation: landscape) {
+      html, body { overflow: hidden; }
+      body { display: block; height: 100vh; height: 100dvh; padding: 0; }
+      .a4-page { width: 100vw; height: 100vh; height: 100dvh; border: 0; display: grid; grid-template-columns: minmax(190px, 42%) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; }
+      #cmpInfo { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; margin: 4px; gap: 3px; }
+      #cmpInfo .title-box { padding: 3px 8px; font-size: .8em; }
+      #cmpInfo .day-indicator { font-size: .8em; padding: 2px 8px; }
+      #cmpInfo .drag-instruction { display: none; }
+      #cmpCtl { grid-column: 1; grid-row: 2; justify-content: flex-start; margin: 2px 4px; gap: 4px; }
+      #cmpCtl .tb { padding: 4px 8px; font-size: 11px; }
+      .a4-page > svg { grid-column: 2; grid-row: 1 / 5; }
+      .a4-page > .watermark { grid-column: 1; grid-row: 4; text-align: left; font-size: 9px; padding: 0 4px 2px; }
+    }
+    /* Print: the compass on the left and every direction listed on the right, on one A4 landscape sheet */
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; padding: 0 !important; display: block !important; }
+      .a4-page { width: 100% !important; height: 188mm !important; border: 0 !important; overflow: visible !important; display: grid !important; grid-template-columns: 152mm 1fr; grid-template-rows: auto 1fr auto; column-gap: 6mm; filter: none !important; }
+      .a4-page > svg { grid-column: 1; grid-row: 1 / 4; width: 152mm !important; height: 152mm !important; align-self: center; }
+      #cmpInfo { position: static !important; grid-column: 2; grid-row: 1; max-width: none; margin: 0 0 3mm; }
+      #cmpInfo .title-box { font-size: 14pt; border: 0; padding: 0; }
+      #cmpInfo .day-indicator, #cmpInfo .drag-instruction { display: none !important; }
+      #printList { display: block !important; grid-column: 2; grid-row: 2; font: 8.5pt Arial, sans-serif; overflow: hidden; }
+      #printList .pl-row { display: grid; grid-template-columns: 14mm 1fr 1fr 1fr; gap: 2mm; padding: 0.6mm 0; border-bottom: 0.2mm solid #ddd; }
+      #printList .pl-row.rom { grid-template-columns: 14mm 1fr 1fr; }
+      #printList .pl-h { color: #777; }
+      .a4-page > .watermark { position: static !important; grid-column: 2; grid-row: 3; text-align: right; }
+      .textBox { display: block !important; opacity: 1 !important; transform: none !important; }
+      #cmpCtl, .quiz-container, .vocabulary-array, #auToast { display: none !important; }
+    }
+    @media (max-height: 520px) and (orientation: landscape) { .audio-wrap #auVol2::-webkit-slider-thumb { width: 13px; height: 13px; margin-top: -4px; } .audio-wrap #auVol2::-moz-range-thumb { width: 13px; height: 13px; } }
+    #textSizePanel { position: fixed; z-index: 700; display: none; background: #fff; color: #222; border: 1px solid #555; border-radius: 8px; padding: 6px 10px 8px; box-shadow: 0 2px 10px rgba(0,0,0,.35); font: 13px Arial, sans-serif; width: min(300px, 88vw); touch-action: none; }
+    #textSizePanel .tsHead { cursor: grab; display: flex; justify-content: space-between; align-items: center; font-weight: bold; user-select: none; margin-bottom: 4px; }
+    #textSizePanel .tsHead button { border: 0; background: none; font-size: 20px; cursor: pointer; line-height: 1; }
+    #textSizePanel .tsTarget { margin: 2px 0 4px; min-height: 1.2em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #textSizePanel input[type=range] { width: 100%; touch-action: pan-y; }
+    #textSizePanel .tsRow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+    #textSizePanel button.tsReset { padding: 3px 10px; cursor: pointer; }
+    .textBox:hover div { background: #fff176; border-radius: 4px; }
+    .cmp-ghost { position: fixed; z-index: 1000; left: 0; top: 0; background: #fff176; border: 1px solid #b8860b; border-radius: 5px; box-shadow: 0 8px 24px rgba(0,0,0,.45); font-family: Arial, sans-serif; font-weight: bold; color: #000; white-space: nowrap; padding: 2px 5px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform-origin: 50% 50%; }
+    @media print { #textSizePanel, .cmp-ghost { display: none !important; } }
+
+    .textBox.visible { display: block; transform: scale(1) translateY(0); }
+
+    </style>
+    <style id="cx-style">
+/* ===== CONCEPTIONARY STYLE SHEET v0.1 (trial on the Compass, 2026-11-06) =====
+   One block of design tokens plus the rules that use them. It sits AFTER the template's own CSS and only changes looks, never behaviour.
+   Colour: ink / muted / surface / line, ONE primary (controls), ONE accent (the active word and highlight). Every text pair is 4.5:1 or better.
+   Type: one system font stack (set by script into --cx-font so the word measuring uses the same font), weights 600 and 700 only.
+   Spacing scale 4 / 8 / 12 / 16 / 24 px. Radius 10 (controls) and 16 (page card). Motion 150-250 ms, switched off by prefers-reduced-motion.
+   NOTE: inside an SVG foreignObject one CSS px is one SVG unit, so borders, radii and shadows on words are written in tiny values. */
+:root {
+  --cx-ink: #1f2937; --cx-muted: #4b5565; --cx-faint: #6b7280;
+  --cx-surface: #ffffff; --cx-bg: #eef1f7; --cx-line: #d3d9e6;
+  --cx-primary: #2a56c6; --cx-primary-dark: #1f428f; --cx-on-primary: #ffffff;
+  --cx-accent: #f2b01e; --cx-accent-soft: #fff4cf;
+  --cx-btn-bg: #e4ecf8; --cx-btn-bg-hover: #d3e0f5; --cx-btn-bg-on: #bcd0f0; --cx-btn-ink: #1d3b80; --cx-btn-line: #bccbe8;
+  --cx-disc-a: #fffdf6; --cx-disc-b: #efe8d4; --cx-disc-line: #d9cfb4;
+  --cx-s1: 4px; --cx-s2: 8px; --cx-s3: 12px; --cx-s4: 16px; --cx-s5: 24px;
+  --cx-r-ctl: 10px; --cx-r-card: 16px;
+  --cx-shadow-sm: 0 1px 2px rgba(20,30,60,.12); --cx-shadow-md: 0 4px 14px rgba(20,30,60,.16);
+  --cx-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --cx-t: 180ms ease;
+}
+html[data-scheme="night"] {
+  --cx-ink: #e6ebf7; --cx-muted: #b4bfd8; --cx-faint: #8f9cb8;
+  --cx-surface: #172036; --cx-bg: #0d1424; --cx-line: #2e3a58;
+  --cx-primary: #3d63c9; --cx-primary-dark: #2f4fa6; --cx-accent: #f2b01e; --cx-accent-soft: #3a3320;
+  --cx-btn-bg: #24304e; --cx-btn-bg-hover: #2e3c60; --cx-btn-bg-on: #3a4a74; --cx-btn-ink: #d6e0fa; --cx-btn-line: #3b4a70;
+  --cx-disc-a: #1c2846; --cx-disc-b: #121b33; --cx-disc-line: #3a4768;
+}
+body { font-family: var(--cx-font); color: var(--cx-ink); background: var(--cx-bg); }
+@media (min-width: 701px) and (min-height: 521px) {
+  body { background: radial-gradient(ellipse at 50% 30%, #ffffff 0%, var(--cx-bg) 70%); }
+  .a4-page { border: 1px solid var(--cx-line); border-radius: var(--cx-r-card); box-shadow: var(--cx-shadow-md); background: var(--cx-surface); }
+}
+.a4-page { background: var(--cx-surface); }
+/* title and indicator: quiet cards */
+.title-box { font-family: var(--cx-font); font-weight: 700; font-size: 1.05em; color: var(--cx-ink); background: var(--cx-surface); border: 1px solid var(--cx-line); border-radius: var(--cx-r-ctl); box-shadow: var(--cx-shadow-sm); padding: var(--cx-s2) var(--cx-s3); transition: box-shadow var(--cx-t), transform var(--cx-t), opacity .5s ease; }
+.title-box:hover { box-shadow: var(--cx-shadow-md); }
+.direction-indicator, .day-indicator { font-family: var(--cx-font); font-weight: 600; color: var(--cx-ink); background: var(--cx-accent-soft); border: 1px solid var(--cx-accent); border-radius: 999px; padding: var(--cx-s1) var(--cx-s3); }
+.drag-instruction { font-family: var(--cx-font); color: var(--cx-muted); background: var(--cx-surface); border: 1px solid var(--cx-line); border-radius: var(--cx-r-ctl); }
+/* controls: one button style */
+#cmpCtl .tb, .quiz-container button { font-family: var(--cx-font); font-weight: 600; letter-spacing: .01em; background: var(--cx-btn-bg); color: var(--cx-btn-ink); border: 1px solid var(--cx-btn-line); border-radius: var(--cx-r-ctl); box-shadow: var(--cx-shadow-sm); min-height: 38px; transition: background var(--cx-t), transform var(--cx-t), box-shadow var(--cx-t); }
+#cmpCtl .tb:hover { background: var(--cx-btn-bg-hover); box-shadow: var(--cx-shadow-md); }
+#cmpCtl .tb.on { background: var(--cx-btn-bg-on); border-color: var(--cx-primary); }
+#cmpCtl .tb:active, .audio-wrap:active { transform: scale(.97); box-shadow: none; }
+#cmpCtl .tb:focus-visible, .audio-wrap #auCycle:focus-visible, .tools-dd button:focus-visible { outline: 3px solid var(--cx-accent); outline-offset: 2px; }
+.audio-wrap { background: var(--cx-btn-bg); color: var(--cx-btn-ink); border: 1px solid var(--cx-btn-line); border-radius: var(--cx-r-ctl); box-shadow: var(--cx-shadow-sm); transition: background var(--cx-t); }
+.audio-wrap:hover { background: var(--cx-btn-bg-hover); }
+.audio-wrap #auVol2::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--cx-primary) 0, var(--cx-primary) var(--p), var(--cx-btn-line) var(--p), var(--cx-btn-line) 100%) !important; }
+.audio-wrap #auVol2::-moz-range-track { background: var(--cx-btn-line) !important; } .audio-wrap #auVol2::-moz-range-progress { background: var(--cx-primary) !important; }
+.audio-wrap #auCycle { font-family: var(--cx-font); font-weight: 600; }
+.tools-dd { background: var(--cx-surface); border: 1px solid var(--cx-line); border-radius: 12px; box-shadow: var(--cx-shadow-md); }
+.tools-dd button { background: var(--cx-surface); color: var(--cx-btn-ink); font-family: var(--cx-font); border-bottom: 1px solid var(--cx-line); transition: background var(--cx-t); }
+.tools-dd button:hover { background: var(--cx-accent-soft); }
+#textSizePanel { font-family: var(--cx-font); background: var(--cx-surface); color: var(--cx-ink); border: 1px solid var(--cx-line); border-radius: 12px; box-shadow: var(--cx-shadow-md); }
+#textSizePanel button.tsReset { border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-surface); color: var(--cx-ink); }
+@media (pointer: coarse) { #cmpCtl .tb { min-height: 44px; } .tools-dd button { padding-top: 12px; padding-bottom: 12px; } }
+@media (max-height: 520px) and (orientation: landscape) { #cmpCtl .tb { min-height: 32px; } }
+/* the dial */
+.circle-path, .compass-circle { stroke: var(--cx-ink); stroke-width: 0.45; }
+.degree-marker { stroke: #aab2c2; } .major-marker { stroke: #6f7889; }
+.degree-label { fill: var(--cx-faint); font-family: var(--cx-font); }
+.segment-label { font-family: var(--cx-font); fill: var(--cx-ink); }
+.quadrant-fill { fill-opacity: .42; }
+.q1-quadrant { fill: #c9defc; } .q2-quadrant { fill: #fdeaa8; } .q3-quadrant { fill: #fcd2ad; } .q4-quadrant { fill: #f8c4de; }
+.compass-rose-decoration { stroke: var(--cx-faint); opacity: .35; }
+.needle-north { fill: #d64545; stroke: #8f2323; } .needle-south { fill: #3b6fd8; stroke: #1f3f8f; }
+.compass-arrow { filter: drop-shadow(0 .6px 1px rgba(20,30,60,.35)); }
+/* words on the dial: the active word is a chip with the accent edge; the others are quiet but fully readable */
+.textBox div { font-family: var(--cx-font) !important; font-weight: 600 !important; color: var(--cx-muted) !important; text-shadow: 0 0 .8px var(--cx-surface) !important; border-radius: 1.6px; transition: background var(--cx-t), color var(--cx-t); }
+.textBox.active div { font-weight: 700 !important; color: var(--cx-ink) !important; background: rgba(255,255,255,.94); box-shadow: 0 0 0 .35px var(--cx-accent), 0 .5px 1.2px rgba(20,30,60,.2); text-shadow: none !important; }
+html[data-scheme="night"] .textBox.active div { background: rgba(23,32,54,.94); }
+.textBox:hover div { background: #fff176 !important; color: #1f2937 !important; }
+.watermark { color: var(--cx-faint); font-family: var(--cx-font); font-weight: 600; opacity: .85; }
+.cmp-ghost { font-family: var(--cx-font); border-radius: 10px; background: #fff176; border-color: var(--cx-accent); color: #1f2937; }
+html[data-scheme="night"] body { background: var(--cx-bg); }
+html[data-scheme="night"] .a4-page, html[data-scheme="night"] .title-box { background: var(--cx-surface); border-color: var(--cx-line); }
+html[data-scheme="night"] .title-box, html[data-scheme="night"] .direction-indicator { color: var(--cx-ink); }
+html[data-scheme="night"] .direction-indicator { background: var(--cx-accent-soft); border-color: var(--cx-accent); }
+html[data-scheme="night"] .quadrant-fill { fill-opacity: .22; }
+html[data-scheme="night"] .tools-dd, html[data-scheme="night"] #textSizePanel { background: var(--cx-surface); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print { body { background: #fff !important; } .textBox div, .textBox.active div { color: #000 !important; background: none !important; box-shadow: none !important; } }
+/* colour disc behind the dial (inserted by script as #cxDisc) */
+#cxDisc { fill: url(#cxDiscGrad); stroke: var(--cx-disc-line); stroke-width: .35; filter: drop-shadow(0 .5px 1.2px rgba(60,50,20,.18)); }
+html[data-scheme="night"] #cxDisc { filter: none; }
+html[data-scheme="nocolour"] #cxDisc { filter: grayscale(1); }
+@media print { #cxDisc { filter: none; } }
+
+/* ===== v0.3: pearl buttons and a silver slider ===== */
+:root {
+  --cx-pearl: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 38%, rgba(255,255,255,0) 62%),
+              linear-gradient(135deg, #f8f5ff 0%, #e4edfb 32%, #f3e8f5 62%, #e2f1f3 100%);
+  --cx-pearl-hover: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,1) 0%, rgba(255,255,255,.45) 40%, rgba(255,255,255,0) 64%),
+              linear-gradient(135deg, #f3eefe 0%, #d6e4fa 32%, #efdff3 62%, #d3ebef 100%);
+  --cx-pearl-on: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.75) 0%, rgba(255,255,255,.2) 40%, rgba(255,255,255,0) 64%),
+              linear-gradient(135deg, #cfdcf5 0%, #b3c8ee 35%, #cdbfe9 65%, #b4d9e3 100%);
+  --cx-pearl-edge: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(110,125,175,.20), inset 0 0 0 1px rgba(255,255,255,.35);
+}
+html[data-scheme="night"] {
+  --cx-pearl: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.07) 40%, rgba(255,255,255,0) 64%),
+              linear-gradient(135deg, #2c3a5c 0%, #34456d 35%, #3a3560 65%, #2b4458 100%);
+  --cx-pearl-hover: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.3) 0%, rgba(255,255,255,.1) 40%, rgba(255,255,255,0) 64%),
+              linear-gradient(135deg, #34456d 0%, #3f5486 35%, #473f78 65%, #345468 100%);
+  --cx-pearl-on: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 40%, rgba(255,255,255,0) 64%),
+              linear-gradient(135deg, #46609c 0%, #4d6bb0 35%, #5a4d98 65%, #3f6f8a 100%);
+  --cx-pearl-edge: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 5px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.06);
+}
+#cmpCtl .tb, .audio-wrap, .tools-dd button {
+  background-image: var(--cx-pearl); background-size: 100% 100%, 220% 220%; background-position: 0 0, 0% 0%; background-repeat: no-repeat;
+  transition: background-position .6s ease, box-shadow var(--cx-t), transform var(--cx-t), border-color var(--cx-t);
+}
+#cmpCtl .tb, .audio-wrap { box-shadow: var(--cx-pearl-edge), 0 1px 2px rgba(20,30,60,.16); }
+#cmpCtl .tb:hover, .audio-wrap:hover { background-image: var(--cx-pearl-hover); background-position: 0 0, 100% 100%; box-shadow: var(--cx-pearl-edge), 0 3px 8px rgba(20,30,60,.20); }
+#cmpCtl .tb.on { background-image: var(--cx-pearl-on); box-shadow: var(--cx-pearl-edge), 0 1px 2px rgba(20,30,60,.16); }
+#cmpCtl .tb:active, .audio-wrap:active { box-shadow: inset 0 2px 5px rgba(60,70,110,.28); }
+.tools-dd button { box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+.tools-dd button:hover { background-image: var(--cx-pearl-hover); background-position: 0 0, 100% 100%; }
+/* Audio slider: a silver ball like the compass pivot, on a channel that darkens from light grey (quiet) to black (loud) */
+.audio-wrap #auVol2::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; border: 1px solid #8e9097; box-sizing: border-box; background: linear-gradient(to right, #e4e6ea 0%, #a9abb2 35%, #4a4b51 70%, #0b0b0d 100%) !important; box-shadow: inset 0 1px 1px rgba(0,0,0,.25); }
+.audio-wrap #auVol2::-moz-range-track { height: 6px; border-radius: 3px; border: 1px solid #8e9097; box-sizing: border-box; background: linear-gradient(to right, #e4e6ea 0%, #a9abb2 35%, #4a4b51 70%, #0b0b0d 100%) !important; }
+.audio-wrap #auVol2::-moz-range-progress { background: transparent !important; }
+.audio-wrap #auVol2::-webkit-slider-thumb { box-sizing: border-box; border: 1px solid #555; margin-top: -5px; background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f5f5f5 12%, #b0b0b0 58%, #707070 100%); box-shadow: 0 1px 2px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.35); }
+.audio-wrap #auVol2::-moz-range-thumb { box-sizing: border-box; border: 1px solid #555; background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f5f5f5 12%, #b0b0b0 58%, #707070 100%); box-shadow: 0 1px 2px rgba(0,0,0,.45); }
+@media (pointer: coarse) { .audio-wrap #auVol2::-webkit-slider-thumb { margin-top: -7px; } }
+@media (max-height: 520px) and (orientation: landscape) { .audio-wrap #auVol2::-webkit-slider-thumb { margin-top: -4px; } }
+html[data-scheme="night"] .tools-dd button { box-shadow: inset 0 1px 0 rgba(255,255,255,.10); }
+    
+/* ===== SW: steering wheel, words on the rim, inline Quiz ===== */
+#sv { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sw-off { display: none; }
+.swLabel { -webkit-tap-highlight-color: transparent; }
+.sw-w { font-family: var(--cx-font); paint-order: stroke fill; stroke: rgba(255,255,255,.9); stroke-width: 4px; stroke-linejoin: round; text-anchor: middle; dominant-baseline: middle; }
+.sw-tlr { fill: #1b5e20; font-weight: 600; }
+.sw-tl  { fill: #0d2d42; font-weight: 500; }
+.sw-sl  { fill: #1a4a6a; font-style: italic; font-weight: 500; }
+.sw-ck  { fill: #2e8b57; stroke: rgba(255,255,255,.88); stroke-width: 3px; paint-order: stroke fill; font-size: 24px; text-anchor: middle; }
+.sw-dot { fill: rgba(255,255,255,.38); }
+.sw-dot.d-done { fill: rgba(255,255,255,.85); }
+.sw-dot.d-cur { fill: #0d2d42; }
+.sw-dot.d-ok { fill: #2e8b57; }
+html:not([data-scheme]) .a4-page { background: #c4eaf8; }
+html[data-scheme="night"] .sw-w { stroke: rgba(14,24,46,.92); }
+html[data-scheme="night"] .sw-tlr { fill: #8fe39a; }
+html[data-scheme="night"] .sw-tl { fill: #eef2fc; }
+html[data-scheme="night"] .sw-sl { fill: #b9c8f2; }
+html[data-scheme="night"] .sw-ck { stroke: rgba(14,24,46,.9); fill: #6fdc9c; }
+html[data-scheme="night"] .sw-dot { fill: rgba(255,255,255,.22); }
+html[data-scheme="night"] .sw-dot.d-done { fill: rgba(255,255,255,.62); }
+html[data-scheme="night"] .sw-dot.d-cur { fill: #f2b01e; }
+html[data-scheme="night"] .sw-dot.d-ok { fill: #6fdc9c; }
+html[data-scheme="night"] #rimGlow { stroke: rgba(160,180,230,.55); }
+.swLabel input { color-scheme: light; }
+.drag-instruction { cursor: pointer; max-width: min(430px, 62vw); white-space: normal; }
+.drag-instruction .mut { color: var(--cx-faint); font-style: italic; }
+.title-box { cursor: pointer; }
+@media print { .a4-page { background: #fff !important; } #lg .swLabel { opacity: 1 !important; } .swLabel foreignObject, .sw-dots { display: none !important; } .sw-w { stroke: none; } #rimGlow { display: none; } }
+    </style>
+<style id="kit-style">
+/* ==== CONCEPTIONARY PHONE KIT (c) 2026 Alan William Preston ==== */
+/* PINCH ZOOM: one finger still drags (sun, words, panels); two fingers zoom the whole page with the phone's own zoom. */
+html .a4-page, html #svgCanvas, html #sv, html .textBox, html .cmp-ghost, html .quiz-container, html .learned-vocabulary, html .vocabulary-array, html #transDisplay { touch-action: pinch-zoom; }
+/* TAP TARGETS: at least 44 px on touch screens */
+@media (pointer: coarse) {
+  html #cmpCtl .tb, html #cmpCtl button, html .quiz-container button, html .learned-vocabulary button, html .vocabulary-array button, html .tools-dd button, html .tools-dd .tools-item { min-height: 44px; }
+  html #cmpCtl .tb, html #cmpCtl button { min-width: 44px; }
+  html .quiz-container input { min-height: 44px; }
+}
+/* PROGRESS COUNTER, FIRST-USE HINT, CELEBRATION */
+#kitProgress { position: absolute; left: 10px; bottom: 8px; z-index: 40; padding: 3px 11px; border-radius: 14px; font: 600 13px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: rgba(15,61,99,.88); color: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.3); pointer-events: none; transition: background .4s; }
+#kitProgress.done { background: #1b7f3b; }
+html.no-quiz #kitProgress { display: none; }
+#kitHint { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 3000; max-width: min(92vw, 420px); padding: 10px 16px; border-radius: 14px; font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; background: #0f3d63; color: #fff; box-shadow: 0 3px 14px rgba(0,0,0,.4); opacity: 0; transition: opacity .5s; pointer-events: none; }
+#kitHint.on { opacity: 1; }
+#kitParty { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%) scale(.6); z-index: 3100; padding: 18px 28px; border-radius: 20px; font: 700 22px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; background: #fff8d6; color: #5a3b00; border: 3px solid #e0a800; box-shadow: 0 8px 30px rgba(0,0,0,.4); opacity: 0; pointer-events: none; }
+#kitParty.on { animation: kitPop 3.4s ease-out forwards; }
+@keyframes kitPop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 20% { transform: translate(-50%, -50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1); } }
+@media print { #kitProgress, #kitHint, #kitParty { display: none !important; } }
+/* LEARNED PANELS are never shown: a learned word stays in its own place in the circle, in green (the Learned counter shows progress) */
+html .learned-vocabulary, html .vocabulary-array, html #arrayMoveTip { display: none !important; }
+html .textBox.learned div { text-shadow: 0 0 8px rgba(80,200,120,.55); }
+/* THE QUIZ BOX: grab it anywhere (including the answer box) and drop it anywhere */
+html .quiz-container, html .quiz-container * { touch-action: none; }
+html .quiz-container input { touch-action: none; }
+html .quiz-container.kit-moved { right: auto !important; bottom: auto !important; transform: none !important; margin: 0 !important; }
+html .quiz-container .kit-grip { display: none; }
+/* PHONE QUIZ: a one-row box along the bottom of the screen: answer box with a small check box at its right end */
+html.kit-phone .quiz-container { position: fixed !important; left: 0 !important; right: 0 !important; top: var(--kit-qtop, 26%) !important; bottom: auto !important; transform: none !important; width: auto !important; max-width: none !important; margin: 0 !important; box-sizing: border-box; border-radius: 0 0 16px 16px !important; padding: 8px 10px !important; z-index: 9999 !important; box-shadow: 0 4px 18px rgba(0,0,0,.45); cursor: grab !important; }
+html.kit-phone .quiz-container.kit-moved { right: auto !important; bottom: auto !important; width: min(94vw, 380px) !important; border-radius: 16px !important; padding-bottom: 8px !important; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+html.kit-phone .quiz-container::before, html.kit-phone .quiz-container::after, html.kit-phone #quizMoveHint { display: none !important; content: none !important; }
+html.kit-phone .quiz-container { display: none; flex-wrap: wrap; align-items: stretch; gap: 0; }
+html.kit-phone .quiz-container #quizDiacriticNote { flex: 1 1 100%; order: 5; position: static !important; margin: 5px 2px 0 !important; padding: 0 !important; font-size: 12px; line-height: 1.25; text-align: center; max-width: none !important; width: auto !important; }
+html.kit-phone .quiz-container[style*="display: block"] { display: flex !important; }
+html.kit-phone .quiz-container input { flex: 1 1 0; width: auto !important; min-width: 0; margin: 0 !important; height: 46px; box-sizing: border-box; font-size: 16px; border-radius: 10px 0 0 10px !important; cursor: text; }
+html.kit-phone .quiz-container #quizCheck { flex: 0 0 48px; width: 48px; height: 46px; min-height: 46px; margin: 0 !important; padding: 0 !important; font-size: 0 !important; line-height: 1; border-radius: 0 10px 10px 0 !important; position: relative; }
+html.kit-phone .quiz-container #quizCheck::after { content: "\2713"; font-size: 24px; font-weight: 700; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+html.kit-phone .quiz-container #quizFeedback { position: absolute; left: 10px; right: 10px; top: calc(100% + 6px); margin: 0 !important; padding: 5px 10px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 15px; background: rgba(255,255,255,.94); box-shadow: 0 2px 8px rgba(0,0,0,.35); pointer-events: none; }
+html.kit-phone .quiz-container #quizFeedback:empty { display: none; }
+html.kit-phone #kitProgress { bottom: 28px; top: auto; left: 8px; }
+html.kit-phone.kit-quiz-open #kitProgress { opacity: 0; }
+/* FULL SCREEN: the browser's own pinch zoom is switched off in full screen, so the kit zooms the circle itself */
+html.kit-fs .a4-page, html.kit-fs #svgCanvas, html.kit-fs #sv, html.kit-fs .textBox { touch-action: none; }
+html.kit-fs #svgCanvas, html.kit-fs #sv { transform-origin: 0 0; will-change: transform; }
+
+/* QUIZ BOX: the answer box and the button sit exactly inside the frame; it opens centred at 75% across and 50% down */
+html .quiz-container input, html .quiz-container button { box-sizing: border-box; }
+html:not(.kit-phone) .quiz-container:not(.kit-moved) { top: 50%; left: 75%; transform: translate(-50%, -50%); }
+/* RESET ICON BUTTON (Days of the Week) */
+#cmpCtl #reset-btn.kit-icon { display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; min-width: 40px; }
+#cmpCtl #reset-btn.kit-icon svg { width: 20px; height: 20px; fill: currentColor; pointer-events: none; }
+html .quiz-container #quizFeedback:empty { display: none; }
+html.kit-phone .quiz-container input, html.kit-phone .quiz-container input:focus { outline: 2px solid #8fb4ff; outline-offset: -2px; }
+/* STEERING WHEEL PHONE QUIZ DOCK: under the wheel in portrait, under the buttons at the lower left in landscape */
+#swQuizDock { display: none; }
+html.kit-phone #swQuizDock.on { display: block; position: fixed; z-index: 9999; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(92vw, 380px); box-sizing: border-box; padding: 10px 12px 8px; border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 4px 18px rgba(0,0,0,.45); touch-action: manipulation; }
+html.kit-phone #swQuizDock > div { height: auto !important; }
+html.kit-phone #swQuizDock input { width: 100% !important; height: 46px; font-size: 16px !important; }
+@media (max-height: 520px) and (orientation: landscape) { html.kit-phone #swQuizDock.on { left: 8px; transform: none; bottom: 26px; width: min(44vw, 330px); } }
+body:has(#swQuizDock.on) #kitProgress { opacity: 0; }
+</style>
+
+<style id="rel-css">
+/* CR-REL (2026-12-26) (c) 2026 Alan William Preston: the person, dots, arrows, the three view buttons */
+html { --rel-body: #5f7fa8; --rel-skin: #f0cfa6; --rel-hair: #4a3524; --rel-line: #0b1620; --rel-ar: #ff9f43; --rel-dt: #7fc4ff; --rel-ok: #6fdc9c; --rel-ld: rgba(170,190,230,.55); --rel-halo: rgba(255,255,255,.06); }
+html:not([data-scheme]), html[data-wh] { --rel-ar: #b3261e; --rel-dt: #1d6fb8; --rel-ok: #1f8a4d; --rel-ld: rgba(0,0,0,.4); --rel-halo: rgba(0,0,0,.05); --rel-body: #4d6f99; }
+html[data-sk] { --rel-ar: #8a1c14; --rel-dt: #0b3c5d; --rel-body: #2f5a8a; }
+#sv .rel-halo { fill: var(--rel-halo); stroke: var(--rel-ld); stroke-width: 1.5; stroke-dasharray: 4 5; }
+#sv .rel-shoulders { fill: var(--rel-body); stroke: var(--rel-line); stroke-width: 2.5; }
+#sv .rel-arm { fill: none; stroke: var(--rel-body); stroke-width: 12; stroke-linecap: round; }
+#sv .rel-hand, #sv .rel-ear, #sv .rel-nose { fill: var(--rel-skin); stroke: var(--rel-line); stroke-width: 2; stroke-linejoin: round; }
+#sv .rel-head { fill: var(--rel-hair); stroke: var(--rel-line); stroke-width: 2; }
+#sv .rel-hit { fill: transparent; stroke: none; }
+#sv .rel-dot { fill: var(--rel-dt); stroke: rgba(0,0,0,.55); stroke-width: 1.5; transition: r .15s; }
+#sv .rel-dotg.on .rel-dot { r: 8; stroke: #fff; stroke-width: 2; }
+#sv .rel-dotg.ok .rel-dot { fill: var(--rel-ok); }
+#sv .rel-line { stroke: var(--rel-ar); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+#sv .rel-head { fill: var(--rel-ar); }
+#sv .rel-head, #sv .rel-hit { cursor: pointer; }
+#sv .rel-arrow.on .rel-line { stroke-width: 5.5; opacity: 1; }
+#sv .rel-arrow.ok .rel-line, #sv .rel-arrow.ok .rel-head { stroke: var(--rel-ok); fill: var(--rel-ok); }
+#sv .rel-arrow.ok .rel-line { fill: none; }
+#sv .rel-leader { stroke: var(--rel-ld); stroke-width: 1.5; }
+html[data-bk] .rel-halo { stroke: rgba(255,255,255,.3); }
+#relModes { position: absolute; top: 2%; right: 2%; display: flex; gap: 0; z-index: 30; border: 2px solid currentColor; border-radius: 999px; overflow: hidden; background: rgba(0,0,0,.35); color: #cfd8ea; font-family: var(--cx-font, system-ui, sans-serif); }
+#relModes button { font: 600 14px/1 var(--cx-font, system-ui, sans-serif); padding: 8px 13px; border: 0; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+#relModes button.on { background: #f2b01e; color: #1b1400; }
+html[data-wh] #relModes, html[data-sk] #relModes { background: rgba(255,255,255,.7); color: #0b2e4f; }
+html.kit-phone #relModes button, html[data-phone] #relModes button { padding: 7px 9px; font-size: 12.5px; }
+@media (max-width: 700px) and (orientation: portrait) { #relModes { top: auto; bottom: 13%; right: 50%; transform: translateX(50%); } #relModes button { padding: 7px 9px; font-size: 12.5px; } }
+@media print { #relModes { display: none !important; } }
+</style>
+<style id="sw-ui2-css">
+/* sw-ui2 (2026-12-18) (c) 2026 Alan William Preston: Black default, button row along the bottom, Tools menu opening upward, movable title box */
+@media screen {
+  html .a4-page { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) auto auto !important; }
+  html .a4-page > svg { grid-column: 1 !important; grid-row: 1 !important; }
+  html #cmpCtl { grid-column: 1 !important; grid-row: 2 !important; display: flex !important; flex-wrap: nowrap !important; justify-content: space-evenly !important; align-items: center !important; gap: 6px !important; margin: 4px 10px 2px !important; max-width: none !important; }
+  html #cmpCtl .tb { white-space: nowrap; }
+  html .a4-page > .watermark { grid-column: 1 !important; grid-row: 3 !important; text-align: center !important; margin: 0 !important; padding: 0 0 4px !important; }
+  html #cmpInfo { position: absolute !important; left: 2%; top: 2%; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; width: max-content; max-width: 46%; z-index: 6; touch-action: none; cursor: grab; grid-column: auto !important; grid-row: auto !important; }
+  html #cmpInfo.dragging { cursor: grabbing; }
+  html #cmpInfo .title-box { cursor: inherit; user-select: none; -webkit-user-select: none; }
+  html #cmpInfo .drag-instruction { display: block !important; }
+  html .tools-dd { left: auto !important; right: 0 !important; top: auto !important; bottom: 100% !important; margin: 0 0 6px 0 !important; max-height: calc(100vh - 90px); overflow-y: auto; }
+  html #audioWrap { position: fixed !important; left: 50%; bottom: 76px; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; margin: 0 !important; padding: 0 !important; }
+  html #reset-btn { padding: 7px 12px !important; min-width: 0; }
+  html #reset-btn svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+  html #textSizeBtn { display: none !important; }
+}
+@media screen and (max-width: 700px) and (min-height: 521px) { html #cmpInfo { left: 3%; top: 1.5%; max-width: 70%; } html #cmpCtl .tb { padding: 7px 6px !important; font-size: 12px !important; } html #cmpCtl { gap: 3px !important; margin: 4px 3px 2px !important; } html.kit-phone #swQuizDock.on { bottom: 64px; } }
+@media screen and (max-height: 520px) and (orientation: landscape) { html #cmpInfo { left: 2%; top: 3%; } html #cmpInfo .drag-instruction { display: none !important; } html #cmpCtl .tb { padding: 4px 10px !important; font-size: 12px !important; min-height: 28px; } html .tools-dd { max-height: calc(100vh - 60px); } html.kit-phone #swQuizDock.on { bottom: 44px; } }
+html.kit-phone #kitProgress { bottom: 64px !important; }
+@media screen and (max-height: 520px) and (orientation: landscape) { html.kit-phone #kitProgress { bottom: 48px !important; } }
+/* Black (the default): the rim and spokes are lightened so the wheel shows on a black page */
+html[data-bk] body { background: #000 !important; }
+html[data-bk] .a4-page { background: #000 !important; border-color: #fff !important; }
+html[data-bk] .title-box { background: #000 !important; color: #fff !important; border-color: #333 !important; }
+html[data-bk] .drag-instruction { background: #000 !important; color: #fff !important; border-color: #333 !important; }
+html[data-bk] .sw-w { stroke: rgba(0,0,0,.92); }
+html[data-bk] #rimGrad stop:nth-child(1) { stop-color: #e6e6e6; } html[data-bk] #rimGrad stop:nth-child(2) { stop-color: #b4b4b4; } html[data-bk] #rimGrad stop:nth-child(3) { stop-color: #7c7c7c; } html[data-bk] #rimGrad stop:nth-child(4) { stop-color: #b4b4b4; } html[data-bk] #rimGrad stop:nth-child(5) { stop-color: #dcdcdc; }
+html[data-bk] #hubGrad stop:nth-child(3) { stop-color: #5a5a5a; } html[data-bk] #hubGrad stop:nth-child(4) { stop-color: #262626; }
+html[data-bk] #st line[stroke="#1a1a1a"] { stroke: #666; }
+/* ===== Pearl buttons (Conceptionary button standard): pearl finish; on hover / touch it fades smoothly to a light-blue-to-white pearl ===== */
+html { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 38%, rgba(255,255,255,0) 62%), linear-gradient(145deg, #ffffff 0%, #eaf2fb 50%, #d9e7f6 100%);
+  --pl-hover: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,1) 0%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 66%), linear-gradient(135deg, #ffffff 0%, #d6ecfc 40%, #a9d6f5 75%, #eaf6fe 100%);
+  --pl-text: #12304f; --pl-text-hover: #0b2e4f; --pl-edge: #9db6d3; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(90,120,170,.22), 0 1px 2px rgba(20,40,80,.25); }
+html[data-scheme="night"] { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, #34456d 0%, #26335a 55%, #1b2744 100%);
+  --pl-text: #f2f6ff; --pl-edge: #50629a; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 5px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.5); }
+html[data-bk] { --pl-base: radial-gradient(120% 150% at 22% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 40%, rgba(255,255,255,0) 64%), linear-gradient(145deg, #2c2f36 0%, #1a1c21 55%, #0d0e11 100%);
+  --pl-edge: #4a4d55; --pl-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -3px 5px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.6); }
+html #cmpCtl .tb, html .tools-dd button, html .quiz-container button { position: relative; isolation: isolate; overflow: hidden; background: var(--pl-base) !important; background-color: transparent !important; color: var(--pl-text) !important; border: 1px solid var(--pl-edge) !important; border-radius: 8px !important; box-shadow: var(--pl-shadow) !important; text-shadow: none; transition: color .45s ease, box-shadow .45s ease, border-color .45s ease, transform .15s ease; }
+html #cmpCtl .tb::before, html .tools-dd button::before, html .quiz-container button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--pl-hover); background-size: 100% 100%, 220% 220%; background-position: 0 0, 0% 0%; opacity: 0; transition: opacity .45s ease, background-position .8s ease; pointer-events: none; }
+html #cmpCtl .tb:hover, html .tools-dd button:hover, html .quiz-container button:hover, html #cmpCtl .tb:active, html .tools-dd button:active, html .quiz-container button:active, html #cmpCtl .tb:focus-visible, html .tools-dd button:focus-visible { color: var(--pl-text-hover) !important; border-color: #7fb4e0 !important; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 5px rgba(80,140,200,.25), 0 2px 8px rgba(70,140,210,.35) !important; background-color: transparent !important; }
+html #cmpCtl .tb:hover::before, html .tools-dd button:hover::before, html .quiz-container button:hover::before, html #cmpCtl .tb:active::before, html .tools-dd button:active::before, html .quiz-container button:active::before, html #cmpCtl .tb:focus-visible::before, html .tools-dd button:focus-visible::before { opacity: 1; background-position: 0 0, 100% 100%; }
+html #cmpCtl .tb:active { transform: scale(.97); }
+html #reset-btn svg { fill: currentColor; }
+html[data-bk] .tools-dd, html[data-scheme="night"] .tools-dd { background: transparent !important; }
+html .tools-dd { background: transparent !important; box-shadow: 0 4px 14px rgba(0,0,0,.35); border-radius: 8px; overflow: visible; }
+html .tools-dd button { margin: 0 0 2px; border-radius: 8px !important; }
+@media (hover: none) { html #cmpCtl .tb:hover::before, html .tools-dd button:hover::before { opacity: 0; } html #cmpCtl .tb:active::before, html .tools-dd button:active::before { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html #cmpCtl .tb, html #cmpCtl .tb::before, html .tools-dd button, html .tools-dd button::before { transition: none; } }
+@media print { html #cmpCtl .tb::before { display: none; } }
+/* Sky Blue: a real sky-blue page (#87CEEB) with dark navy words */
+html[data-sk] body { background: #87ceeb !important; }
+html[data-sk] .a4-page { background: #87ceeb !important; border-color: #0b3c5d !important; }
+html[data-sk] .title-box, html[data-sk] .drag-instruction { background: rgba(255,255,255,.55) !important; color: #0b2e4f !important; border-color: #0b3c5d !important; }
+html[data-sk] .sw-tl, html[data-sk] .sw-sl { fill: #0b2e4f; } html[data-sk] .sw-tlr { fill: #0b5c27; }
+html[data-sk] .watermark { color: #0b2e4f !important; }
+/* White (printed) */
+html[data-wh] body { background: #fff !important; }
+html[data-wh] .a4-page { background: #fff !important; border-color: #000 !important; }
+/* the Tools tip */
+#seaTip { position: fixed; z-index: 100000; padding: 2px 6px; color: #fff; font: normal 19px/1.2 Arial, sans-serif; text-transform: uppercase; letter-spacing: .03em; text-shadow: 0 0 4px #000, 0 0 2px #000; display: none; cursor: pointer; text-align: center; white-space: nowrap; transition: opacity .8s ease; opacity: 1; }
+#seaTip.on { display: block; } #seaTip.fade { opacity: 0; } #seaTip b { display: block; font-weight: normal; } #seaTip i { display: block; font-style: normal; font-size: 22px; line-height: 1; margin-top: 3px; }
+#seaTip.shake { animation: seaShake .6s ease-in-out; }
+@keyframes seaShake { 0%,100% { transform: translateX(0); } 12% { transform: translateX(-9px) rotate(-1.5deg); } 28% { transform: translateX(9px) rotate(1.5deg); } 44% { transform: translateX(-7px) rotate(-1deg); } 60% { transform: translateX(7px) rotate(1deg); } 76% { transform: translateX(-3px); } 90% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { #seaTip.shake { animation: none; } }
+#toolsBtn.sea-tipring { outline: 3px solid #ffe600; outline-offset: 2px; animation: seaRing 1s ease-in-out infinite alternate; }
+@keyframes seaRing { from { outline-color: #ffe600; } to { outline-color: rgba(255,230,0,.2); } }
+@media print { #seaTip { display: none !important; } }
+</style>
+</head>
+<body>
+    <div class="a4-page">
+        <div id="cmpInfo">
+            <div id="title-box" class="title-box"></div>
+            <div id="drag-instruction" class="drag-instruction"></div>
+        </div>
+        <div id="cmpCtl">
+            <button id="display-mode-toggle" class="display-mode-toggle tb" type="button" title="Change the language shown on every phrase">Show: TL</button>
+            <button id="show-all-toggle" class="tb" type="button" title="Show every phrase at once">Show All</button>
+            <button id="reset-btn" class="tb" type="button" title="Back to the starting view">Reset</button>
+            <div class="tools-wrap" id="toolsWrap">
+                <button id="toolsBtn" class="tb" type="button" aria-haspopup="true" title="Colours, Text size and Print">Tools &#9660;</button>
+                <div class="tools-dd" id="toolsMenu">
+                    <button id="colourBtn" type="button" title="Try different colour schemes">Colours: Night</button>
+                    <button id="textSizeBtn" type="button" title="Enlarge or shrink any phrase">Text size&hellip;</button>
+                    <button id="printBtn" type="button" title="Print this page on one A4 landscape sheet">Print</button>
+                </div>
+            </div>
+            <button id="fsBtn" class="tb" type="button" onclick="toggleFullScreen()">Full Screen</button>
+        </div>
+        <svg id="sv" viewBox="-300 -480 600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <g id="arr"></g>
+  <g id="dts"></g>
+  <g id="st" transform="rotate(0)"><g transform="scale(1.45)">
+    <circle class="rel-halo" cx="0" cy="0" r="56"/>
+    <path class="rel-arm" d="M-32 8 C-50 4 -58 -14 -50 -32"/>
+    <path class="rel-arm" d="M32 8 C50 4 58 -14 50 -32"/>
+    <circle class="rel-hand" cx="-50" cy="-33" r="8"/>
+    <circle class="rel-hand" cx="50" cy="-33" r="8"/>
+    <ellipse class="rel-shoulders" cx="0" cy="8" rx="42" ry="19"/>
+    <ellipse class="rel-ear" cx="-18" cy="-2" rx="4" ry="7"/>
+    <ellipse class="rel-ear" cx="18" cy="-2" rx="4" ry="7"/>
+    <path class="rel-nose" d="M-7 -15 L0 -30 L7 -15 Z"/>
+    <circle class="rel-head" cx="0" cy="-2" r="18"/>
+  </g></g>
+  <g id="ld"></g>
+  <g id="lg"></g>
+        </svg>
+        <div id="printList"></div>
+        <div class="watermark">&copy; 2026 Alan William Preston</div>
+    </div>
+    <div id="textSizePanel">
+        <div class="tsHead"><span>Text size</span><button type="button" id="tsClose" aria-label="Close">&times;</button></div>
+        <div class="tsTarget" id="tsTarget">Click a word, then slide</div>
+        <input type="range" id="tsRange" min="50" max="300" step="5" value="100">
+        <div class="tsRow"><label><input type="checkbox" id="tsAll"> All words</label><span id="tsVal">100%</span><button type="button" class="tsReset" id="tsReset">Reset</button></div>
+    </div>
+
+    <script>
+/* =====================================================================
+   LANGUAGE CONFIGURATION BLOCK
+   To create a new language pair, replace ALL values in this section.
+   SL = Source Language  |  TL = Target Language (language being learned)
+   LOGOGRAPHIC (LOG) VARIANT: layers TLR (romanised, default) > TL (script) > SL > Quiz. The Quiz asks for the TLR.
+
+   STRUCTURE: A person seen from above, with 59 position, direction and clock phrases
+   positioned around the rim. Each item has:
+     a    - angle (0-360) on the wheel where it activates while dragging
+     posA - (optional) display angle, if different from 'a' (for items
+            that should activate over a range but display at one point)
+     py   - (optional) absolute y-position override for the label
+     dy   - (optional) y-offset adjustment from the default position
+     tl   - Target Language phrase
+     tlr  - Target Language romanised (the default layer, and what the Quiz asks for)
+     sl   - Source Language phrase
+   Do NOT change anything outside this block.
+   ===================================================================== */
+
+const LANG = {
+  // --- Title (click it to change language) -------------------------------
+  title_tlr: "Relative Positions and Directions",   // e.g. "doko e ikimasu ka"  (shown first)
+  title_tl: "Relative Positions and Directions",   // e.g. "Tell me where to go"
+  title_sl: "Relative Positions and Directions",   // e.g. "Show me the way"
+
+  // --- Instructions (click to change language; they fade after 15 seconds) ---
+  instr_disappear_tlr: "(This will disappear in 15 seconds)",
+  instr_disappear_tl: "(This will disappear in 15 seconds)", // e.g. "(This will disappear in 15 seconds)"
+  instr_disappear_sl: "(This will disappear in 15 seconds)",
+  instr_body_tlr: "Drag round the person to turn them. Tap a dot or an arrow to see its word.",
+  instr_body_tl: "Drag round the person to turn them. Tap a dot or an arrow to see its word.", // e.g. "Grab either white circle and turn the wheel..."
+  instr_body_sl: "Drag round the person to turn them. Tap a dot or an arrow to see its word.",
+
+  // --- Buttons ---------------------------------------------------------------
+  reset_label:     "Reset",      // e.g. "Reset"
+  show_all_label:  "Show All",   // e.g. "Show All"
+  hide_all_label:  "Hide All",   // e.g. "Hide All"
+  show_tlr_label:  "Show: TLR",   // e.g. "Show: TLR"  (the layer button; leave as is to keep the English label)
+  show_tl_label:   "Show: TL",    // e.g. "Show: TL"
+  show_sl_label:   "Show: SL",    // e.g. "Show: SL"
+
+  // --- Quiz strings -------------------------------------------------------
+  quiz_placeholder: "Type the word", // e.g. "Type the romanized reading..."
+  quiz_correct:     "Correct! ✓",     // e.g. "Correct! ✓"
+  quiz_wrong:       "Try again!",       // e.g. "Try again!"
+
+  // --- Diacritic / romanization normalization ----------------------------
+  diacritic_instructions: "",
+  // e.g. "Tip: macrons (ā→a, ō→o) may be typed as plain vowels."
+  diacritic_map: [
+      // ["ā","a"], ["ī","i"], ["ū","u"], ["ē","e"], ["ō","o"]
+  ],
+  // Optional pairs of letters to treat as one when checking (a language that spells a long vowel two ways), e.g. ["ou","o"], ["ei","e"]. Applied to the typed answer AND the right answer.
+  digraph_map: [],
+  collapse_double_vowels: false,
+
+  // --- The three view buttons (top right) ---
+  view_pos: "Positions", view_dir: "Directions", view_clock: "Clock",   // e.g. "Positions", "Directions", "Clock"
+
+  // --- Vocabulary data: 26 positions (front 8, back 6, left 6, right 6), 12 clock positions, 21 directions. Each is placed by its id; do not change the ids. ---
+  V: [
+    {id:"JustInFront", tl:"just in front of me", tlr:"just in front of me", sl:"just in front of me"},
+    {id:"RightInFront", tl:"right in front of me", tlr:"right in front of me", sl:"right in front of me"},
+    {id:"DirectlyInFront", tl:"directly in front of me", tlr:"directly in front of me", sl:"directly in front of me"},
+    {id:"StraightInFront", tl:"straight in front of me", tlr:"straight in front of me", sl:"straight in front of me"},
+    {id:"AheadOfMe", tl:"ahead of me", tlr:"ahead of me", sl:"ahead of me"},
+    {id:"BeforeMe", tl:"before me", tlr:"before me", sl:"before me"},
+    {id:"UpAhead", tl:"up ahead", tlr:"up ahead", sl:"up ahead"},
+    {id:"WayUpInDistance", tl:"way up in the distance", tlr:"way up in the distance", sl:"way up in the distance"},
+    {id:"JustBehind", tl:"just behind me", tlr:"just behind me", sl:"just behind me"},
+    {id:"ToMyRear", tl:"to my rear", tlr:"to my rear", sl:"to my rear"},
+    {id:"BackBehind", tl:"back behind me", tlr:"back behind me", sl:"back behind me"},
+    {id:"ToBackOfMe", tl:"to the back of me", tlr:"to the back of me", sl:"to the back of me"},
+    {id:"RightBehind", tl:"right behind me", tlr:"right behind me", sl:"right behind me"},
+    {id:"WayBackBehind", tl:"way back behind me", tlr:"way back behind me", sl:"way back behind me"},
+    {id:"OnMyLeftHandSide", tl:"on my left hand side", tlr:"on my left hand side", sl:"on my left hand side"},
+    {id:"ToMyLeft", tl:"to my left", tlr:"to my left", sl:"to my left"},
+    {id:"ToLeftOfMe", tl:"to the left of me", tlr:"to the left of me", sl:"to the left of me"},
+    {id:"PortSide", tl:"port side", tlr:"port side", sl:"port side"},
+    {id:"OverToMyLeft", tl:"over to my left", tlr:"over to my left", sl:"over to my left"},
+    {id:"OverThereL", tl:"over there", tlr:"over there", sl:"over there"},
+    {id:"OnMyRightHandSide", tl:"on my right hand side", tlr:"on my right hand side", sl:"on my right hand side"},
+    {id:"ToMyRight", tl:"to my right", tlr:"to my right", sl:"to my right"},
+    {id:"ToRightOfMe", tl:"to the right of me", tlr:"to the right of me", sl:"to the right of me"},
+    {id:"StarboardSide", tl:"starboard side", tlr:"starboard side", sl:"starboard side"},
+    {id:"OverToMyRight", tl:"over to my right", tlr:"over to my right", sl:"over to my right"},
+    {id:"OverThereR", tl:"over there", tlr:"over there", sl:"over there"},
+    {id:"Clock12", tl:"at 12 o'clock", tlr:"at 12 o'clock", sl:"at 12 o'clock"},
+    {id:"Clock1", tl:"at 1 o'clock", tlr:"at 1 o'clock", sl:"at 1 o'clock"},
+    {id:"Clock2", tl:"at 2 o'clock", tlr:"at 2 o'clock", sl:"at 2 o'clock"},
+    {id:"Clock3", tl:"at 3 o'clock", tlr:"at 3 o'clock", sl:"at 3 o'clock"},
+    {id:"Clock4", tl:"at 4 o'clock", tlr:"at 4 o'clock", sl:"at 4 o'clock"},
+    {id:"Clock5", tl:"at 5 o'clock", tlr:"at 5 o'clock", sl:"at 5 o'clock"},
+    {id:"Clock6", tl:"at 6 o'clock", tlr:"at 6 o'clock", sl:"at 6 o'clock"},
+    {id:"Clock7", tl:"at 7 o'clock", tlr:"at 7 o'clock", sl:"at 7 o'clock"},
+    {id:"Clock8", tl:"at 8 o'clock", tlr:"at 8 o'clock", sl:"at 8 o'clock"},
+    {id:"Clock9", tl:"at 9 o'clock", tlr:"at 9 o'clock", sl:"at 9 o'clock"},
+    {id:"Clock10", tl:"at 10 o'clock", tlr:"at 10 o'clock", sl:"at 10 o'clock"},
+    {id:"Clock11", tl:"at 11 o'clock", tlr:"at 11 o'clock", sl:"at 11 o'clock"},
+    {id:"MoveForward", tl:"move forward", tlr:"move forward", sl:"move forward"},
+    {id:"GoStraightAhead", tl:"go straight ahead", tlr:"go straight ahead", sl:"go straight ahead"},
+    {id:"GoForward", tl:"go forward", tlr:"go forward", sl:"go forward"},
+    {id:"WalkStraightAhead", tl:"walk straight ahead", tlr:"walk straight ahead", sl:"walk straight ahead"},
+    {id:"Advance", tl:"advance", tlr:"advance", sl:"advance"},
+    {id:"VeerLeft", tl:"veer to the left", tlr:"veer to the left", sl:"veer to the left"},
+    {id:"VeerRight", tl:"veer to the right", tlr:"veer to the right", sl:"veer to the right"},
+    {id:"TurnLeft", tl:"turn left", tlr:"turn left", sl:"turn left"},
+    {id:"TurnRight", tl:"turn right", tlr:"turn right", sl:"turn right"},
+    {id:"GoAroundLeft", tl:"go around to the left", tlr:"go around to the left", sl:"go around to the left"},
+    {id:"GoAroundRight", tl:"go around to the right", tlr:"go around to the right", sl:"go around to the right"},
+    {id:"MoveOverLeft", tl:"move over to the left", tlr:"move over to the left", sl:"move over to the left"},
+    {id:"MoveOverRight", tl:"move over to the right", tlr:"move over to the right", sl:"move over to the right"},
+    {id:"MoveSideways", tl:"move sideways", tlr:"move sideways", sl:"move sideways"},
+    {id:"MoveOver", tl:"move over", tlr:"move over", sl:"move over"},
+    {id:"LookBackLeft", tl:"look back over my left shoulder", tlr:"look back over my left shoulder", sl:"look back over my left shoulder"},
+    {id:"LookBackRight", tl:"look back over my right shoulder", tlr:"look back over my right shoulder", sl:"look back over my right shoulder"},
+    {id:"WalkBack", tl:"walk back", tlr:"walk back", sl:"walk back"},
+    {id:"GoBack", tl:"go back", tlr:"go back", sl:"go back"},
+    {id:"GoBackwards", tl:"go backwards", tlr:"go backwards", sl:"go backwards"},
+    {id:"Retreat", tl:"retreat", tlr:"retreat", sl:"retreat"}
+  ]
+};
+
+/* =====================================================================
+   END OF LANGUAGE CONFIGURATION BLOCK
+   No language-specific content appears below this line.
+   ===================================================================== */
+
+/* 2026-12-26 RELATIVE POSITIONS AND DIRECTIONS (CR-REL): the person at the centre, seen from above. Three views:
+   POSITIONS (dots: where things are, near to far, on the front, back, left and right), DIRECTIONS (arrows: which way to move or look),
+   CLOCK (the clock face round the person). Drag round the person to turn them; the dots and arrows turn with them, the words stay upright.
+   A dot (or the tip of an arrow) is tapped to see its word; a word is tapped to change its language, then once more for the Quiz (Quiz ON from Tools).
+   Built on the Steering Wheel pages: the same buttons, Tools menu, audio, pull-out words and Quiz. (c) 2026 Alan William Preston */
+const GEO = (function () {
+  var G = {}, i;
+  /* POSITIONS: figure frame, the person faces UP; x right, y down. Front and back words run along the middle line, left and right words in rows. */
+  ['JustInFront', 'RightInFront', 'DirectlyInFront', 'StraightInFront', 'AheadOfMe', 'BeforeMe', 'UpAhead', 'WayUpInDistance'].forEach(function (id, k) { G[id] = { m: 'p', x: 0, y: -(125 + 46 * k) }; });
+  ['JustBehind', 'ToMyRear', 'BackBehind', 'ToBackOfMe', 'RightBehind', 'WayBackBehind'].forEach(function (id, k) { G[id] = { m: 'p', x: 0, y: 125 + 46 * k }; });
+  ['OnMyLeftHandSide', 'ToMyLeft', 'ToLeftOfMe', 'PortSide', 'OverToMyLeft', 'OverThereL'].forEach(function (id, k) { G[id] = { m: 'p', x: -(100 + 22 * k), y: 70 - 34 * k }; });
+  ['OnMyRightHandSide', 'ToMyRight', 'ToRightOfMe', 'StarboardSide', 'OverToMyRight', 'OverThereR'].forEach(function (id, k) { G[id] = { m: 'p', x: 100 + 22 * k, y: 70 - 34 * k }; });
+  /* CLOCK: twelve positions on a ring (12 = straight ahead) */
+  for (i = 0; i < 12; i++) { var b = (i * 30) * Math.PI / 180; G['Clock' + (i === 0 ? 12 : i)] = { m: 'c', x: Math.sin(b) * 160, y: -Math.cos(b) * 160, h: i === 0 ? 12 : i }; }
+  /* DIRECTIONS: an arrow (path, tip, heading of the tip in degrees, 0 = up/ahead, clockwise) and the straight run the word sits along (x1,y1,x2,y2); o = which side of the run the word sits (for a run going up, +1 = right) */
+  function arrow(id, path, tip, hd, L, o) { G[id] = { m: 'd', path: path, tip: tip, hd: hd, L: L, o: o }; }
+  function straight(id, x1, y1, x2, y2, o, l) { var hd = Math.atan2(x2 - x1, -(y2 - y1)) * 180 / Math.PI, t0 = l || [0.15, 1]; arrow(id, 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, [x2, y2], hd, [x1 + (x2 - x1) * t0[0], y1 + (y2 - y1) * t0[0], x1 + (x2 - x1) * t0[1], y1 + (y2 - y1) * t0[1]], o); }
+  straight('MoveForward', -275, -90, -275, -350, -1, [0.12, 0.95]);
+  straight('GoStraightAhead', 0, -90, 0, -350, -1, [0.12, 0.95]);
+  straight('GoForward', 215, -90, 215, -350, 1, [0.12, 0.95]);
+  straight('WalkStraightAhead', 260, -90, 260, -350, 1, [0.12, 0.95]);
+  straight('Advance', 305, -90, 305, -350, 1, [0.12, 0.95]);
+  straight('VeerLeft', 0, -90, -112, -318, 1, [0.35, 0.97]);
+  straight('VeerRight', 0, -90, 112, -318, -1, [0.35, 0.97]);
+  arrow('TurnLeft', 'M0 -90V-112Q0 -142 -38 -142H-235', [-235, -142], 270, [-140, -142, -235, -142], 1);
+  arrow('TurnRight', 'M0 -90V-112Q0 -142 38 -142H235', [235, -142], 90, [140, -142, 235, -142], -1);
+  arrow('GoAroundLeft', 'M0 -90C-60 -120 -165 -150 -165 -235V-350', [-165, -350], 0, [-165, -245, -165, -345], -1);
+  arrow('GoAroundRight', 'M0 -90C60 -120 165 -150 165 -235V-350', [165, -350], 0, [165, -245, 165, -345], 1);
+  straight('MoveOverLeft', -95, -45, -265, -45, 1, [0.05, 1]);
+  straight('MoveOverRight', 95, -45, 265, -45, -1, [0.05, 1]);
+  straight('MoveOver', 95, 12, 265, 12, -1, [0.05, 1]);
+  G.MoveSideways = { m: 'd', path: 'M-265 78H265', tip: [265, 78], tip2: [-265, 78], hd: 90, hd2: 270, L: [120, 78, 265, 78], o: -1 };
+  straight('LookBackLeft', -62, 62, -215, 215, 1, [0.3, 1]);
+  straight('LookBackRight', 62, 62, 215, 215, -1, [0.3, 1]);
+  straight('WalkBack', -69, 110, -69, 350, 1, [0.05, 0.95]);
+  straight('GoBack', -23, 110, -23, 350, 1, [0.05, 0.95]);
+  straight('GoBackwards', 23, 110, 23, 350, 1, [0.05, 0.95]);
+  straight('Retreat', 69, 110, 69, 350, 1, [0.05, 0.95]);
+  return G;
+})();
+const V = LANG.V;
+const LOGV = V[0].tlr !== undefined;
+const LAYERS = LOGV ? ['tlr', 'tl', 'sl'] : ['tl', 'sl'];
+const NQ = LAYERS.length;   /* k === NQ means the inline Quiz is open */
+const NS = 'http://www.w3.org/2000/svg';
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif'; document.documentElement.style.setProperty('--cx-font', FONT);
+const BASE = { tlr: 22, tl: 22, sl: 19 };
+const sv = document.getElementById('sv'), st = document.getElementById('st'), lg = document.getElementById('lg'), de = document.documentElement;
+const arrG = document.getElementById('arr'), dotG = document.getElementById('dts'), leadG = document.getElementById('ld');
+let rot = 0, drag = false, prev = 0, inputActive = false, activeIdx = -1, showAll = false, mode = 0, movedDeg = 0, view = 'p', orbit = true, fitMax = null;
+const lbls = [], renders = [], cur = [], texts = [], marks = [], revealed = V.map(function () { return false; }), states = V.map(function () { return { k: 0, learned: false }; });
+const gm = function (i) { return GEO[V[i].id]; };
+const scaleOf = function (i) { return window.tsScale ? window.tsScale(i) : 1; };
+const noQuiz = function () { return de.classList.contains('no-quiz'); };
+const lab = function (key, dflt) { var v = LANG[key]; return (v && !/^[A-Z_]*LABEL$/.test(v) && !/^VIEW_/.test(v)) ? v : dflt; };
+/* PHONE QUIZ DOCK (phone kit): on a phone the answer box lives in a box under the figure (portrait) or under the buttons at the lower left (landscape), above the on-screen keyboard */
+const swDock = document.createElement('div'); swDock.id = 'swQuizDock'; document.body.appendChild(swDock);
+window.__swDockKeep = function () {
+    var vv = window.visualViewport; function keep() {
+        if (!swDock.classList.contains('on')) { swDock.style.translate = ''; return; }
+        swDock.style.translate = '0px 0px'; var r = swDock.getBoundingClientRect(), bottom = vv ? vv.offsetTop + vv.height : window.innerHeight, dy = Math.max(0, r.bottom - bottom + 10);
+        swDock.style.translate = dy ? '0px ' + (-dy) + 'px' : '0px 0px';
+    }
+    [30, 200, 450, 800].forEach(function (ms) { setTimeout(keep, ms); });
+};
+if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { window.__swDockKeep(); }); window.visualViewport.addEventListener('scroll', function () { window.__swDockKeep(); }); }
+
+/* answers: typed live; diacritics and spelling variants are tolerated where the language file asks for it */
+const AnswerUtils = {
+    normalize: function (text) {
+        var t = String(text).toLowerCase();
+        (LANG.diacritic_map || []).forEach(function (p) { t = t.split(p[0]).join(p[1]); });
+        (LANG.digraph_map || []).forEach(function (p) { t = t.split(p[0]).join(p[1]); });
+        if (LANG.collapse_double_vowels) t = t.replace(/aa/g, 'a').replace(/ee/g, 'e').replace(/ii/g, 'i').replace(/oo/g, 'o').replace(/uu/g, 'u');
+        return t.replace(/[!?.,]/g, '').replace(/\s+/g, ' ').trim();
+    },
+    check: function (input, correct) { return this.normalize(input) === this.normalize(correct); }
+};
+function mkt(txt, layer, i) {
+    var t = document.createElementNS(NS, 'text'); t.setAttribute('x', '0'); t.setAttribute('y', '5');
+    t.setAttribute('class', 'sw-w sw-' + layer); t.setAttribute('font-size', BASE[layer] * scaleOf(i)); t.textContent = txt; return t;
+}
+function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (parent) parent.appendChild(e); return e; }
+function headPts(x, y, hd, s) {   /* arrowhead: tip at (x,y), pointing along hd (degrees, 0 = up, clockwise) */
+    var a = hd * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), px = -uy, py = ux, bx = x - ux * s, by = y - uy * s;
+    function f(n) { return n.toFixed(1); }
+    return f(x) + ',' + f(y) + ' ' + f(bx + px * s * 0.5) + ',' + f(by + py * s * 0.5) + ' ' + f(bx - px * s * 0.5) + ',' + f(by - py * s * 0.5);
+}
+
+V.forEach(function (v, i) {
+    var G = GEO[v.id]; if (!G) throw new Error('no geometry for ' + v.id);
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'swLabel'); g.setAttribute('data-index', i); g.setAttribute('transform', 'translate(0,0)');
+    g.setAttribute('opacity', '0'); g.style.cursor = 'pointer'; g.style.pointerEvents = 'none';
+    var t = {}; texts[i] = t;
+    LAYERS.forEach(function (L) { t[L] = mkt(v[L], L, i); g.appendChild(t[L]); });
+
+    var fo = document.createElementNS(NS, 'foreignObject');
+    fo.setAttribute('x', '-115'); fo.setAttribute('y', '-38'); fo.setAttribute('width', '230'); fo.setAttribute('height', LOGV ? '90' : '76');
+    var xd = document.createElement('div'); xd.style.cssText = 'width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;';
+    var inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = LANG.quiz_placeholder; inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('spellcheck', 'false');
+    inp.style.cssText = 'width:218px;font-size:18px;font-family:Segoe UI,Arial,sans-serif;text-align:center;border:2px solid #1a4a6a;background:rgba(255,255,255,0.93);border-radius:6px;padding:4px 8px;outline:none;box-sizing:border-box;color:#0d2d42;';
+    var fb = document.createElement('div'); fb.style.cssText = 'font-size:14px;font-family:Segoe UI,Arial,sans-serif;font-weight:500;min-height:18px;text-align:center;';
+    xd.appendChild(inp); xd.appendChild(fb);
+    if (LOGV) { var dn = document.createElement('div'); dn.style.cssText = 'font-size:10px;color:#888;text-align:center;border-top:1px solid #ddd;padding-top:3px;margin-top:2px;'; dn.textContent = LANG.diacritic_instructions; xd.appendChild(dn); }
+    fo.appendChild(xd); fo.classList.add('sw-off'); g.appendChild(fo);
+
+    var dg = document.createElementNS(NS, 'g'); dg.setAttribute('class', 'sw-dots'); dg.setAttribute('transform', 'translate(0,24)'); var dots = [];
+    (LOGV ? [-21, -7, 7, 21] : [-14, 0, 14]).forEach(function (dx) {
+        var d = document.createElementNS(NS, 'circle'); d.setAttribute('cx', dx); d.setAttribute('cy', '0'); d.setAttribute('r', '5'); d.setAttribute('class', 'sw-dot'); dots.push(d); dg.appendChild(d);
+    }); g.appendChild(dg);
+    var ck = document.createElementNS(NS, 'text'); ck.setAttribute('x', '112'); ck.setAttribute('y', '-28'); ck.setAttribute('class', 'sw-ck sw-off'); ck.textContent = '✓'; g.appendChild(ck);
+
+    function render() {
+        var s = states[i], kk = (showAll && s.k >= NQ) ? 0 : s.k, quiz = !showAll && s.k === NQ;
+        LAYERS.forEach(function (L, j) { t[L].classList.toggle('sw-off', quiz || kk !== j); });
+        var useDock = quiz && de.classList.contains('kit-phone');
+        if (useDock) { if (window.__swOwn && window.__swOwn[0] !== xd) window.__swOwn[1].appendChild(window.__swOwn[0]); window.__swOwn = [xd, fo]; swDock.appendChild(xd); swDock.classList.add('on'); window.__swDockKeep(); }
+        else if (xd.parentNode !== fo) { fo.appendChild(xd); if (window.__swOwn && window.__swOwn[0] === xd) { swDock.classList.remove('on'); window.__swOwn = null; window.__swDockKeep(); } }
+        fo.classList.toggle('sw-off', !quiz || useDock);
+        dots.forEach(function (d, di) { d.setAttribute('class', 'sw-dot' + (s.learned ? ' d-ok' : di < s.k ? ' d-done' : di === s.k ? ' d-cur' : '')); });
+        ck.classList.toggle('sw-off', !s.learned);
+        dg.setAttribute('transform', 'translate(0,' + (quiz && !useDock ? (LOGV ? 62 : 50) : 24) + ')');
+        refreshMark(i);
+        if (quiz && !s.learned) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+    }
+    renders.push(render);
+    function clear() { inp.value = ''; fb.textContent = ''; inp.style.borderColor = '#1a4a6a'; }
+    g._escape = function () { if (!states[i].learned && states[i].k > 0 && !showAll) { clear(); states[i].k = 0; render(); } };
+    g._clear = clear;
+
+    g.addEventListener('mousedown', function (e) { e.stopPropagation(); }); g.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: false });
+    xd.addEventListener('click', function (e) { e.stopPropagation(); });
+    g.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var s = states[i], was = s.k;
+        if (showAll) s.k = (Math.min(s.k, NQ - 1) + 1) % NQ;
+        else if (s.learned) s.k = (s.k + 1) % NQ;
+        else if (s.k < NQ - 1) s.k++;
+        else if (s.k === NQ - 1) s.k = noQuiz() ? 0 : NQ;
+        render();
+        if (s.k !== was && s.k < NQ && window.__cmpSpeak) window.__cmpSpeak(i, true);
+    });
+    inp.addEventListener('mousedown', function (e) { e.stopPropagation(); }); inp.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: false });
+    inp.addEventListener('focus', function () { inputActive = true; }); inp.addEventListener('blur', function () { inputActive = false; });
+    var quizTimer = null;
+    inp.addEventListener('input', function () {
+        clearTimeout(quizTimer);
+        var val = AnswerUtils.normalize(inp.value), tgt = AnswerUtils.normalize(LOGV ? v.tlr : v.tl);
+        fb.textContent = ''; inp.style.borderColor = '#1a4a6a';
+        if (val === '') return;
+        if (val === tgt) {
+            fb.textContent = LANG.quiz_correct; fb.style.color = '#2e8b57'; inp.style.borderColor = '#2e8b57'; states[i].learned = true; revealed[i] = true;
+            setTimeout(function () { states[i].k = 0; clear(); render(); }, 1500);
+            return;
+        }
+        inp.style.borderColor = '#f0a500';
+        if (tgt.indexOf(val) === 0) return;
+        quizTimer = setTimeout(function () {
+            var cur = AnswerUtils.normalize(inp.value);
+            if (cur !== '' && tgt.indexOf(cur) !== 0) {
+                fb.textContent = LANG.quiz_wrong; fb.style.color = '#c0392b'; inp.style.borderColor = '#c0392b';
+                setTimeout(function () { inp.value = ''; fb.textContent = ''; inp.style.borderColor = '#1a4a6a'; }, 900);
+            }
+        }, 750);
+    });
+    lg.appendChild(g); lbls.push(g);
+
+    /* the mark on the figure: a dot (positions, clock) or an arrow (directions); tapping it shows the word */
+    var mk = { i: i };
+    function reveal(e) {
+        e.stopPropagation(); if (movedDeg > 3) return;
+        if (!(showAll || revealed[i] || states[i].learned)) { revealed[i] = true; applyVis(); refreshMarks(); if (window.__cmpSpeak) window.__cmpSpeak(i, true); }
+        else lbls[i].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+    function wire(node) { node.addEventListener('mousedown', function (e) { e.stopPropagation(); }); node.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: false }); node.addEventListener('click', reveal); node.style.cursor = 'pointer'; }
+    if (G.m === 'd') {
+        var ag = el('g', { 'class': 'rel-arrow', 'data-index': i }, arrG);
+        mk.path = el('path', { d: G.path, 'class': 'rel-line', fill: 'none' }, ag);
+        mk.head = el('polygon', { points: headPts(G.tip[0], G.tip[1], G.hd, 15), 'class': 'rel-head' }, ag);
+        if (G.tip2) el('polygon', { points: headPts(G.tip2[0], G.tip2[1], G.hd2, 15), 'class': 'rel-head' }, ag);
+        var hit = el('circle', { cx: G.tip[0], cy: G.tip[1], r: 20, 'class': 'rel-hit' }, ag); wire(hit);
+        if (G.tip2) { var hit2 = el('circle', { cx: G.tip2[0], cy: G.tip2[1], r: 20, 'class': 'rel-hit' }, ag); wire(hit2); }
+        mk.g = ag;
+    } else {
+        var dgp = el('g', { 'class': 'rel-dotg', 'data-index': i }, dotG);
+        mk.hit = el('circle', { cx: G.x, cy: G.y, r: 17, 'class': 'rel-hit' }, dgp); wire(mk.hit);
+        mk.dot = el('circle', { cx: G.x, cy: G.y, r: 6.5, 'class': 'rel-dot' }, dgp);
+        mk.g = dgp;
+    }
+    marks[i] = mk;
+});
+function refreshMark(i) {
+    var mk = marks[i]; if (!mk) return; var on = showAll || revealed[i] || states[i].learned, ok = states[i].learned;
+    mk.g.classList.toggle('on', on); mk.g.classList.toggle('ok', ok);
+}
+function refreshMarks() { V.forEach(function (_, i) { refreshMark(i); }); }
+
+/* ---- sizes ---- */
+const cv = document.createElement('canvas').getContext('2d');
+function wOf(txt, L, i) { cv.font = (L === 'sl' ? 'italic ' : '') + (L === 'tlr' ? '600 ' : '500 ') + (BASE[L] * scaleOf(i)) + 'px ' + FONT; return cv.measureText(String(txt)).width + 10; }
+function wMax(i) { var w = 60; LAYERS.forEach(function (L) { w = Math.max(w, wOf(V[i][L], L, i)); }); return w; }
+function rotPt(x, y, deg) { var r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return { x: x * c - y * s, y: x * s + y * c }; }
+const inView = function (i) { return gm(i).m === view; };
+const isVis = function (i) { return inView(i) && (showAll || revealed[i] || states[i].learned); };
+const rw = function () { return orbit ? rot : 0; };
+
+/* ---- layout: dots and arrows are drawn in the turning group; words are laid out upright beside them (or along their arrows), then pushed apart where they would touch ---- */
+const RC = [];   /* each word's rectangle [x0,y0,x1,y1], for the view box */
+const EXT = [];  /* every other point to keep on screen */
+window.__swLayout = function () {
+    var rr = rw(), R = [], P = [], n = V.length, i;
+    RC.length = 0; EXT.length = 0; leadG.innerHTML = '';
+    arrG.setAttribute('transform', 'rotate(' + rr + ')'); dotG.setAttribute('transform', 'rotate(' + rr + ')');
+    V.forEach(function (v, i) {
+        var G = gm(i), on = inView(i), s = scaleOf(i); marks[i].g.style.display = on ? '' : 'none';
+        if (!on) { lbls[i].style.display = 'none'; return; } lbls[i].style.display = '';
+        var w = wMax(i), hh = BASE.tl * s * 0.62 + 3, t = lbls[i];
+        if (G.m === 'd') {
+            var m = rotPt((G.L[0] + G.L[2]) / 2, (G.L[1] + G.L[3]) / 2, rr), al = Math.atan2(G.L[3] - G.L[1], G.L[2] - G.L[0]) * 180 / Math.PI + rr, ar = al * Math.PI / 180;
+            var off = G.o * (BASE.tl * s * 0.62 + 7), cx = m.x - Math.sin(ar) * off, cy = m.y + Math.cos(ar) * off, ta = al;
+            while (ta > 90) ta -= 180; while (ta < -90) ta += 180;
+            LAYERS.forEach(function (L) { texts[i][L].setAttribute('transform', 'rotate(' + ta.toFixed(1) + ')'); });
+            var ca = Math.abs(Math.cos(ta * Math.PI / 180)), sa = Math.abs(Math.sin(ta * Math.PI / 180)), ew = (w * ca + hh * 2 * sa) / 2, eh = (w * sa + hh * 2 * ca) / 2;
+            P[i] = { x: cx, y: cy, fixed: true }; R[i] = { hw: ew + 2, hh: eh + 2, up: 0 };
+            var tp = rotPt(G.tip[0], G.tip[1], rr); EXT.push([tp.x, tp.y]); if (G.tip2) { var t2 = rotPt(G.tip2[0], G.tip2[1], rr); EXT.push([t2.x, t2.y]); }
+        } else {
+            LAYERS.forEach(function (L) { texts[i][L].setAttribute('transform', ''); });
+            var A = rotPt(G.x, G.y, rr), cx2, cy2;
+            if (G.m === 'p') { var sg = Math.abs(A.x) < 4 ? 1 : (A.x > 0 ? 1 : -1); cx2 = A.x + sg * (w / 2 + 12); cy2 = A.y; }
+            else { var d0 = Math.hypot(A.x, A.y) || 1, ux = A.x / d0, uy = A.y / d0, e = Math.abs(ux) * w / 2 + Math.abs(uy) * hh + 12; cx2 = A.x + ux * e; cy2 = A.y + uy * e; }
+            P[i] = { x: cx2, y: cy2, A: A }; R[i] = { hw: w / 2 + 2, hh: hh + 2, up: 6 }; EXT.push([A.x, A.y]);
+        }
+    });
+    var idx = []; V.forEach(function (_, i) { if (inView(i)) idx.push(i); });
+    function rc(i) { var p = P[i], r = R[i]; return [p.x - r.hw, p.y - r.hh, p.x + r.hw, p.y + r.hh + r.up]; }
+    for (var it = 0; it < 300; it++) {
+        var moved = false;
+        for (var a = 0; a < idx.length; a++) for (var b = a + 1; b < idx.length; b++) {
+            var ia = idx[a], ib = idx[b], A1 = rc(ia), B1 = rc(ib), ox = Math.min(A1[2], B1[2]) - Math.max(A1[0], B1[0]), oy = Math.min(A1[3], B1[3]) - Math.max(A1[1], B1[1]);
+            if (ox > 0 && oy > 0) {
+                moved = true; var fa = P[ia].fixed, fb2 = P[ib].fixed; if (fa && fb2) continue;
+                var wa = fa ? 0 : (fb2 ? 1 : 0.5), wb = fb2 ? 0 : (fa ? 1 : 0.5);
+                if (oy <= ox) { var sy = ((A1[1] + A1[3]) <= (B1[1] + B1[3]) ? -1 : 1) * (oy + 2); P[ia].y += sy * wa; P[ib].y -= sy * wb; }
+                else { var sx = ((A1[0] + A1[2]) <= (B1[0] + B1[2]) ? -1 : 1) * (ox + 2); P[ia].x += sx * wa; P[ib].x -= sx * wb; }
+            }
+        }
+        idx.forEach(function (i) {   /* keep words off the person */
+            if (P[i].fixed) return; var q = rc(i), qx = Math.min(Math.max(0, q[0]), q[2]), qy = Math.min(Math.max(0, q[1]), q[3]), d = Math.hypot(qx, qy), RIM = 86;
+            if (d < RIM) { var mx = (q[0] + q[2]) / 2, my = (q[1] + q[3]) / 2, m2 = Math.hypot(mx, my) || 1; P[i].x += mx / m2 * (RIM - d + 1); P[i].y += my / m2 * (RIM - d + 1); moved = true; }
+        });
+        if (!moved) break;
+    }
+    idx.forEach(function (i) {
+        var p = P[i]; cur[i] = p; lbls[i].setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')');
+        var q = rc(i); RC.push(q);
+        if (p.A) {   /* a thin line from the dot to its word when they have been pushed apart */
+            var nx = Math.min(Math.max(p.A.x, q[0]), q[2]), ny = Math.min(Math.max(p.A.y, q[1] + 2), q[3] - R[i].up), dd = Math.hypot(nx - p.A.x, ny - p.A.y);
+            if (dd > 18) el('line', { x1: p.A.x.toFixed(1), y1: p.A.y.toFixed(1), x2: nx.toFixed(1), y2: ny.toFixed(1), 'class': 'rel-leader' }, leadG);
+        }
+    });
+};
+window.__swFit = function (shrink) {
+    var x0 = -80, y0 = -80, x1 = 80, y1 = 80;
+    function add(x, y) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    RC.forEach(function (q) { add(q[0], q[1]); add(q[2], q[3]); }); EXT.forEach(function (p) { add(p[0], p[1]); });
+    document.querySelectorAll('#arr .rel-line').forEach(function (p) { if (p.parentNode.parentNode && p.closest('g.rel-arrow').style.display === 'none') return; try { var len = p.getTotalLength(); for (var k = 0; k <= 8; k++) { var pt = p.getPointAtLength(len * k / 8), q = rotPt(pt.x, pt.y, rw()); add(q.x, q.y); } } catch (e) {} });
+    var box = { x0: x0 - 24, y0: y0 - 24, x1: x1 + 24, y1: y1 + 40 };
+    if (!shrink && fitMax) { box.x0 = Math.min(box.x0, fitMax.x0); box.y0 = Math.min(box.y0, fitMax.y0); box.x1 = Math.max(box.x1, fitMax.x1); box.y1 = Math.max(box.y1, fitMax.y1); }
+    fitMax = box; sv.setAttribute('viewBox', box.x0.toFixed(0) + ' ' + box.y0.toFixed(0) + ' ' + (box.x1 - box.x0).toFixed(0) + ' ' + (box.y1 - box.y0).toFixed(0));
+};
+window.__swApply = function () {
+    texts.forEach(function (t, i) { LAYERS.forEach(function (L) { t[L].setAttribute('font-size', BASE[L] * scaleOf(i)); }); });
+    window.__swLayout(); window.__swFit(true);
+};
+window.__swLabel = function (i) { return String(V[i].tl).replace(/<[^>]*>/g, '').slice(0, 30); };
+
+/* ---- title and instructions: click to change language ---- */
+const titleBox = document.getElementById('title-box'), dragInstr = document.getElementById('drag-instruction');
+const titles = LOGV ? [LANG.title_tlr, LANG.title_tl, LANG.title_sl] : [LANG.title_tl, LANG.title_sl];
+let ti = 0; titleBox.textContent = titles[0];
+titleBox.addEventListener('click', function (e) { e.stopPropagation(); ti = (ti + 1) % titles.length; titleBox.textContent = titles[ti]; });
+const instrs = (LOGV ? ['sl', 'tlr', 'tl'] : ['sl', 'tl']).map(function (L) { return '<span class="mut">' + LANG['instr_disappear_' + L] + '</span><br>' + LANG['instr_body_' + L]; });
+let ii = 0; dragInstr.innerHTML = instrs[0];
+dragInstr.addEventListener('click', function (e) { e.stopPropagation(); ii = (ii + 1) % instrs.length; dragInstr.innerHTML = instrs[ii]; });
+setTimeout(function () { dragInstr.classList.add('fade'); setTimeout(function () { dragInstr.style.display = 'none'; }, 3000); }, 15000);
+
+/* ---- the three views ---- */
+const viewBar = document.createElement('div'); viewBar.id = 'relModes';
+[['p', 'view_pos', 'Positions'], ['d', 'view_dir', 'Directions'], ['c', 'view_clock', 'Clock']].forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-view', a[0]); b.textContent = lab(a[1], a[2]); b.className = a[0] === view ? 'on' : '';
+    b.addEventListener('click', function (e) { e.stopPropagation(); setView(a[0]); }); viewBar.appendChild(b);
+});
+document.querySelector('.a4-page').appendChild(viewBar);
+function setView(v) {
+    view = v; Array.prototype.forEach.call(viewBar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-view') === v); });
+    states.forEach(function (s, i) { if (s.k === NQ && !inView(i)) { s.k = 0; lbls[i]._clear(); renders[i](); } });
+    fitMax = null; applyVis(); window.__swLayout(); window.__swFit(true); if (window.__cmpReset) window.__cmpReset();
+}
+window.__relFocus = function (i) { if (!inView(i)) setView(gm(i).m); revealed[i] = true; applyVis(); refreshMarks(); };
+
+/* ---- buttons: layer, Show All, Reset ---- */
+const layerBtn = document.getElementById('display-mode-toggle'), allBtn = document.getElementById('show-all-toggle');
+function layerLabel() { var L = LAYERS[mode]; return L === 'tlr' ? lab('show_tlr_label', 'Show: TLR') : L === 'tl' ? lab('show_tl_label', 'Show: TL') : lab('show_sl_label', 'Show: SL'); }
+function allLabel() { return showAll ? lab('hide_all_label', 'Hide All') : lab('show_all_label', 'Show All'); }
+function applyVis() { lbls.forEach(function (l, i) { var vis = isVis(i); l.setAttribute('opacity', vis ? '1' : '0'); l.style.pointerEvents = vis ? 'all' : 'none'; }); refreshMarks(); }
+function setMode(m) { mode = m; layerBtn.textContent = layerLabel(); states.forEach(function (s, i) { if (!(s.k === NQ)) s.k = mode; lbls[i]._clear(); }); renders.forEach(function (r) { r(); }); }
+layerBtn.textContent = layerLabel(); allBtn.textContent = allLabel();
+layerBtn.addEventListener('click', function () { setMode((mode + 1) % NQ); });
+allBtn.addEventListener('click', function () { showAll = !showAll; allBtn.textContent = allLabel(); renders.forEach(function (r) { r(); }); applyVis(); });
+document.getElementById('reset-btn').addEventListener('click', function () {
+    states.forEach(function (s) { s.k = 0; s.learned = false; }); revealed.fill(false); lbls.forEach(function (l) { l._clear(); });
+    rot = 0; showAll = false; mode = 0; layerBtn.textContent = layerLabel(); allBtn.textContent = allLabel();
+    var all = document.getElementById('tsAll'); if (all) all.checked = false; document.getElementById('tsReset').click(); document.getElementById('textSizePanel').style.display = 'none';
+    renders.forEach(function (r) { r(); }); setView('p'); show(0);
+});
+(function () { var rb = document.getElementById('reset-btn'); if (LANG.reset_label && !/^RESET_LABEL$/.test(LANG.reset_label)) rb.textContent = LANG.reset_label; })();
+
+/* ---- the Quiz and touch phones ---- */
+(function () {
+    var mq = window.matchMedia('(max-width: 0px) and (min-width: 1px)');
+    function sync() { de.classList.toggle('no-quiz', mq.matches); if (mq.matches) { states.forEach(function (s, i) { if (s.k === NQ) { s.k = 0; lbls[i]._clear(); renders[i](); } }); } }
+    sync(); if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+})();
+
+/* ---- turning the person: drag round the centre ---- */
+function show(r) {
+    rot = ((r + 540) % 360) - 180;
+    st.setAttribute('transform', 'rotate(' + rot + ')');
+    window.__swLayout(); window.__swFit(false);
+}
+sv.addEventListener('click', function () {
+    if (movedDeg > 3) { movedDeg = 0; return; }
+    lbls.forEach(function (l, i) { if (states[i].k === NQ && !states[i].learned) l._escape(); });
+});
+function pang(e) {
+    var cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+    var pt = sv.createSVGPoint(); pt.x = cx; pt.y = cy; var p = pt.matrixTransform(sv.getScreenCTM().inverse());   /* the person is at the SVG origin, whatever the view box */
+    return Math.atan2(p.x, -p.y) * 180 / Math.PI;
+}
+function dn(e) { if (inputActive) return; drag = true; movedDeg = 0; prev = pang(e); sv.style.cursor = 'grabbing'; e.preventDefault(); }
+function mv(e) { if (!drag) return; var a = pang(e), d = a - prev; if (d > 180) d -= 360; if (d < -180) d += 360; movedDeg += Math.abs(d); prev = a; show(rot + d); e.preventDefault(); }
+function up() {
+    if (!drag) return; drag = false; sv.style.cursor = 'grab';
+    if (movedDeg > 3) {   /* settle on the nearest 45 degrees when it is close */
+        var q = Math.round(rot / 45) * 45; if (Math.abs(q - rot) < 14) show(q); else window.__swFit(true);
+        setTimeout(function () { movedDeg = 0; }, 60);   /* the click that follows a drag is ignored, the next tap is not */
+    }
+}
+sv.addEventListener('mousedown', dn); document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+sv.addEventListener('touchstart', dn, { passive: false }); document.addEventListener('touchmove', mv, { passive: false }); document.addEventListener('touchend', up);
+
+/* ---- print list: every word, shown only when printing ---- */
+(function () {
+    var pl = document.getElementById('printList'); if (!pl) return;
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    pl.innerHTML = V.map(function (v, i) { return '<div class="pl-row ' + (LOGV ? '' : 'rom') + '"><span class="pl-h">' + (i + 1) + '</span>' + (LOGV ? '<span>' + esc(v.tlr) + '</span>' : '') + '<span>' + esc(v.tl) + '</span><span>' + esc(v.sl) + '</span></div>'; }).join('');
+})();
+window.addEventListener('resize', function () { window.__swFit(true); });
+window.__kitCount = function () { return [states.filter(function (x) { return x.learned; }).length, states.length]; };   /* phone kit: Learned n/total */
+window.__relOrbit = function (on) { orbit = on; window.__swLayout(); window.__swFit(true); };
+renders.forEach(function (r) { r(); }); applyVis(); show(0); window.__swFit(true);
+
+    </script>
+    <script>
+    // --- Tools menu: Colours, Text size, Print ---
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var wrap = $('toolsWrap'), menu = $('toolsMenu'), tb = $('toolsBtn'); if (!wrap) return;
+        tb.addEventListener('click', function (e) {
+            e.stopPropagation(); menu.classList.toggle('active'); menu.style.left = '0px';
+            if (menu.classList.contains('active')) { var b = menu.getBoundingClientRect(), over = b.right - (document.documentElement.clientWidth - 6); if (over > 0) menu.style.left = (-over) + 'px'; }
+        });
+        document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) menu.classList.remove('active'); });
+        $('printBtn').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.remove('active'); setTimeout(function () { window.print(); }, 50); });
+        // Text size: click a word then slide (that word), or tick All words
+        var panel = $('textSizePanel'), range = $('tsRange'), val = $('tsVal'), tgt = $('tsTarget'), all = $('tsAll');
+        var scales = {}, target = null;
+        window.tsScale = function (i) { return Math.min(3, Math.max(0.5, (scales[i] || 1) * (scales.all || 1))); };
+        window.tsApply = function () {
+            if (window.__swApply) window.__swApply();
+        };
+        function show() {
+            var v = all.checked ? (scales.all || 1) : (target ? (scales[target.i] || 1) : 1);
+            range.value = Math.round(v * 100); val.textContent = Math.round(v * 100) + '%';
+            tgt.textContent = all.checked ? 'All words' : (target ? 'Word: ' + target.label : 'Click a word, then slide');
+        }
+        document.addEventListener('pointerdown', function (e) {
+            if (panel.contains(e.target)) return;
+            var bx = e.target.closest && e.target.closest('.swLabel'); if (!bx) return;
+            var i = parseInt(bx.getAttribute('data-index'));
+            target = { i: i, label: window.__swLabel ? window.__swLabel(i) : String(i) };
+            if (panel.style.display === 'block') { all.checked = false; show(); }
+        }, true);
+        range.addEventListener('input', function () {
+            var v = range.value / 100;
+            if (all.checked) scales.all = v; else if (target) scales[target.i] = v; else return;
+            val.textContent = range.value + '%'; window.tsApply();
+        });
+        all.addEventListener('change', show);
+        $('tsReset').addEventListener('click', function () { Object.keys(scales).forEach(function (k) { delete scales[k]; }); window.tsApply(); show(); });
+        $('tsClose').addEventListener('click', function () { panel.style.display = 'none'; });
+        $('textSizeBtn').addEventListener('click', function (e) {
+            e.stopPropagation(); menu.classList.remove('active'); panel.style.display = 'block';
+            if (!panel.dataset.moved) { var r = panel.getBoundingClientRect(); panel.style.left = Math.max(4, (window.innerWidth - r.width) / 2) + 'px'; panel.style.top = '70px'; }
+            show();
+        });
+        (function () {
+            var head = panel.querySelector('.tsHead'), d = null;
+            head.addEventListener('pointerdown', function (e) { if (e.target.id === 'tsClose') return; var r = panel.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top }; panel.dataset.moved = '1'; head.setPointerCapture(e.pointerId); });
+            head.addEventListener('pointermove', function (e) { if (d) { panel.style.left = (e.clientX - d.dx) + 'px'; panel.style.top = (e.clientY - d.dy) + 'px'; } });
+            head.addEventListener('pointerup', function () { d = null; });
+        })();
+        var SCHEMES = [['Default', ''], ['No colour', 'nocolour'], ['Night', 'night']], ci = 2, cb = $('colourBtn');   /* the page opens in Night colours */
+        cb.addEventListener('click', function (e) {
+            e.stopPropagation(); ci = (ci + 1) % SCHEMES.length;
+            if (SCHEMES[ci][1]) document.documentElement.setAttribute('data-scheme', SCHEMES[ci][1]); else document.documentElement.removeAttribute('data-scheme');
+            cb.textContent = 'Colours: ' + SCHEMES[ci][0];
+        });
+        var keepScheme = null;   /* paper is always printed in the light colours, then the screen scheme comes back */
+        window.addEventListener('beforeprint', function () { keepScheme = document.documentElement.getAttribute('data-scheme'); if (keepScheme === 'night') document.documentElement.removeAttribute('data-scheme'); });
+        window.addEventListener('afterprint', function () { if (keepScheme === 'night') document.documentElement.setAttribute('data-scheme', 'night'); keepScheme = null; });
+    })();
+
+
+    </script>
+    <script>
+    // --- Pull a word out of the dial to inspect it: it follows the finger or mouse and grows (up to 300%); let go and it STAYS for 5 seconds, then snaps back ---
+    (function () {
+        var MAXS = 3, HOLD_MS = 5000, svg = document.getElementById('sv');
+        var held = new Map();   // index -> { ghost, box, x, y, s, hx, hy, w, h, timer }
+        var g = null, swallow = false;
+        function visText(box) { var t = box.querySelectorAll('text.sw-w'); for (var q = 0; q < t.length; q++) if (!t[q].classList.contains('sw-off')) return t[q]; return null; }
+        function tf(o) { return 'translate(calc(-50% + ' + o.x + 'px), calc(-50% + ' + o.y + 'px)) scale(' + o.s + ')'; }
+        function makeGhost(box) {
+            var d = visText(box), r = d.getBoundingClientRect(), k = svg.getScreenCTM().a;
+            var gh = document.createElement('div'); gh.className = 'cmp-ghost';
+            gh.textContent = d.textContent; gh.style.fontStyle = d.classList.contains('sw-sl') ? 'italic' : ''; gh.style.fontSize = (parseFloat(d.getAttribute('font-size')) * k) + 'px';
+            document.body.appendChild(gh);
+            var w = gh.offsetWidth, h = gh.offsetHeight, hx = r.left + r.width / 2, hy = r.top + r.height / 2;
+            gh.style.left = hx + 'px'; gh.style.top = hy + 'px';
+            return { ghost: gh, box: box, hx: hx, hy: hy, w: w, h: h, x: 0, y: 0, s: 1, timer: null };
+        }
+        function snapBack(i) {
+            var o = held.get(i); if (!o) return; clearTimeout(o.timer); held.delete(i);
+            var gh = o.ghost; gh.style.transition = 'transform .3s cubic-bezier(.34,1.56,.64,1)';
+            gh.style.transform = 'translate(-50%, -50%) scale(1)';
+            setTimeout(function () { if (gh.parentNode) gh.parentNode.removeChild(gh); o.box.style.visibility = ''; }, 330);
+        }
+        function startHold(i) { var o = held.get(i); if (!o) return; clearTimeout(o.timer); o.timer = setTimeout(function () { snapBack(i); }, HOLD_MS); }
+        window.__cmpReset = function () { held.forEach(function (o) { clearTimeout(o.timer); if (o.ghost.parentNode) o.ghost.parentNode.removeChild(o.ghost); o.box.style.visibility = ''; }); held.clear(); g = null; };
+        ['display-mode-toggle', 'show-all-toggle', 'reset-btn'].forEach(function (id) { document.getElementById(id).addEventListener('click', function () { window.__cmpReset(); }); });
+        window.addEventListener('resize', function () { window.__cmpReset(); });
+
+        document.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            var gh = e.target.closest && e.target.closest('.cmp-ghost'), box = null, i = -1;
+            if (gh) { held.forEach(function (o, k) { if (o.ghost === gh) { i = k; box = o.box; } }); }
+            else { box = e.target.closest && e.target.closest('.swLabel'); if (!box || e.target.closest('foreignObject') || !visText(box)) return; i = parseInt(box.getAttribute('data-index')); }
+            if (i < 0) return;
+            var o = held.get(i), hadHold = !!o;
+            if (!o) o = makeGhostFor(box); else clearTimeout(o.timer);
+            g = { i: i, box: box, o: o, id: e.pointerId, x0: e.clientX, y0: e.clientY, ox: o.x, oy: o.y, s0: o.s, hadHold: hadHold, drag: false, fresh: !hadHold };
+            if (gh) { try { gh.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); }
+        }, true);
+        function makeGhostFor(box) { var o = makeGhost(box); o.ghost.style.display = 'none'; held.set(parseInt(box.getAttribute('data-index')), o); o.pending = true; return o; }
+        document.addEventListener('pointermove', function (e) {
+            if (!g || e.pointerId !== g.id) return;
+            var dx = e.clientX - g.x0, dy = e.clientY - g.y0, d = Math.hypot(dx, dy), o = g.o;
+            if (!g.drag) {
+                if (d < 6) return;
+                g.drag = true; o.ghost.style.display = ''; o.ghost.style.transition = 'none'; g.box.style.visibility = 'hidden'; o.pending = false;
+                if (g.fresh && window.__cmpSpeak) window.__cmpSpeak(g.i, true);
+            }
+            var dmax = Math.max(120, Math.min(230, 0.30 * Math.min(window.innerWidth, window.innerHeight)));
+            var s = g.hadHold ? g.s0 : 1 + (MAXS - 1) * Math.min(1, d / dmax);
+            s = Math.min(s, (window.innerWidth - 8) / o.w, (window.innerHeight - 8) / o.h);
+            var hw = o.w * s / 2, hh = o.h * s / 2, tx = o.hx + g.ox + dx, ty = o.hy + g.oy + dy;
+            var cx = Math.min(Math.max(tx, hw + 2), window.innerWidth - hw - 2), cy = Math.min(Math.max(ty, hh + 2), window.innerHeight - hh - 2);
+            o.x = cx - o.hx; o.y = cy - o.hy; o.s = s; o.ghost.style.transform = tf(o);
+            e.preventDefault();
+        }, { passive: false });
+        function release(e) {
+            if (!g || e.pointerId !== g.id) return;
+            var cur = g; g = null;
+            if (cur.drag) { swallow = true; setTimeout(function () { swallow = false; }, 60); startHold(cur.i); return; }
+            if (cur.hadHold) {   // a tap on a held word: flip its layer and start the 5 seconds again
+                cur.box.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+                var vt = visText(cur.box); if (!vt) { snapBack(cur.i); return; }   // the Quiz opened: the word goes back
+                cur.o.ghost.textContent = vt.textContent; cur.o.ghost.style.fontStyle = vt.classList.contains('sw-sl') ? 'italic' : '';
+                startHold(cur.i);
+            } else { var o = held.get(cur.i); if (o && o.pending) { if (o.ghost.parentNode) o.ghost.parentNode.removeChild(o.ghost); held.delete(cur.i); } }
+        }
+        document.addEventListener('pointerdown', function (e) {   /* sw-ui2: click anywhere off an enlarged word to close it */
+            var t = e.target; if (t.closest && t.closest('.cmp-ghost')) return;
+            var own = t.closest && t.closest('.swLabel'), oi = own ? parseInt(own.getAttribute('data-index')) : -1;
+            Array.from(held.keys()).forEach(function (k) { var o = held.get(k); if (k !== oi && o && !o.pending) snapBack(k); });
+        }, true);
+        document.addEventListener('pointerup', release, true);
+        document.addEventListener('pointercancel', release, true);
+        document.addEventListener('click', function (e) { if (swallow && e.target.closest && e.target.closest('.swLabel')) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+        document.addEventListener('contextmenu', function (e) { if (e.target.closest && (e.target.closest('.swLabel') || e.target.closest('.cmp-ghost'))) e.preventDefault(); });
+    })();
+    </script>
+    <script>
+
+    /* 2026-11-17 AUDIO and FULL SCREEN on the Steering Wheel. The Audio button cycles: TL + SL (hear the target-language day, then the source-language one) -> TL only -> Silent.
+       The slider is the volume. Language codes come from the App: window.CONCEPTIONARY_AUDIO_LANG / _SL_LANG (e.g. 'id-ID', 'en-NZ'); label overrides window.CONCEPTIONARY_AUDIO_TL_LABEL / _SL_LABEL;
+       recorded files: window.CONCEPTIONARY_AUDIO_FILES[text]; cloud voice: window.CONCEPTIONARY_AUDIO_API_URL.
+       Let go of the wheel, or tap a phrase: it is spoken. The romanised (TLR) line of the LOG file is never spoken. */
+    (function () {
+        var ctl = document.getElementById('cmpCtl'); if (!ctl || document.getElementById('auCycle')) return;
+        var AB = { en: 'ENG', id: 'IND', ms: 'MSA', ja: 'JPN', ko: 'KOR', zh: '中文', fr: 'FRA', de: 'DEU', es: 'SPA', it: 'ITA', pt: 'POR', ru: 'RUS', ar: 'ARA', hi: 'HIN', th: 'THA', vi: 'VIE', mi: 'MRI', fil: 'FIL', tl: 'FIL', nl: 'NLD', sv: 'SWE', tr: 'TUR', pl: 'POL', el: 'ELL', he: 'HEB', sm: 'SMO', to: 'TON', fj: 'FIJ' };
+        var AUDIO_API_URL = window.CONCEPTIONARY_AUDIO_API_URL || '';
+        var st = { mode: 1, vol: 0.8, last: '', lastT: 0, timer: null, cur: null, pt: 'mouse', seq: 0 };   // mode 0 = TL+SL, 1 = TL only, 2 = silent
+        function tlCode() { return window.CONCEPTIONARY_AUDIO_LANG || ''; }
+        function slCode() { return window.CONCEPTIONARY_AUDIO_SL_LANG || ''; }
+        function abbr(code, fb, ov) { if (ov) return ov; if (!code) return fb; var b = code.toLowerCase().split(/[-_]/)[0]; return AB[b] || b.toUpperCase(); }
+        function tlName() { return abbr(tlCode(), 'TL', window.CONCEPTIONARY_AUDIO_TL_LABEL); }
+        function slName() { return abbr(slCode(), 'SL', window.CONCEPTIONARY_AUDIO_SL_LABEL); }
+
+        var wrap = document.createElement('div'); wrap.id = 'audioWrap'; wrap.className = 'audio-wrap';
+        var cyc = document.createElement('button'); cyc.id = 'auCycle'; cyc.type = 'button';
+        var vol = document.createElement('input'); vol.type = 'range'; vol.id = 'auVol2'; vol.min = 0; vol.max = 100; vol.step = 5; vol.value = 80; vol.setAttribute('aria-label', 'Volume');
+        wrap.appendChild(cyc); wrap.appendChild(vol); ctl.insertBefore(wrap, ctl.firstChild);
+        var toast = document.createElement('div'); toast.id = 'auToast'; document.body.appendChild(toast); var toastT = null;
+        function note(text) {
+            toast.textContent = text; toast.style.opacity = '1';
+            var r = wrap.getBoundingClientRect(); toast.style.left = '0px'; toast.style.top = '0px';
+            var w = toast.offsetWidth, h = toast.offsetHeight;
+            toast.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px';
+            var t = r.top - h - 8; if (t < 6) t = Math.min(window.innerHeight - h - 6, r.bottom + 8);
+            toast.style.top = t + 'px';
+            clearTimeout(toastT); toastT = setTimeout(function () { toast.style.opacity = '0'; }, 2600);
+        }
+        function label() {
+            cyc.textContent = st.mode === 0 ? tlName() + '+' + slName() : st.mode === 1 ? tlName() : 'Silent';
+            cyc.setAttribute('aria-label', 'Audio: ' + cyc.textContent);
+            cyc.title = 'Click to change: ' + tlName() + ' + ' + slName() + ' / ' + tlName() + ' only / Silent. The slider is the volume.';
+        }
+        function describe() { return st.mode === 0 ? 'Audio: hear the target language (' + tlName() + '), then the source language (' + slName() + ')' : st.mode === 1 ? 'Audio: target language (' + tlName() + ') only' : 'Audio: silent'; }
+
+        function pickVoice(code) {
+            var vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+            if (!code) return null;
+            var c = code.toLowerCase(), base = c.split('-')[0], best = null, bs = -1;
+            vs.forEach(function (v) {
+                var l = (v.lang || '').toLowerCase().replace('_', '-');
+                if (l !== c && l.split('-')[0] !== base) return;
+                var s = (l === c ? 4 : 0) + (/natural|neural|online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
+                if (s > bs) { best = v; bs = s; }
+            });
+            return best;
+        }
+        function stop() { st.seq++; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (st.cur) { try { st.cur.pause(); } catch (e) {} st.cur = null; } }
+        function playUrl(u, done) { var a = new Audio(u); a.volume = st.vol; if (st.cur) { try { st.cur.pause(); } catch (e) {} } st.cur = a; if (done) a.onended = done; a.play().catch(function () { note('The browser blocked the sound: tap the page once and try again.'); }); }
+        function viaBrowser(text, code, done) {
+            if (!window.speechSynthesis) { note('This browser cannot speak.'); return; }
+            var v = pickVoice(code);
+            if (code && !v) { note('No ' + code + ' voice on this device.'); return; }
+            var u = new SpeechSynthesisUtterance(text);
+            if (code) u.lang = code; if (v) u.voice = v; u.volume = st.vol;
+            window.__auUtt = u;   // keep a reference: some phones drop the sound if the utterance is garbage-collected
+            var started = false; u.onstart = function () { started = true; };
+            if (done) u.onend = done;
+            u.onerror = function (ev) { if (ev.error && ev.error !== 'interrupted' && ev.error !== 'canceled') note('The device could not speak (' + ev.error + ').'); };
+            var go = function () {
+                try { speechSynthesis.resume(); } catch (e) {}
+                speechSynthesis.speak(u);
+                setTimeout(function () { if (!started && window.__auUtt === u) { try { speechSynthesis.cancel(); } catch (e) {} } }, 2500);   // stuck phone queue: clear it so the next tap works
+            };
+            if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 120); } else go();
+        }
+        function viaCloud(text, code, done) {
+            fetch(AUDIO_API_URL + '?text=' + encodeURIComponent(text) + '&lang=' + encodeURIComponent(code))
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+                .then(function (b) { playUrl(URL.createObjectURL(b), done); })
+                .catch(function () { note('The audio service could not be reached.'); });
+        }
+        function speak1(text, code, done) {
+            var files = window.CONCEPTIONARY_AUDIO_FILES;
+            if (files && files[text] && (!code || code === tlCode())) { playUrl(files[text], done); return; }   /* recordings belong to the target language only */
+            if (AUDIO_API_URL && code) viaCloud(text, code, done); else viaBrowser(text, code, done);
+        }
+        var lastItem = '';
+        function speakItem(item) {
+            if (st.mode === 2 || !item) return;
+            var key = item.id + '|' + st.mode, now = Date.now();
+            if (key === st.last && now - st.lastT < 1200) return;   // one phrase, one sound
+            st.last = key; st.lastT = now;
+            var items = [[item.tl, tlCode()]];                      // the target-language word (the script in the LOG file; never the romanised line)
+            if (st.mode === 0) items.push([item.sl, slCode()]);     // then the source-language word
+            st.seq++; var my = st.seq, i = 0;
+            try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+            (function next() { if (my !== st.seq || i >= items.length) return; var it = items[i++]; if (!it[0]) { next(); return; } speak1(it[0], it[1], function () { setTimeout(next, 150); }); })();
+        }
+        window.__cmpSpeak = function (i, force) { var d = LANG.V[i]; if (!d) return; if (force) st.last = ''; speakItem({ id: i, tl: String(d.tl).replace(/<[^>]*>/g, ''), sl: d.sl }); };   // the TLR (romanised) line is never spoken
+
+        cyc.addEventListener('click', function (e) {
+            e.stopPropagation();
+            st.mode = (st.mode === 0) ? 1 : 0; label();   /* sw-ui2: Translations ON / OFF */
+            if (window.speechSynthesis) speechSynthesis.getVoices();
+            note(describe());
+        });
+        vol.addEventListener('input', function () { st.vol = vol.value / 100; if (st.cur) st.cur.volume = st.vol; vol.style.setProperty('--p', vol.value + '%'); });
+        vol.addEventListener('click', function (e) { e.stopPropagation(); });
+        window.addEventListener('load', label); label(); vol.style.setProperty('--p', vol.value + '%');
+        window.__auCycle = { get mode() { return st.mode; }, label: label };
+
+        /* Full Screen (hidden where the browser cannot do it, e.g. iPhone Safari) */
+        var de = document.documentElement, fb = document.getElementById('fsBtn');
+        var req = de.requestFullscreen || de.webkitRequestFullscreen;
+        if (!req) { if (fb) fb.style.display = 'none'; }
+        else {
+            window.toggleFullScreen = function () {
+                var on = document.fullscreenElement || document.webkitFullscreenElement;
+                var fail = function () { if (!fb) return; fb.textContent = 'Not allowed here'; setTimeout(sync, 2500); };
+                if (!on) { try { var p = req.call(de); if (p && p.catch) p.catch(fail); } catch (e) { fail(); } }
+                else { var ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) ex.call(document); }
+            };
+            var sync = function () { if (fb) fb.textContent = (document.fullscreenElement || document.webkitFullscreenElement) ? 'Exit Full Screen' : 'Full Screen'; };
+            document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
+        }
+    })();
+    
+    </script>
+<script>window.__KIT = { svgId: "sv", nofit: true, keepNoQuiz: true, hintTouch: "Turn the person with one finger. Tap a dot or arrow to see its word, then the word to change language. Pinch with two fingers to zoom.", hint: "Drag round the person to turn them. Click a dot or arrow to see its word." };</script>
+<script id="kit-script">
+/* ==== CONCEPTIONARY PHONE KIT (c) 2026 Alan William Preston ==== */
+(function () {
+  if (window.__kit) return; window.__kit = true;
+  var de = document.documentElement, CFG = window.__KIT || {};
+  function lab(k, d) { var v = window.LANG && LANG[k]; return (v && !/^[A-Z_]+$/.test(v)) ? v : d; }
+
+  /* 1. TOUCH: let the phone's pinch zoom work (touch-action decides what a finger may do) --------------------------------------- */
+  var lastT = 0;
+  function endDrags() { ['touchend', 'mouseup'].forEach(function (t) { try { document.dispatchEvent(new Event(t, { bubbles: true })); } catch (e) {} }); }
+  document.addEventListener('touchstart', function (e) { lastT = Date.now(); e.preventDefault = function () {}; if (e.touches && e.touches.length > 1) endDrags(); }, { capture: true, passive: true });
+  document.addEventListener('touchmove', function (e) { lastT = Date.now(); if (e.touches && e.touches.length > 1) e.preventDefault = function () {}; }, { capture: true, passive: true });
+  document.addEventListener('touchend', function () { lastT = Date.now(); }, { capture: true, passive: true });
+  document.addEventListener('touchcancel', function () { lastT = Date.now(); endDrags(); }, { capture: true, passive: true });
+  ['mousedown', 'mousemove', 'mouseup'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.isTrusted && Date.now() - lastT < 700) e.stopImmediatePropagation(); }, true); });   /* the mouse events a phone makes after a touch */
+
+  /* 2. A BIGGER CIRCLE ON A PORTRAIT PHONE: the view box is fitted to the circle, and the words are slid inside the screen ------- */
+  var svg = document.getElementById(CFG.svgId || 'svgCanvas'), phone = window.matchMedia('(max-width: 700px) and (orientation: portrait)'), busy = false, last = '';
+  function faceR() {
+    if (CFG.faceR) return CFG.faceR;
+    var r = 0; svg.querySelectorAll('circle').forEach(function (c) {
+      if (c.closest('foreignObject') || c.id === 'draggableFrame' || c.id === 'dragDot') return;
+      var cx = +c.getAttribute('cx') || 0, cy = +c.getAttribute('cy') || 0, rr = +c.getAttribute('r') || 0;
+      if (Math.abs(cx - 50) < 3 && Math.abs(cy - 50) < 3) r = Math.max(r, rr);
+    });
+    return r || 36;
+  }
+  function tbe() { try { return textBoxElements; } catch (e) { return []; } }
+  function boxes() { return tbe().filter(function (fo) { return fo && fo.style.display !== 'none' && fo.getAttribute('width'); }); }
+  function fit() {
+    if (!svg || busy || !phone.matches || CFG.nofit) return;
+    var cw = svg.clientWidth, ch = svg.clientHeight; if (!cw || !ch) return;
+    busy = true;
+    try {
+      var R = faceR(), pad = 0.8, wrapped = boxes().some(function (fo) { return fo.dataset.wrap === '1'; }), shares = CFG.share ? [CFG.share] : ((wrapped || CFG.adapt) ? [0.84, 0.78, 0.72, 0.66, 0.60, 0.55] : [0.84]), g = null;
+      /* everything drawn on the dial that is not a word (labels, moon icons, ticks) must stay on screen: measure how far it reaches from the centre */
+      var halfW = R;
+      try {
+        var m = svg.getScreenCTM(); if (m) { var inv = m.inverse();
+          Array.prototype.forEach.call(svg.children, function (el) {
+            if (/^(foreignObject|defs|style|title|desc)$/i.test(el.tagName)) return;
+            if (el.querySelector && el.querySelector('foreignObject')) return;     /* the words are placed separately */
+            var r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+            var p1 = new DOMPoint(r.left, r.top).matrixTransform(inv), p2 = new DOMPoint(r.right, r.bottom).matrixTransform(inv);
+            if (p2.x - p1.x > 130) return;                  /* a background shape, not a mark on the dial */
+            halfW = Math.max(halfW, Math.abs(p1.x - 50), Math.abs(p2.x - 50));
+          });
+        }
+      } catch (err) {}
+      function build(share) {
+        var vw = Math.max(2 * R / share, 2 * halfW + 3), vh = vw * ch / cw, vx = 50 - vw / 2, vy = 50 - vh / 2;
+        var bs = boxes().map(function (fo) { return { fo: fo, x: +fo.getAttribute('x'), y: +fo.getAttribute('y'), w: +fo.getAttribute('width'), h: +fo.getAttribute('height') }; });
+        bs.forEach(function (b) { b.x = Math.min(Math.max(b.x, vx + pad), vx + vw - pad - b.w); b.y = Math.min(Math.max(b.y, vy + pad), vy + vh - pad - b.h); });
+        var hit = 0; bs.forEach(function (b) { var nx = Math.min(Math.max(50, b.x), b.x + b.w), ny = Math.min(Math.max(50, b.y), b.y + b.h); var depth = R - Math.hypot(nx - 50, ny - 50); if (depth > (CFG.slack || 9)) hit++; window.__kitDepth = Math.max(window.__kitDepth || 0, 0); });
+        return { vx: vx, vy: vy, vw: vw, vh: vh, bs: bs, hit: hit };
+      }
+      for (var si = 0; si < shares.length; si++) { g = build(shares[si]); if (!g.hit) break; }   /* a smaller circle only when the words would sit on it */
+      var vx = g.vx, vy = g.vy, vw = g.vw, vh = g.vh, bs = g.bs;
+      var vb = vx + ' ' + vy + ' ' + vw + ' ' + vh; svg.setAttribute('viewBox', vb); last = vb;
+      for (var it = 0; it < 120; it++) {
+        var moved = false;
+        for (var i = 0; i < bs.length; i++) for (var j = i + 1; j < bs.length; j++) {
+          var a = bs[i], b = bs[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + 0.6, oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + 0.6;
+          if (ox > 0 && oy > 0) {
+            var d = ((a.y + a.h / 2) <= (b.y + b.h / 2)) ? -1 : 1, s = oy / 2;
+            a.y += d * s; b.y -= d * s; moved = true;
+            [a, b].forEach(function (q) { q.y = Math.min(Math.max(q.y, vy + pad), vy + vh - pad - q.h); });
+          }
+        }
+        if (!moved) break;
+      }
+      bs.forEach(function (b) { b.fo.setAttribute('x', b.x); b.fo.setAttribute('y', b.y); });
+    } finally { busy = false; }
+  }
+  if (svg) {
+    var pend = 0; function soon() { cancelAnimationFrame(pend); pend = requestAnimationFrame(fit); }
+    new MutationObserver(function () { if (!busy) soon(); }).observe(svg, { attributes: true, attributeFilter: ['viewBox'], subtree: false });
+    new MutationObserver(function () { if (!busy) soon(); }).observe(svg, { attributes: true, attributeFilter: ['x', 'y', 'width', 'height', 'style'], subtree: true });
+    window.addEventListener('resize', soon); window.addEventListener('orientationchange', soon);
+    if (phone.addEventListener) phone.addEventListener('change', function () { if (!phone.matches && window.cmpPlaceAll) window.cmpPlaceAll(); soon(); });
+    window.addEventListener('load', function () { setTimeout(soon, 50); setTimeout(soon, 400); });
+    soon();
+  }
+
+  /* 3. PROGRESS, FIRST-USE HINT, CELEBRATION --------------------------------------------------------------------------------------- */
+  var page = document.querySelector('.a4-page'), prog = document.createElement('div'), partyEl = document.createElement('div'), hintEl = document.createElement('div');
+  prog.id = 'kitProgress'; partyEl.id = 'kitParty'; hintEl.id = 'kitHint';
+  if (page) page.appendChild(prog); document.body.appendChild(partyEl); document.body.appendChild(hintEl);
+  function total() { try { if (window.__kitCount) return window.__kitCount()[1]; return CFG.total ? CFG.total() : tbe().length; } catch (e) { return 0; } }
+  function learnedN() { if (window.__kitCount) { try { return window.__kitCount()[0]; } catch (e) { return 0; } } return tbe().filter(function (fo) { return fo && fo.classList.contains('learned'); }).length; }   /* counted on the words of the mode now showing */
+  var prev = 0, tot = 0;
+  function paint(first) {
+    tot = total(); var n = learnedN(); if (!tot) { prog.style.display = 'none'; return; } prog.style.display = '';
+    prog.textContent = lab('progress_label', 'Learned') + ' ' + Math.min(n, tot) + '/' + tot; prog.classList.toggle('done', n >= tot);
+    if (!first && n >= tot && prev < tot) {
+      partyEl.innerHTML = '🎉<br>' + lab('all_done', 'All learned!'); partyEl.classList.remove('on'); void partyEl.offsetWidth; partyEl.classList.add('on');
+      setTimeout(function () { partyEl.classList.remove('on'); }, 3600);
+    }
+    prev = n;
+  }
+  var lastTot = -1, ptimer = 0;
+  function repaint() { clearTimeout(ptimer); ptimer = setTimeout(function () { var t = total(); var silent = (t !== lastTot); lastTot = t; paint(silent); }, 30); }
+  if (svg) new MutationObserver(repaint).observe(svg, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+  var tdp = document.getElementById('transDisplay'); if (tdp) new MutationObserver(repaint).observe(tdp, { childList: true, characterData: true, subtree: true });   /* two-mode templates (Rice): transition words show here */
+  paint(true); window.addEventListener('load', function () { setTimeout(function () { lastTot = total(); paint(true); }, 300); setTimeout(function () { lastTot = total(); paint(true); }, 1200); });
+  var seen = false; try { seen = localStorage.getItem('conceptionary-hint-v1') === '1'; } catch (e) {}
+  if (!seen) {
+    var touch = window.matchMedia('(pointer: coarse)').matches;
+    hintEl.textContent = lab('first_hint', touch ? (CFG.hintTouch || 'Drag the sun. Tap a word to see it in the other language. Pinch with two fingers to zoom.' ): (CFG.hint || 'Drag the sun. Click a word to see it in the other language.'));
+    setTimeout(function () { hintEl.classList.add('on'); }, 1200);
+    var gone = false, hide = function () { if (gone) return; gone = true; hintEl.classList.remove('on'); try { localStorage.setItem('conceptionary-hint-v1', '1'); } catch (e) {} };
+    setTimeout(hide, 11000);
+    ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { setTimeout(hide, 1500); }, { once: true, capture: true }); });
+  }
+
+  /* 4. ANSWERS: alternatives (LANG.alt_answers = { "Autumn": ["Fall"] }) and "almost" feedback ------------------------------------- */
+  function norm(t) { return String(t == null ? '' : t).toLowerCase().replace(/<[^>]*>/g, '').replace(/[\s\-!?.,;:'"’‘“”()]/g, ''); }
+  window.__kitAlt = function (input, correct) {
+    var alts = (window.LANG && LANG.alt_answers && LANG.alt_answers[String(correct).replace(/<[^>]*>/g, '')]) || [];
+    var n = norm(input); return alts.some(function (a) { return norm(a) === n; });
+  };
+  window.__kitNear = function (input, correct) {
+    var a = norm(input), b = norm(correct); if (!a || !b || a === b) return '';
+    var n = Math.min(a.length, b.length), i = 0; while (i < n && a[i] === b[i]) i++;
+    if (Math.abs(a.length - b.length) <= 1 && (function () { var d = 0, k; if (a.length === b.length) { for (k = 0; k < a.length; k++) if (a[k] !== b[k]) d++; return d <= 1; } var s = a.length < b.length ? a : b, l = a.length < b.length ? b : a; for (k = 0; k < l.length; k++) { if (l.slice(0, k) + l.slice(k + 1) === s) return true; } return false; })())
+      return lab('quiz_close', 'Almost! Check letter') + ' ' + (i + 1);
+    return '';
+  };
+  if (typeof AnswerUtils !== 'undefined' && AnswerUtils.checkAnswer) {
+    var oc = AnswerUtils.checkAnswer;
+    AnswerUtils.checkAnswer = function (input, correct) { var ok = oc.call(AnswerUtils, input, correct) || window.__kitAlt(input, correct); window.__kitLast = { input: input, correct: correct, ok: ok }; return ok; };
+  }
+  var fb = document.getElementById('quizFeedback');
+  if (fb) new MutationObserver(function () {
+    var L = window.__kitLast; if (!L || L.ok || fb.dataset.kit === '1' || fb.style.color !== 'red') return;
+    var near = window.__kitNear(L.input, L.correct); if (!near) return;
+    fb.dataset.kit = '1'; fb.textContent = fb.textContent.replace(/\s*[—-]\s*.*$/, '') + ' — ' + near; setTimeout(function () { fb.dataset.kit = ''; }, 50);
+  }).observe(fb, { childList: true, characterData: true, subtree: true });
+
+  /* 5. THE QUIZ BOX: phone flag, drag anywhere (also by the answer box), stay above the on-screen keyboard ------------------------- */
+  var QMQ = window.matchMedia('(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (max-height: 520px) and (orientation: landscape)');
+  function syncPhone() { de.classList.toggle('kit-phone', QMQ.matches); if (!CFG.keepNoQuiz) de.classList.remove('no-quiz'); }
+  syncPhone(); if (QMQ.addEventListener) QMQ.addEventListener('change', syncPhone);
+  var qc = document.querySelector('.quiz-container'), vv = window.visualViewport;
+  if (qc) {
+    /* on a phone the box opens at the TOP of the circle area, where the on-screen keyboard can never cover it */
+    function placeTop() {
+      if (!de.classList.contains('kit-phone') || qc.classList.contains('kit-moved')) return;
+      var t = 4;   /* the very top: it covers the buttons for a moment, never the circle or the word you tapped */
+      de.style.setProperty('--kit-qtop', Math.max(4, Math.round(t)) + 'px');
+    }
+    var wasOpen = false;
+    new MutationObserver(function () { var open = qc.style.display === 'block'; if (open === wasOpen) return; wasOpen = open; de.classList.toggle('kit-quiz-open', open); if (open) { placeTop(); keepSoon(); } }).observe(qc, { attributes: true, attributeFilter: ['style'] });
+    var st = null, swallow = false;
+    qc.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.stopImmediatePropagation();                                  /* this drag replaces the older one that skipped the answer box */
+      var r = qc.getBoundingClientRect(); st = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, drag: false, w: r.width };
+    }, true);
+    document.addEventListener('pointermove', function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      if (!st.drag) {
+        if (Math.hypot(e.clientX - st.x0, e.clientY - st.y0) < 7) return;
+        st.drag = true; qc.classList.add('kit-moved'); qc.dataset.moved = '1'; qc.style.translate = '0px 0px';
+        var w = de.classList.contains('kit-phone') ? Math.min(st.w, 380, window.innerWidth * 0.94) : st.w; st.dx = Math.min(st.dx, w - 20);
+        if (de.classList.contains('kit-phone')) qc.style.setProperty('width', w + 'px', 'important');
+        if (document.activeElement && document.activeElement.blur && qc.contains(document.activeElement)) document.activeElement.blur();
+      }
+      var w2 = qc.offsetWidth, h2 = qc.offsetHeight;
+      qc.style.setProperty('left', Math.min(Math.max(e.clientX - st.dx, 0), Math.max(0, window.innerWidth - w2)) + 'px', 'important');
+      qc.style.setProperty('top', Math.min(Math.max(e.clientY - st.dy, 0), Math.max(0, window.innerHeight - h2)) + 'px', 'important');
+      e.preventDefault();
+    }, { passive: false });
+    function up(e) { if (!st || e.pointerId !== st.id) return; if (st.drag) { swallow = true; setTimeout(function () { swallow = false; }, 80); keep(); } st = null; }
+    document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    qc.addEventListener('click', function (e) { if (swallow) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
+    window.addEventListener('resize', function () { if (qc.style.display !== 'block') placeTop(); if (qc.classList.contains('kit-moved')) { qc.style.setProperty('left', Math.min(parseFloat(qc.style.left) || 0, Math.max(0, window.innerWidth - qc.offsetWidth)) + 'px', 'important'); qc.style.setProperty('top', Math.min(parseFloat(qc.style.top) || 0, Math.max(0, window.innerHeight - qc.offsetHeight)) + 'px', 'important'); } keep(); });
+    /* keep the box above the on-screen keyboard, whether the browser shrinks the page or only the visible part of it */
+    var kt = [];
+    function keep() {
+      function put(v) { if (qc.style.translate !== v) qc.style.translate = v; }
+      if (!vv || qc.style.display !== 'block') { put('0px 0px'); return; }
+      put('0px 0px');
+      var r = qc.getBoundingClientRect(), bottom = vv.offsetTop + vv.height, dy = Math.max(0, r.bottom - bottom + 12);
+      if (dy > 0) { dy = Math.min(dy, Math.max(0, r.top - vv.offsetTop - 4)); put('0px ' + (-dy) + 'px'); }
+    }
+    function keepSoon() { kt.forEach(clearTimeout); kt = [30, 200, 450, 800].map(function (ms) { return setTimeout(keep, ms); }); }
+    if (vv) { vv.addEventListener('resize', keepSoon); vv.addEventListener('scroll', keepSoon); }
+    qc.addEventListener('focusin', keepSoon); qc.addEventListener('focusout', function () { setTimeout(keep, 250); });
+  }
+
+  /* 6. FULL SCREEN ZOOM: Chrome switches its own pinch zoom off in full screen, so two fingers zoom and pan the circle here --------- */
+  (function () {
+    if (!svg) return;
+    var zs = 1, tx = 0, ty = 0, g = null;
+    function fsOn() { return !!(document.fullscreenElement || document.webkitFullscreenElement || window.__kitForceFs); }
+    function apply() { svg.style.transformOrigin = '0 0'; svg.style.transform = (zs === 1 && !tx && !ty) ? '' : 'translate(' + tx + 'px,' + ty + 'px) scale(' + zs + ')'; window.__kitZoom = { s: zs, x: tx, y: ty }; }
+    function sync() { de.classList.toggle('kit-fs', fsOn()); if (!fsOn()) { zs = 1; tx = ty = 0; apply(); } }
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { document.addEventListener(t, sync); });
+    window.__kitSyncFs = sync; sync();
+    function mid(t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 }; }
+    document.addEventListener('touchstart', function (e) {
+      if (!fsOn() || e.touches.length !== 2) return;
+      var m = mid(e.touches), r = svg.getBoundingClientRect(); g = { d: m.d, s: zs, tx: tx, ty: ty, bx: r.left - tx, by: r.top - ty, mx: m.x, my: m.y };
+    }, { capture: true, passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!g || e.touches.length !== 2) return;
+      var m = mid(e.touches), s = Math.min(4, Math.max(1, g.s * m.d / g.d));
+      var cx = ((g.mx - g.bx) - g.tx) / g.s, cy = ((g.my - g.by) - g.ty) / g.s;      /* the point of the circle that sat under the fingers */
+      var W = svg.clientWidth, H = svg.clientHeight, nx = (m.x - g.bx) - cx * s, ny = (m.y - g.by) - cy * s;
+      zs = s; tx = Math.min(0, Math.max(W * (1 - s), nx)); ty = Math.min(0, Math.max(H * (1 - s), ny));
+      if (s < 1.03) { zs = 1; tx = ty = 0; }
+      apply(); if (e.cancelable) e.preventDefault();
+    }, { capture: true, passive: false });
+    document.addEventListener('touchend', function (e) { if (!e.touches || e.touches.length < 2) g = null; }, { capture: true, passive: true });
+    document.addEventListener('touchcancel', function () { g = null; }, { capture: true, passive: true });
+  })();
+
+  /* 7. RESET BUTTON for Days of the Week (the Seasons files already have one): back to the opening view, all learned words cleared -- */
+  (function () {
+    var ctl = document.getElementById('cmpCtl');
+    if (!ctl || document.getElementById('reset-btn') || typeof daysOfWeekData === 'undefined') return;
+    var b = document.createElement('button'); b.id = 'reset-btn'; b.type = 'button'; b.className = 'tb kit-icon';
+    var t = lab('reset_label', 'Reset'); b.title = t; b.setAttribute('aria-label', t);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.5 5.5 12 10V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-9z"/></svg>';
+    var fs = document.getElementById('fsBtn'); ctl.insertBefore(b, fs && fs.parentNode === ctl ? fs : null);
+    b.addEventListener('click', function () {
+      try {
+        if (window.__cmpReset) window.__cmpReset();
+        var q = document.getElementById('quizContainer'); if (q) q.style.display = 'none';
+        currentQuizIndex = -1; document.getElementById('quizInput').value = ''; document.getElementById('quizFeedback').textContent = '';
+        learnedItems.fill(false); addedLearnedItems.fill(false);
+        var li = document.getElementById('learned-items'); if (li) li.innerHTML = '';
+        if (window.createTextBoxes) window.createTextBoxes();
+        positionFrameOnDay(getCurrentDayIndex());
+      } catch (err) { if (window.console) console.error('Reset failed', err); }
+    });
+  })();
+
+  /* 8. TOOLS MENU LINKS: the User Manual and the Index of Exercises (change the two addresses here, in this one place) ------------- */
+  var USER_MANUAL_URL = 'https://sites.google.com/view/conceptionary/home/user-manual';
+  var EXERCISES_URL = 'https://sites.google.com/view/conceptionary/home/index-of-exercises';
+  (function () {
+    var menu = document.getElementById('toolsMenu'); if (!menu || document.getElementById('manualBtn')) return;
+    function add(id, label, title, url) {
+      var b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = label; b.title = title;
+      b.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.remove('active'); window.open(url, '_blank', 'noopener'); });
+      menu.appendChild(b);
+    }
+    add('manualBtn', lab('manual_label', 'User Manual'), lab('manual_title', 'How to use these templates (opens the Conceptionary website)'), USER_MANUAL_URL);
+    add('exercisesBtn', lab('exercises_label', 'Exercises & Tests'), lab('exercises_title', 'Practise this vocabulary (opens the Index of Exercises)'), EXERCISES_URL);
+  })();
+})();
+</script>
+<!-- sw-ui2 --><!-- rel-v1 -->
+<script>
+/* sw-ui2 (2026-12-18) (c) 2026 Alan William Preston */
+(function () {
+  if (window.__swUi2) return; window.__swUi2 = true;
+  var $ = function (id) { return document.getElementById(id); }, de = document.documentElement;
+  var UI = { fullScreen: 'Full Screen', reset: 'Reset', manual: 'User Manual', concept: 'Concept Index', exercises: 'Exercises & Tests', transOn: 'Translations are ON', transOff: 'Translations are OFF', quizOn: 'Turn Quiz ON', quizOff: 'Turn Quiz OFF', random: 'Random Quiz', tipAdd: 'Turn on Translation', tipQuiz: 'and Quiz' };
+  if (window.CONCEPTIONARY_UI_LABELS) Object.keys(UI).forEach(function (k) { if (window.CONCEPTIONARY_UI_LABELS[k]) UI[k] = window.CONCEPTIONARY_UI_LABELS[k]; });
+  var ctl = $('cmpCtl'), menu = $('toolsMenu'), wrap = $('toolsWrap'), tb = $('toolsBtn'); if (!ctl || !menu || !wrap) return;
+
+  /* ---- the Quiz: OFF on opening (the click cycle is TLR/TL/SL only), switched on from Tools ---- */
+  var quizOn = false;
+  function syncQuiz() {
+    de.classList.toggle('no-quiz', !quizOn);
+    if (!quizOn) states.forEach(function (s, i) { if (s.k === NQ) { s.k = 0; lbls[i]._clear(); renders[i](); } });   /* an open answer box closes */
+  }
+  syncQuiz();
+
+  /* ---- the button row: Full Screen | Reset (icon) | Show All | Tools ---- */
+  var rb = $('reset-btn');
+  if (rb) { rb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.5 5.5 12 10V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-9z"/></svg>'; rb.title = UI.reset; rb.setAttribute('aria-label', UI.reset); }
+  var fs = $('fsBtn'), sa = $('show-all-toggle');
+  [fs, rb, sa, wrap].forEach(function (el) { if (el) ctl.appendChild(el); });
+  var aw = $('audioWrap'); if (aw) ctl.appendChild(aw);
+  if (tb) tb.title = 'User Manual, Translations, Colours, Quiz, Print';
+
+  /* ---- the Tools menu ---- */
+  function mk(id, text, title, fn) { var b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.title = title || ''; b.addEventListener('click', function (e) { e.stopPropagation(); fn(b); }); return b; }
+  function closeMenu() { menu.classList.remove('active'); }
+  var concept = mk('conceptBtn', UI.concept, 'Open the Conceptionary index of concepts', function () { closeMenu(); window.open('https://conceptionary.github.io/conceptionary-app/', '_blank', 'noopener'); });
+  var cyc = $('auCycle');
+  var trans = mk('transBtn', UI.transOff, 'Translations ON: each phrase is also spoken in the source language', function () { if (cyc) cyc.click(); syncTrans(); });
+  function syncTrans() { var on = cyc && /\+/.test(cyc.textContent), t = on ? UI.transOn : UI.transOff; if (trans.textContent !== t) trans.textContent = t; }
+  if (cyc) new MutationObserver(syncTrans).observe(cyc, { childList: true, characterData: true, subtree: true }); syncTrans(); setTimeout(syncTrans, 300);
+  var cb0 = $('colourBtn'), cb = cb0.cloneNode(true); cb0.parentNode.replaceChild(cb, cb0);   /* the old three-scheme handler is replaced */
+  var SCH = [['Black', 'night', 'bk'], ['White', '', 'wh'], ['Sky Blue', '', 'sk'], ['Night', 'night', '']], ci = 0;
+  function applyScheme(i) {
+    var s = SCH[i]; if (s[1]) de.setAttribute('data-scheme', s[1]); else de.removeAttribute('data-scheme');
+    de.removeAttribute('data-bk'); de.removeAttribute('data-wh'); de.removeAttribute('data-sk'); if (s[2] === 'sk') de.setAttribute('data-sk', '1'); if (s[2] === 'bk') de.setAttribute('data-bk', '1'); if (s[2] === 'wh') de.setAttribute('data-wh', '1');
+  }
+  cb.textContent = 'Colours: ' + SCH[0][0]; applyScheme(0);
+  cb.addEventListener('click', function (e) { e.stopPropagation(); ci = (ci + 1) % SCH.length; applyScheme(ci); cb.textContent = 'Colours: ' + SCH[ci][0]; });
+  window.addEventListener('beforeprint', function () { applyScheme(1); });   /* paper is always printed on white */
+  window.addEventListener('afterprint', function () { applyScheme(ci); });
+  var quizB = mk('quizBtn', UI.quizOn, 'Turn the Quiz on or off', function () { quizOn = !quizOn; quizB.textContent = quizOn ? UI.quizOff : UI.quizOn; syncQuiz(); });
+  var rq = mk('randomQuizBtn', UI.random, 'Quiz me on a phrase I have not learned yet', function () {
+    closeMenu(); if (!quizOn) { quizOn = true; quizB.textContent = UI.quizOff; syncQuiz(); }
+    var c = [], i; for (i = 0; i < states.length; i++) if (!states[i].learned) c.push(i); if (!c.length) return;
+    if (showAll) allBtn.click();                                   /* the phrase is asked one at a time */
+    i = c[Math.floor(Math.random() * c.length)];
+    states.forEach(function (s, j) { if (s.k === NQ && j !== i) { s.k = 0; lbls[j]._clear(); renders[j](); } });
+    window.__relFocus(i);         /* turn the wheel to it, then open its answer box */
+    states[i].k = NQ; renders[i](); if (window.__cmpReset) window.__cmpReset();
+  });
+  var order = [$('manualBtn'), concept, $('exercisesBtn'), trans, cb, quizB, rq, $('display-mode-toggle'), $('printBtn')];
+  order.forEach(function (el) { if (el) menu.appendChild(el); });
+  var ts = $('textSizeBtn'); if (ts) menu.appendChild(ts);
+  var lb = $('display-mode-toggle'); if (lb) lb.classList.remove('tb');   /* the layer button stays open in the menu */
+  if (rb) rb.addEventListener('click', function () { var ci2 = $('cmpInfo'); if (ci2) { ci2.style.left = ''; ci2.style.top = ''; } rearm(); });
+
+  /* ---- the title box: top-left by default, click-drag-and-drop anywhere (a click still changes its language) ---- */
+  (function () {
+    var info = $('cmpInfo'), page = document.querySelector('.a4-page'); if (!info || !page) return;
+    var st = null, swallow = false;
+    info.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = info.getBoundingClientRect(), p = page.getBoundingClientRect();
+      st = { id: e.pointerId, x0: e.clientX, y0: e.clientY, l0: r.left - p.left, t0: r.top - p.top, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      var dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+      if (!st.moved && Math.hypot(dx, dy) < 5) return;
+      if (!st.moved) { st.moved = true; info.classList.add('dragging'); try { info.setPointerCapture(st.id); } catch (er) {} }
+      var p = page.getBoundingClientRect(), r = info.getBoundingClientRect();
+      var l = Math.max(0, Math.min(p.width - r.width, st.l0 + dx)), t = Math.max(0, Math.min(p.height - r.height, st.t0 + dy));
+      info.style.left = (l / p.width * 100) + '%'; info.style.top = (t / p.height * 100) + '%'; e.preventDefault();
+    }, { passive: false });
+    function end(e) { if (!st || (e && e.pointerId !== st.id)) return; if (st.moved) { swallow = true; setTimeout(function () { swallow = false; }, 0); } info.classList.remove('dragging'); st = null; }
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+    info.addEventListener('click', function (e) { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+
+  /* ---- the Tools tip: once the wheel has been turned through all eight 45-degree sectors ---- */
+  var tip = document.createElement('div'); tip.id = 'seaTip'; tip.setAttribute('role', 'status'); tip.innerHTML = '<b></b><b></b><i>▼</i>'; document.body.appendChild(tip);
+  var tbs = tip.getElementsByTagName('b'); tbs[0].textContent = UI.tipAdd; tbs[1].textContent = UI.tipQuiz;
+  var seen = {}, done = false, shown = false, timers = [];
+  function place() {
+    var r = tb.getBoundingClientRect(); tip.classList.add('on'); tip.style.left = '0px'; tip.style.top = '0px';
+    var w = tip.offsetWidth, ht = tip.offsetHeight;
+    tip.style.left = Math.round(Math.max(4, Math.min(innerWidth - w - 4, r.left + r.width / 2 - w / 2))) + 'px'; tip.style.top = Math.round(Math.max(4, r.top - ht - 14)) + 'px';
+  }
+  function clearT() { timers.forEach(clearTimeout); timers = []; }
+  function shake() { tip.classList.remove('shake'); void tip.offsetWidth; tip.classList.add('shake'); }
+  function hide() { tip.classList.remove('on', 'fade', 'shake'); shown = false; clearT(); tb.classList.remove('sea-tipring'); }
+  function show1() { if (shown || done) return; shown = done = true; place(); tb.classList.add('sea-tipring'); clearT(); [[3000, shake], [6000, shake], [10000, function () { tip.classList.add('fade'); }], [10850, hide]].forEach(function (a) { timers.push(setTimeout(a[1], a[0])); }); }
+  function rearm() { hide(); done = false; seen = {}; }
+  tip.addEventListener('click', hide);
+  document.addEventListener('click', function (e) { if (shown && (e.target === tb || tb.contains(e.target))) hide(); }, true);
+  window.addEventListener('resize', function () { if (shown) place(); });
+  var stg = $('st');   /* the wheel: count the 45-degree sectors it has been turned through */
+  if (stg) new MutationObserver(function () {
+    var m = /rotate\(\s*(-?[\d.]+)/.exec(stg.getAttribute('transform') || ''); if (!m) return;
+    var a = ((parseFloat(m[1]) % 360) + 360) % 360; seen[Math.floor(a / 45) % 8] = 1;
+    if (!done && Object.keys(seen).length >= 8) setTimeout(show1, 250);
+  }).observe(stg, { attributes: true, attributeFilter: ['transform'] });
+})();
+</script>
+<script>
+/* rel-tools: Tools > "Words turn with the person" ON / OFF (ON: dots, arrows and words turn with the person; OFF: only the person turns, to show that the words belong to where the person faces) */
+(function () {
+  var menu = document.getElementById('toolsMenu'), pb = document.getElementById('printBtn'); if (!menu) return;
+  var on = true, b = document.createElement('button'); b.id = 'orbitBtn'; b.type = 'button'; b.title = 'ON: the dots, arrows and words turn with the person. OFF: only the person turns.';
+  function lbl() { b.textContent = on ? 'Words turn with the person: ON' : 'Words turn with the person: OFF'; }
+  b.addEventListener('click', function (e) { e.stopPropagation(); on = !on; lbl(); window.__relOrbit(on); });
+  lbl(); menu.insertBefore(b, pb);
+})();
+</script>
+</body>
+</html>
