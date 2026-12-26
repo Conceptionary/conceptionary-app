@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Last updated: 2026-12-26 @ 3:01 p.m. (Mangawhai, NZ) -->
+<!-- Last updated: 2026-12-27 @ 2:02 a.m. (Mangawhai, NZ) -->
 <html lang="en" class="no-quiz" data-scheme="night" data-bk="1">
 <head>
     <meta charset="UTF-8">
@@ -348,6 +348,22 @@ html[data-sk] { --rel-ar: #8a1c14; --rel-dt: #0b3c5d; --rel-body: #2f5a8a; }
 #sv .rel-hand, #sv .rel-ear, #sv .rel-nose { fill: var(--rel-skin); stroke: var(--rel-line); stroke-width: 2; stroke-linejoin: round; }
 #sv .rel-head { fill: var(--rel-hair); stroke: var(--rel-line); stroke-width: 2; }
 #sv .rel-hit { fill: transparent; stroke: none; }
+#sv .rel-hitline { stroke: transparent; stroke-width: 30; fill: none; pointer-events: stroke; cursor: pointer; }
+#sv .rel-dot { pointer-events: none; }
+#sv .rel-front { fill: var(--rel-ar); stroke: var(--rel-line); stroke-width: 1.5; stroke-linejoin: round; opacity: .9; }
+#sv .rel-hi { fill: rgba(255,255,255,.2); }
+#sv .rel-knob { fill: rgba(255,255,255,.88); stroke: var(--rel-line); stroke-width: 1.8; }
+#sv .rel-knobarc { fill: none; stroke: #33445e; stroke-width: 2.2; stroke-linecap: round; }
+#sv .rel-knobhead { fill: #33445e; }
+#st > g { filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+#arr.focus .rel-arrow:not(.on):not(.ok) { opacity: .42; transition: opacity .2s; }
+#relMarker { position: absolute; top: .4%; left: 50%; transform: translateX(-50%); z-index: 4; pointer-events: none; font: 500 11px/1.2 var(--cx-font, system-ui, sans-serif); letter-spacing: .02em; color: rgba(160,175,200,.8); white-space: nowrap; }
+html[data-wh] #relMarker, html:not([data-scheme]) #relMarker { color: rgba(60,70,90,.7); }
+#relModes button.turn { font-size: 18px; padding: 6px 11px; border-left: 1px solid rgba(255,255,255,.25); }
+@media (pointer: coarse) {
+  #sv .rel-dot { r: 8.5; } #sv .rel-dotg.on .rel-dot { r: 10; } #sv .rel-line { stroke-width: 5; }
+  #relModes button { min-height: 46px; padding: 10px 14px; font-size: 14px; } #relModes button.turn { min-width: 46px; font-size: 22px; padding: 6px 10px; }
+}
 #sv .rel-dot { fill: var(--rel-dt); stroke: rgba(0,0,0,.55); stroke-width: 1.5; transition: r .15s; }
 #sv .rel-dotg.on .rel-dot { r: 8; stroke: #fff; stroke-width: 2; }
 #sv .rel-dotg.ok .rel-dot { fill: var(--rel-ok); }
@@ -363,8 +379,9 @@ html[data-bk] .rel-halo { stroke: rgba(255,255,255,.3); }
 #relModes button { font: 600 14px/1 var(--cx-font, system-ui, sans-serif); padding: 8px 13px; border: 0; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
 #relModes button.on { background: #f2b01e; color: #1b1400; }
 html[data-wh] #relModes, html[data-sk] #relModes { background: rgba(255,255,255,.7); color: #0b2e4f; }
-html.kit-phone #relModes button, html[data-phone] #relModes button { padding: 7px 9px; font-size: 12.5px; }
-@media (max-width: 700px) and (orientation: portrait) { #relModes { top: auto; bottom: 13%; right: 50%; transform: translateX(50%); } #relModes button { padding: 7px 9px; font-size: 12.5px; } }
+
+@media (max-width: 700px) and (orientation: portrait) { #relModes { top: auto; bottom: 12%; right: 50%; transform: translateX(50%); } #relModes button { padding: 10px 9px; min-height: 46px; font-size: 13px; } #relModes button.turn { padding: 6px 8px; font-size: 22px; } }
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) { #relModes { top: 2%; right: 2%; } #relModes button { min-height: 40px; padding: 6px 10px; font-size: 13px; } #relModes button.turn { min-width: 40px; } }
 @media print { #relModes { display: none !important; } }
 </style>
 <style id="sw-ui2-css">
@@ -467,11 +484,14 @@ html[data-wh] .a4-page { background: #fff !important; border-color: #000 !import
     <path class="rel-arm" d="M32 8 C50 4 58 -14 50 -32"/>
     <circle class="rel-hand" cx="-50" cy="-33" r="8"/>
     <circle class="rel-hand" cx="50" cy="-33" r="8"/>
+    <path class="rel-front" d="M-10 -62 L0 -77 L10 -62 L0 -67 Z"/>
     <ellipse class="rel-shoulders" cx="0" cy="8" rx="42" ry="19"/>
+    <ellipse class="rel-hi" cx="-8" cy="3" rx="26" ry="8"/>
     <ellipse class="rel-ear" cx="-18" cy="-2" rx="4" ry="7"/>
     <ellipse class="rel-ear" cx="18" cy="-2" rx="4" ry="7"/>
     <path class="rel-nose" d="M-7 -15 L0 -30 L7 -15 Z"/>
     <circle class="rel-head" cx="0" cy="-2" r="18"/>
+    <g class="rel-knobg"><circle class="rel-knob" cx="0" cy="58" r="11"/><path class="rel-knobarc" d="M-5 56 A6 6 0 1 1 -2.5 63"/><path class="rel-knobhead" d="M-9 57 L-4 52 L-2 58 Z"/></g>
   </g></g>
   <g id="ld"></g>
   <g id="lg"></g>
@@ -664,7 +684,7 @@ const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, 
 const BASE = { tlr: 22, tl: 22, sl: 19 };
 const sv = document.getElementById('sv'), st = document.getElementById('st'), lg = document.getElementById('lg'), de = document.documentElement;
 const arrG = document.getElementById('arr'), dotG = document.getElementById('dts'), leadG = document.getElementById('ld');
-let rot = 0, drag = false, prev = 0, inputActive = false, activeIdx = -1, showAll = false, mode = 0, movedDeg = 0, view = 'p', orbit = true, fitMax = null;
+let rot = 0, drag = false, prev = 0, inputActive = false, activeIdx = -1, showAll = false, mode = 0, movedDeg = 0, view = 'p', orbit = true, fitMax = null, keep = false, hid = false, tx0 = 0, ty0 = 0, rot0 = 0;
 const lbls = [], renders = [], cur = [], texts = [], marks = [], revealed = V.map(function () { return false; }), states = V.map(function () { return { k: 0, learned: false }; });
 const gm = function (i) { return GEO[V[i].id]; };
 const scaleOf = function (i) { return window.tsScale ? window.tsScale(i) : 1; };
@@ -785,23 +805,20 @@ V.forEach(function (v, i) {
 
     /* the mark on the figure: a dot (positions, clock) or an arrow (directions); tapping it shows the word */
     var mk = { i: i };
-    function reveal(e) {
-        e.stopPropagation(); if (movedDeg > 3) return;
-        if (!(showAll || revealed[i] || states[i].learned)) { revealed[i] = true; applyVis(); refreshMarks(); if (window.__cmpSpeak) window.__cmpSpeak(i, true); }
-        else lbls[i].dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    }
+    function reveal(e) { e.stopPropagation(); tapMark(i); }
     function wire(node) { node.addEventListener('mousedown', function (e) { e.stopPropagation(); }); node.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: false }); node.addEventListener('click', reveal); node.style.cursor = 'pointer'; }
     if (G.m === 'd') {
         var ag = el('g', { 'class': 'rel-arrow', 'data-index': i }, arrG);
         mk.path = el('path', { d: G.path, 'class': 'rel-line', fill: 'none' }, ag);
         mk.head = el('polygon', { points: headPts(G.tip[0], G.tip[1], G.hd, 15), 'class': 'rel-head' }, ag);
         if (G.tip2) el('polygon', { points: headPts(G.tip2[0], G.tip2[1], G.hd2, 15), 'class': 'rel-head' }, ag);
-        var hit = el('circle', { cx: G.tip[0], cy: G.tip[1], r: 20, 'class': 'rel-hit' }, ag); wire(hit);
-        if (G.tip2) { var hit2 = el('circle', { cx: G.tip2[0], cy: G.tip2[1], r: 20, 'class': 'rel-hit' }, ag); wire(hit2); }
+        var hl = el('path', { d: G.path, 'class': 'rel-hitline', fill: 'none' }, ag); wire(hl);
+        var hit = el('circle', { cx: G.tip[0], cy: G.tip[1], r: 20, 'class': 'rel-hit' }, ag); wire(hit); mk.hits = [hit];
+        if (G.tip2) { var hit2 = el('circle', { cx: G.tip2[0], cy: G.tip2[1], r: 20, 'class': 'rel-hit' }, ag); wire(hit2); mk.hits.push(hit2); }
         mk.g = ag;
     } else {
         var dgp = el('g', { 'class': 'rel-dotg', 'data-index': i }, dotG);
-        mk.hit = el('circle', { cx: G.x, cy: G.y, r: 17, 'class': 'rel-hit' }, dgp); wire(mk.hit);
+        mk.hit = el('circle', { cx: G.x, cy: G.y, r: 17, 'class': 'rel-hit' }, dgp); wire(mk.hit); mk.hits = [mk.hit];
         mk.dot = el('circle', { cx: G.x, cy: G.y, r: 6.5, 'class': 'rel-dot' }, dgp);
         mk.g = dgp;
     }
@@ -812,6 +829,34 @@ function refreshMark(i) {
     mk.g.classList.toggle('on', on); mk.g.classList.toggle('ok', ok);
 }
 function refreshMarks() { V.forEach(function (_, i) { refreshMark(i); }); }
+
+/* ---- one word at a time (as in the other CR templates): tapping a dot or arrow shows its word and puts the previous one away; a tap on empty space, turning the person or changing view puts the word away.
+   Learned (green) words stay. Tools > "Keep tapped words showing" lets the words build up instead. ---- */
+function hideRevealed(except) {
+    if (keep) return; var ch = false;
+    revealed.forEach(function (r, j) { if (r && j !== except && !states[j].learned) { revealed[j] = false; lbls[j]._escape(); ch = true; } });
+    if (ch) applyVis();
+}
+function tapMark(i) {
+    if (movedDeg > 3) return;
+    if (showAll || revealed[i] || states[i].learned) { lbls[i].dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
+    hideRevealed(i); revealed[i] = true; applyVis(); refreshMarks(); if (window.__cmpSpeak) window.__cmpSpeak(i, true);
+}
+/* a tap on the figure's surface: the nearest dot or arrow tip within finger reach counts as a tap on it (so the middle of a dot, or a gap, still works) */
+const coarse = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
+function nearestMark(x, y) {
+    var best = -1, bd = coarse.matches ? 34 : 22;
+    marks.forEach(function (mk, i) {
+        if (!mk || !inView(i)) return;
+        mk.hits.forEach(function (h) { var r = h.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y); if (d < bd) { bd = d; best = i; } });
+    });
+    return best;
+}
+function tapAt(x, y) {
+    var n = nearestMark(x, y); if (n >= 0) { tapMark(n); return; }
+    lbls.forEach(function (l, i) { if (states[i].k === NQ && !states[i].learned) l._escape(); });
+    hideRevealed(-1);
+}
 
 /* ---- sizes ---- */
 const cv = document.createElement('canvas').getContext('2d');
@@ -912,15 +957,15 @@ document.querySelector('.a4-page').appendChild(viewBar);
 function setView(v) {
     view = v; Array.prototype.forEach.call(viewBar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-view') === v); });
     states.forEach(function (s, i) { if (s.k === NQ && !inView(i)) { s.k = 0; lbls[i]._clear(); renders[i](); } });
-    fitMax = null; applyVis(); window.__swLayout(); window.__swFit(true); if (window.__cmpReset) window.__cmpReset();
+    hideRevealed(-1); fitMax = null; applyVis(); window.__swLayout(); window.__swFit(true); if (window.__cmpReset) window.__cmpReset();
 }
-window.__relFocus = function (i) { if (!inView(i)) setView(gm(i).m); revealed[i] = true; applyVis(); refreshMarks(); };
+window.__relFocus = function (i) { if (!inView(i)) setView(gm(i).m); hideRevealed(i); revealed[i] = true; applyVis(); refreshMarks(); };
 
 /* ---- buttons: layer, Show All, Reset ---- */
 const layerBtn = document.getElementById('display-mode-toggle'), allBtn = document.getElementById('show-all-toggle');
 function layerLabel() { var L = LAYERS[mode]; return L === 'tlr' ? lab('show_tlr_label', 'Show: TLR') : L === 'tl' ? lab('show_tl_label', 'Show: TL') : lab('show_sl_label', 'Show: SL'); }
 function allLabel() { return showAll ? lab('hide_all_label', 'Hide All') : lab('show_all_label', 'Show All'); }
-function applyVis() { lbls.forEach(function (l, i) { var vis = isVis(i); l.setAttribute('opacity', vis ? '1' : '0'); l.style.pointerEvents = vis ? 'all' : 'none'; }); refreshMarks(); }
+function applyVis() { arrG.classList.toggle('focus', !showAll && V.some(function (_, i) { return revealed[i] && !states[i].learned && inView(i) && gm(i).m === 'd'; })); lbls.forEach(function (l, i) { var vis = isVis(i); l.setAttribute('opacity', vis ? '1' : '0'); l.style.pointerEvents = vis ? 'all' : 'none'; }); refreshMarks(); }
 function setMode(m) { mode = m; layerBtn.textContent = layerLabel(); states.forEach(function (s, i) { if (!(s.k === NQ)) s.k = mode; lbls[i]._clear(); }); renders.forEach(function (r) { r(); }); }
 layerBtn.textContent = layerLabel(); allBtn.textContent = allLabel();
 layerBtn.addEventListener('click', function () { setMode((mode + 1) % NQ); });
@@ -946,19 +991,23 @@ function show(r) {
     st.setAttribute('transform', 'rotate(' + rot + ')');
     window.__swLayout(); window.__swFit(false);
 }
-sv.addEventListener('click', function () {
+sv.addEventListener('click', function (e) {
     if (movedDeg > 3) { movedDeg = 0; return; }
-    lbls.forEach(function (l, i) { if (states[i].k === NQ && !states[i].learned) l._escape(); });
+    tapAt(e.clientX, e.clientY);
 });
 function pang(e) {
     var cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
     var pt = sv.createSVGPoint(); pt.x = cx; pt.y = cy; var p = pt.matrixTransform(sv.getScreenCTM().inverse());   /* the person is at the SVG origin, whatever the view box */
     return Math.atan2(p.x, -p.y) * 180 / Math.PI;
 }
-function dn(e) { if (inputActive) return; drag = true; movedDeg = 0; prev = pang(e); sv.style.cursor = 'grabbing'; e.preventDefault(); }
-function mv(e) { if (!drag) return; var a = pang(e), d = a - prev; if (d > 180) d -= 360; if (d < -180) d += 360; movedDeg += Math.abs(d); prev = a; show(rot + d); e.preventDefault(); }
-function up() {
+function dn(e) { if (inputActive) return; drag = true; movedDeg = 0; hid = false; rot0 = rot; var q0 = e.touches ? e.touches[0] : e; tx0 = q0.clientX; ty0 = q0.clientY; prev = pang(e); sv.style.cursor = 'grabbing'; e.preventDefault(); }
+function mv(e) { if (!drag) return; var a = pang(e), d = a - prev; if (d > 180) d -= 360; if (d < -180) d += 360; movedDeg += Math.abs(d); prev = a; if (movedDeg > 3 && !hid) { hid = true; hideRevealed(-1); } show(rot + d); e.preventDefault(); }
+function up(e) {
     if (!drag) return; drag = false; sv.style.cursor = 'grab';
+    if (e && e.type === 'touchend') {   /* a touch that barely moved is a tap (the browser sends no click after a touch we took over) */
+        var t = e.changedTouches && e.changedTouches[0];
+        if (t && Math.hypot(t.clientX - tx0, t.clientY - ty0) < 12) { movedDeg = 0; if (rot !== rot0) show(rot0); tapAt(t.clientX, t.clientY); return; }
+    }
     if (movedDeg > 3) {   /* settle on the nearest 45 degrees when it is close */
         var q = Math.round(rot / 45) * 45; if (Math.abs(q - rot) < 14) show(q); else window.__swFit(true);
         setTimeout(function () { movedDeg = 0; }, 60);   /* the click that follows a drag is ignored, the next tap is not */
@@ -976,6 +1025,29 @@ sv.addEventListener('touchstart', dn, { passive: false }); document.addEventList
 window.addEventListener('resize', function () { window.__swFit(true); });
 window.__kitCount = function () { return [states.filter(function (x) { return x.learned; }).length, states.length]; };   /* phone kit: Learned n/total */
 window.__relOrbit = function (on) { orbit = on; window.__swLayout(); window.__swFit(true); };
+window.__relKeep = function (on) { keep = on; if (!on) hideRevealed(-1); };
+
+/* ---- turn by 45 degrees with one tap (the two small buttons beside the views) ---- */
+let turning = false;
+function turnBy(d) {
+    if (turning) return; turning = true; hideRevealed(-1);
+    var from = rot, to = Math.round((rot + d) / 45) * 45, t0 = performance.now(), D = 240;
+    (function step(now) {
+        var f = Math.min(1, ((now || performance.now()) - t0) / D), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+        show(from + (to - from) * e); if (f < 1) requestAnimationFrame(step); else { turning = false; show(to); window.__swFit(true); }
+    })(t0);
+}
+[['\u21BA', -45, 'Turn the person 45 degrees to the left'], ['\u21BB', 45, 'Turn the person 45 degrees to the right']].forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'turn'; b.textContent = a[0]; b.title = a[2]; b.setAttribute('aria-label', a[2]);
+    b.addEventListener('click', function (e) { e.stopPropagation(); turnBy(a[1]); }); viewBar.appendChild(b);
+});
+
+/* ---- the template's file name, small, at the top centre ---- */
+(function () {
+    var m = document.createElement('div'), nm = ''; m.id = 'relMarker';
+    try { nm = decodeURIComponent((location.pathname.split('/').pop() || '')); } catch (e) {}
+    m.textContent = /-CR-REL-/.test(nm) ? nm : 'LOG-CR-REL-Generic.html'; document.querySelector('.a4-page').appendChild(m);
+})();
 renders.forEach(function (r) { r(); }); applyVis(); show(0); window.__swFit(true);
 
     </script>
@@ -1608,6 +1680,10 @@ renders.forEach(function (r) { r(); }); applyVis(); show(0); window.__swFit(true
 /* rel-tools: Tools > "Words turn with the person" ON / OFF (ON: dots, arrows and words turn with the person; OFF: only the person turns, to show that the words belong to where the person faces) */
 (function () {
   var menu = document.getElementById('toolsMenu'), pb = document.getElementById('printBtn'); if (!menu) return;
+  var kp = false, kb = document.createElement('button'); kb.id = 'keepBtn'; kb.type = 'button'; kb.title = 'OFF: one word at a time, as in the other circular templates. ON: every word you tap stays showing until Reset.';
+  function klbl() { kb.textContent = kp ? 'Keep tapped words showing: ON' : 'Keep tapped words showing: OFF'; }
+  kb.addEventListener('click', function (e) { e.stopPropagation(); kp = !kp; klbl(); window.__relKeep(kp); });
+  klbl(); menu.insertBefore(kb, pb);
   var on = true, b = document.createElement('button'); b.id = 'orbitBtn'; b.type = 'button'; b.title = 'ON: the dots, arrows and words turn with the person. OFF: only the person turns.';
   function lbl() { b.textContent = on ? 'Words turn with the person: ON' : 'Words turn with the person: OFF'; }
   b.addEventListener('click', function (e) { e.stopPropagation(); on = !on; lbl(); window.__relOrbit(on); });
