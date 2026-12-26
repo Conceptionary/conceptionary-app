@@ -6,7 +6,7 @@
    A link whose file does not exist in the repo is hidden automatically on the live site.
    (c) 2026 Alan William Preston */
 /* Shown after an Update so you can see the phone has the latest list. Change it whenever this list changes. */
-window.CONCEPTIONARY_LIST_DATE = '2026-12-16';
+window.CONCEPTIONARY_LIST_DATE = '2026-12-27';
 window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
   { name: 'Single Line', items: [
     { id: 'VL',      label: 'Vertical Line (VL)',         rom: 'ROM-VL-Generic',      log: 'LOG-VL-Generic' },
@@ -64,7 +64,8 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
     { id: 'CR-LUN',  label: 'CR-LUN',  rom: 'ROM-CR-LUN-Generic',  log: 'LOG-CR-LUN-Generic' },
     { id: 'CR-MEN',  label: 'CR-MEN',  rom: 'ROM-CR-MEN-Generic',  log: 'LOG-CR-MEN-Generic' },
     { id: 'CR-CMP',  label: 'CR-CMP',  rom: 'ROM-CR-CMP-Generic',  log: 'LOG-CR-CMP-Generic' },
-    { id: 'CR-SW',   label: 'CR-SW',   rom: 'ROM-CR-SW-Generic',   log: 'LOG-CR-SW-Generic' }
+    { id: 'CR-SW',   label: 'CR-SW',   rom: 'ROM-CR-SW-Generic',   log: 'LOG-CR-SW-Generic' },
+    { id: 'CR-REL',  label: 'CR-REL (relative positions and directions)', rom: 'ROM-CR-REL-Generic', log: 'LOG-CR-REL-Generic' }
   ]},
   { name: 'Tense Timeline', items: [
     { id: 'TRG', label: 'Tense timeline: past, present, future (TRG)', rom: 'ROM-TRG-Generic', log: null }
@@ -79,6 +80,7 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
     { id: 'EX-ID-RICE', label: 'Rice Growing Cycle (CR-RICE)', rom: 'ROM-CR-RICE-ID-EN', log: null },
     { id: 'EX-ID-WET', label: 'Tropical Seasons, wet and dry (CR-SEA-WET)', rom: 'ROM-CR-SEA-WET-ID-EN', log: null },
     { id: 'EX-ID-SW', label: 'Driving Directions (CR-SW)', rom: 'ROM-CR-SW-ID-EN', log: null },
+    { id: 'EX-ID-REL', label: 'Relative Positions and Directions (CR-REL)', rom: 'ROM-CR-REL-ID-EN', log: null },
     { id: 'EX-ID-CMP', label: 'Navigational Compass (CR-CMP)', rom: 'ROM-CR-CMP-ID-EN', log: null },
     { id: 'EX-ID-DAY', label: 'Parts of the Day (CR-DAY)', rom: 'ROM-CR-DAY-ID-EN', log: null },
     { id: 'EX-ID-CLK', label: 'The Clock (CR-CLK)', rom: 'ROM-CR-CLK-ID-EN', log: null },
@@ -97,6 +99,7 @@ window.CONCEPTIONARY_TEMPLATE_FAMILIES = [
     { id: 'EX-JA-DOW', label: 'Days of the Week (CR-DOW)', rom: null, log: 'LOG-CR-DOW-JA-EN' },
     { id: 'EX-JA-RICE', label: 'Rice Growing Cycle (CR-RICE)', rom: null, log: 'LOG-CR-RICE-JA-EN' },
     { id: 'EX-JA-SW', label: 'Driving Directions (CR-SW)', rom: null, log: 'LOG-CR-SW-JA-EN' },
+    { id: 'EX-JA-REL', label: 'Relative Positions and Directions (CR-REL)', rom: null, log: 'LOG-CR-REL-JA-EN' },
     { id: 'EX-JA-CMP', label: 'Navigational Compass (CR-CMP)', rom: null, log: 'LOG-CR-CMP-JA-EN' },
     { id: 'EX-JA-DAY', label: 'Parts of the Day (CR-DAY)', rom: null, log: 'LOG-CR-DAY-JA-EN' },
     { id: 'EX-JA-CLK', label: 'The Clock (CR-CLK)', rom: null, log: 'LOG-CR-CLK-JA-EN' },
